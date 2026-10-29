@@ -1,6 +1,7 @@
 import BrandBox, {BrandBoxProps} from '@/components/brand-box';
 import {Button} from '@repo/ui/components/ui/button';
 import {IconCamera, IconCheck, IconEye, IconUpload} from '@tabler/icons-react';
+import Link from 'next/link';
 import React from 'react';
 interface InfoStep {
   icon: React.ReactNode;
@@ -38,10 +39,12 @@ const UploadTestSection = () => {
           صوّره وارفعه بدون تسجيل دخول. يراجعه أدمن أو مندوب الجمعية，
           <br /> وبعدها يوصل لكل طلاب القسم.
         </p>
-        <Button variant={'website-primary'} className={'w-40 h-11 rounded-xl mt-3'}>
-          <IconUpload />
-          ارفع اختباراً أو ملزمة
-        </Button>
+        <Link href={'/upload?filter=exam'}>
+          <Button variant={'website-primary'} className={'w-40 h-11 rounded-xl mt-3'}>
+            <IconUpload />
+            ارفع اختباراً أو ملزمة
+          </Button>
+        </Link>
       </div>
       <div className='flex-1 p-4 flex flex-col gap-3 bg-[#A9E6C7] shadow-inner shadow-[#1C2A3929] rounded-4xl'>
         {listOfInfoSteps.map((item, index) => {

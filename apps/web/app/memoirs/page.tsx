@@ -4,6 +4,7 @@ import Filters from './_sections/filters';
 import BrandBox from '@/components/brand-box';
 import {Button} from '@repo/ui/components/ui/button';
 import FileList from './_sections/file-list';
+import Link from 'next/link';
 
 interface PageSearchParams {
   page?: number;
@@ -35,7 +36,9 @@ const page = async (props: PageProps) => {
           <h3 className='text-4xl font-bold'>عندك ملزمة أو ملخص مفيد؟</h3>
           <p>شاركه مع زملائك. يراجعه فريق الجمعية وينشره باسمك إذا حبيت.</p>
         </div>
-        <Button variant={'website-vanilla'}>ارفع ملزمة</Button>
+        <Link href={'/upload?filter=memoir'}>
+          <Button variant={'website-vanilla'}>ارفع ملزمة</Button>
+        </Link>
       </BrandBox>
     </div>
   );

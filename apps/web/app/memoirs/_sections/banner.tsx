@@ -1,10 +1,8 @@
 import BrandBox from '@/components/brand-box';
-import {Button} from '@repo/ui/components/ui/button';
 import Image from 'next/image';
 import PaperImage from '@/public/tests/paper.png';
 import PaperBgImage from '@/public/home/paper.png';
-import Input, {InputClassName} from '@/components/input';
-import {cn} from 'cn';
+import BannerSearch from '../../_components/banner-search';
 
 const BannerSection = () => {
   return (
@@ -13,10 +11,7 @@ const BannerSection = () => {
         <span className='block'>الرئيسية / الملازم</span>
         <h1 className='text-7xl mb-6 font-bold'>المـــلازم والملخصات</h1>
         <p className='text-xl text-gray-800'>ملازم المواد وملخصاتها وشرائح المحاضرات، جاهزة للعرض والتحميل.</p>
-        <div className={cn('max-w-150 flex items-center relative p-2', InputClassName)}>
-          <Input unstyled />
-          <Button className='w-20'>ابحث</Button>
-        </div>
+        <BannerSearch path='memoirs' />
       </div>
       <div className='h-full relative flex-1 me-8'>
         <Image src={PaperBgImage} width={200} alt='paper-bg' className='absolute top-0 left-0  object-cover' />

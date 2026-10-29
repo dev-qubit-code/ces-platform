@@ -33,12 +33,12 @@ const years = [
   {label: '2020', value: '2020'}
 ];
 const Filters = () => {
-  const [searchFilter, setSearchFilter] = useState<string>('');
-  const [courseFilter, setCourseFilter] = useState<string>('all');
-  const [lectureFilter, setLectureFilter] = useState('all');
-  const [yearFilter, setYearFilter] = useState('all');
-  const [isMounted, setIsMounted] = useState(false);
   const searchParams = useSearchParams();
+  const [searchFilter, setSearchFilter] = useState<string>(searchParams.get('search') || '');
+  const [courseFilter, setCourseFilter] = useState<string>(searchParams.get('course') || 'all');
+  const [lectureFilter, setLectureFilter] = useState(searchParams.get('lecturer') || 'all');
+  const [yearFilter, setYearFilter] = useState(searchParams.get('year') || 'all');
+  const [isMounted, setIsMounted] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -46,6 +46,10 @@ const Filters = () => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMounted(true);
   }, []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSearchFilter(searchParams.get('search') || '');
+  }, [searchParams]);
 
   const createQueryString = useCallback(
     (name: string, value: string) => {
