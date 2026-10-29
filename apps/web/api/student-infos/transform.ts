@@ -1,45 +1,30 @@
-import type {TStudentPortfolio} from '@/feature/student-portfolios/type';
 import type {TCreateStudentInfoBody, TStudentInfoResponse} from './type';
-import type {StudentPortfolioFormValues} from '@/feature/student-portfolios/components/edit-student-portfolio';
+import {TStudent} from '@/app/students/components/student-item';
 
-export function StudentInfoDtoTransform(data: TStudentInfoResponse): TStudentPortfolio {
+export function StudentInfoDtoTransform(data: TStudentInfoResponse): TStudent {
   return {
     id: data.id,
-    studentName: data.name,
-    description: data.about,
-    specialization: data.major,
-    technologies: data.skills.map(val => {
+    name: data.name,
+    major: data.major,
+    bio: data.about,
+    technology: data.skills.map(val => {
       return val.name;
     }),
     links: data.sources.map(val => {
-      return {key: val.name, value: val.url};
+      return {
+        key: val.name,
+        name: val.url
+      };
     }),
-    // TODO: Tell BC to return CreatedAt
-    createdAt: data.createdAtUtc
+    // TODO: Tell BC to add whatsappNumber to the backend response
+    whatsappNumber: 'whatsappNumberTest'
   };
 }
 
-export function StudentInfosDtoTransform(data: TStudentInfoResponse[]): TStudentPortfolio[] {
+export function StudentInfosDtoTransform(data: TStudentInfoResponse[]): TStudent[] {
   return data.map(StudentInfoDtoTransform);
 }
 
 export function CreateStudentInfoDtoTransform(data: TCreateStudentInfoBody): TCreateStudentInfoBody {
   return data;
-}
-
-export function UpdateStudentInfoDtoTransform(data: StudentPortfolioFormValues): TCreateStudentInfoBody {
-  return {
-    name: data.studentName,
-    about: data.description,
-    major: data.specialization,
-    skills: data.technologies.map(val => {
-      return val.name;
-    }),
-    sources: data.links.map(val => {
-      return {
-        name: val.key,
-        url: val.value
-      };
-    })
-  };
 }

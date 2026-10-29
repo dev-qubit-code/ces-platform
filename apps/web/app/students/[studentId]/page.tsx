@@ -1,25 +1,41 @@
 import {notFound} from 'next/navigation';
-import {StudentProfile} from './_types';
 import {StudentHero, StudentBio, StudentAvatar, StudentTech, StudentLinkCard} from './_sections';
+import {getStudentInfoById} from '@/api/student-infos/api';
+import {cookies} from 'next/headers';
+import {TOKEN_KEY} from '@/lib/constant';
 
-const getStudentById = async (id: string): Promise<StudentProfile | null> => {
+// TODO : Make a Cookie Token variable in ENV for Get All Student
+// export async function generateStaticParams() {
+//   const cookie = await cookies();
+//   const token = cookie.get(TOKEN_KEY)?.value;
+//   const response = await getAllStudentInfosByServer({page: 1, pageSize: 1000}, token);
+//   const students = response.data.items;
+//   return students.map((student: {id: string}) => ({
+//     studentId: student.id
+//   }));
+// }
+
+export async function generateMetadata({params}: PageProps) {
+  const {studentId} = await params;
+  const cookie = await cookies();
+  const token = cookie.get(TOKEN_KEY)?.value;
+  const response = await getStudentInfoById(studentId, token);
+  const student = response.data;
   return {
-    id,
-    name: 'أحمد عبدالله',
-    major: 'هندسة برمجيات',
-    bio: 'أبني واجهات رقمية لا تُنسى. أدمج بين المنطق الهندسي الصارم والحس الفني العميق لخلق تجارب مستخدم تتجاوز المألوف وتترك أثراً حقيقياً.',
-    technologies: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'Framer Motion', 'Node.js', 'PostgreSQL'],
-    links: [
-      {key: 'https://github.com/', name: 'جيت هب'},
-      {key: 'https://linkedin.com/', name: 'لينكد إن'},
-      {key: 'https://portfolio.com/', name: 'معرض الأعمال'},
-      {key: 'mailto:ahmed@example.com', name: 'البريد الإلكتروني'}
-    ]
+    title: student.name,
+    description: student.bio
   };
-};
+}
 
-export default async function StudentProfilePage({params}: {params: {id: string}}) {
-  const student = await getStudentById(params.id);
+interface PageProps {
+  params: Promise<{studentId: string}>;
+}
+export default async function StudentProfilePage({params}: PageProps) {
+  const {studentId} = await params;
+  const cookie = await cookies();
+  const token = cookie.get(TOKEN_KEY)?.value;
+  const response = await getStudentInfoById(studentId, token);
+  const student = response.data;
 
   if (!student) {
     notFound();
@@ -34,7 +50,7 @@ export default async function StudentProfilePage({params}: {params: {id: string}
 
         <StudentAvatar name={student.name} />
 
-        <StudentTech technologies={student.technologies} />
+        <StudentTech technologies={student.technology} />
 
         <div className='md:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
           {student.links.map((link, index) => (

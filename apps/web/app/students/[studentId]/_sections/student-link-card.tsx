@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import {IconArrowUpLeft} from '@tabler/icons-react';
 import BrandBox from '@/components/brand-box';
-import { StudentLink } from '../_types';
 import { getLinkDetails } from '../_lib/student-helpers';
+import { StudentLink } from '../../components/student-item';
 
 interface StudentLinkCardProps {
   link: StudentLink;
@@ -14,8 +14,8 @@ export const StudentLinkCard = ({link, index}: StudentLinkCardProps) => {
   const isDark = variant === 'black' || variant === 'dark-blue';
 
   return (
-    <Link href={link.key} target='_blank' rel='noopener noreferrer' className='block outline-none h-full group'>
-      <BrandBox variant={variant} className='p-8 h-[280px] flex flex-col justify-between rounded-[2.5rem] hover:scale-[0.97] hover:rounded-[3rem] transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer relative overflow-hidden'>
+    <Link href={link.name} target='_blank' rel='noopener noreferrer' className='block outline-none h-full group'>
+      <BrandBox variant={variant} className='p-8 h-70 flex flex-col justify-between rounded-[2.5rem] hover:scale-[0.97] hover:rounded-[3rem] transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer relative overflow-hidden'>
         <div className='flex justify-between items-start z-10 w-full'>
           <div className='text-sm font-bold tracking-widest opacity-50 flex flex-col gap-2'>
             <span className='font-mono'>0{index + 4}</span>
@@ -27,7 +27,7 @@ export const StudentLinkCard = ({link, index}: StudentLinkCardProps) => {
         </div>
         <div className='z-10 mt-auto'>
           <div className={`${isDark ? 'text-white/40' : 'text-black/30'} mb-6 transform group-hover:-translate-y-3 group-hover:opacity-0 transition-all duration-500 absolute`}>{icon}</div>
-          <h3 className={`text-3xl md:text-4xl font-black tracking-tighter ${isDark ? 'text-white' : 'text-[#1C2A39]'} transform group-hover:-translate-y-2 transition-transform duration-500 delay-75`}>{link.name}</h3>
+          <h3 className={`text-3xl md:text-4xl font-black tracking-tighter ${isDark ? 'text-white' : 'text-[#1C2A39]'} transform group-hover:-translate-y-2 transition-transform duration-500 delay-75`}>{link.key}</h3>
         </div>
       </BrandBox>
     </Link>
