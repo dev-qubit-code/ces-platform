@@ -1,7 +1,8 @@
 import BannerSection from './_sections/banner';
-import NewsItem, {NewsItemProps} from './components/news-item';
+import NewsList from './_sections/news-list';
+import NewsItem, {INews} from './components/news-item';
 
-const listOfNews: NewsItemProps[] = [
+const listOfNews: INews[] = [
   {
     id: '1',
     title: 'معرض CES 2023: أحدث الابتكارات في مجال التكنولوجيا',
@@ -49,11 +50,7 @@ const page = () => {
   return (
     <div className='custom-container'>
       <BannerSection />
-      <div className='mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-        {listOfNews.map((news, index) => (
-          <NewsItem key={index} {...news} />
-        ))}
-      </div>
+      <NewsList />
     </div>
   );
 };

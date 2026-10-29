@@ -8,14 +8,15 @@ import {Badge} from '@repo/ui/components/ui/badge';
 import {cn} from 'cn';
 import {useRouter} from 'next/navigation';
 
-export interface NewsItemProps {
+export interface INews {
   id: string;
   title: string;
+  thumbnailUrl?: string;
   description: string;
   date: string;
 }
 
-function NewsItem({id, title, description, date}: NewsItemProps) {
+function NewsItem({id, title, thumbnailUrl, description, date}: INews) {
   const [isExpired, setIsExpired] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -40,7 +41,7 @@ function NewsItem({id, title, description, date}: NewsItemProps) {
       className='cursor-pointer w-full rounded-3xl p-3 group hover:bg-[#F7F7F7] hover:shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.749),inset_4px_6px_12px_rgba(28,42,57,0.161)] transition-all duration-300'
     >
       <div className='flex items-center justify-center rounded-xl bg-[#FFF4CC] shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.749),inset_4px_6px_12px_rgba(28,42,57,0.161)]'>
-        <Image src={PaperBg} alt='Paper bg' className='object-cover' />
+        <Image src={thumbnailUrl || PaperBg} alt='Paper bg' className='object-cover' />
       </div>
 
       <div className='p-3'>

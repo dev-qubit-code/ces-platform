@@ -1,8 +1,8 @@
 import type {TPaginationResponse} from '../type';
-import type {CreateNewsInput, NewsArticle, UpdateNewsInput} from '@/feature/news/type';
-import type {ArticleApiResponse, ArticlesApiPageResponse, CreateArticleApiRequest, UpdateArticleApiRequest} from './type';
+import type {ArticleApiResponse, ArticlesApiPageResponse} from './type';
+import { INews } from '@/app/news/components/news-item';
 
-export function articleApiToClient(article: ArticleApiResponse): NewsArticle {
+export function articleApiToClient(article: ArticleApiResponse): INews {
   return {
     id: article.id,
     title: article.title,
@@ -12,25 +12,25 @@ export function articleApiToClient(article: ArticleApiResponse): NewsArticle {
   };
 }
 
-export function articlesPageApiToClient(page: ArticlesApiPageResponse): TPaginationResponse<NewsArticle> {
+export function articlesPageApiToClient(page: ArticlesApiPageResponse): TPaginationResponse<INews> {
   return {
     ...page,
     items: page.items.map(articleApiToClient)
   };
 }
 
-export function createNewsInputToApi(input: CreateNewsInput): CreateArticleApiRequest {
-  return {title: input.title, date: input.date, description: input.description, thumbnail: input.thumbnailFile};
-}
+// export function createNewsInputToApi(input: CreateNewsInput): CreateArticleApiRequest {
+//   return {title: input.title, date: input.date, description: input.description, thumbnail: input.thumbnailFile};
+// }
 
-export function updateNewsInputToApi(input: UpdateNewsInput): UpdateArticleApiRequest {
-  return {
-    title: input.title,
-    date: input.date,
-    description: input.description,
-    ...(input.thumbnailFile ? {thumbnail: input.thumbnailFile} : {})
-  };
-}
+// export function updateNewsInputToApi(input: UpdateNewsInput): UpdateArticleApiRequest {
+//   return {
+//     title: input.title,
+//     date: input.date,
+//     description: input.description,
+//     ...(input.thumbnailFile ? {thumbnail: input.thumbnailFile} : {})
+//   };
+// }
 
 // export function articleRequestToFormData(request: CreateArticleApiRequest | UpdateArticleApiRequest): FormData {
 //   const formData = new FormData();
