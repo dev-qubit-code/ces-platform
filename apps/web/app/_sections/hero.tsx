@@ -1,13 +1,13 @@
 import BrandBox from '@/components/brand-box';
-import { Button } from '@repo/ui/components/ui/button';
-import { Input } from '@repo/ui/components/ui/input';
-import { IconSearch } from '@tabler/icons-react';
+import {Button} from '@repo/ui/components/ui/button';
+import {Input} from '@repo/ui/components/ui/input';
+import {IconSearch} from '@tabler/icons-react';
 import Paper from '@/public/home/paper.png';
 import Paper1 from '@/public/home/paper-1.png';
 import PdfImage from '@/public/home/pdf-image.png';
 import CodeBoxAndFunctionality from '../_components/code-box-and-functionalty';
-
 import Image from 'next/image';
+import {redirect} from 'next/navigation';
 
 const HeroSection = () => {
   return (
@@ -23,12 +23,21 @@ const HeroSection = () => {
           </h1>
           <p className='text-text-secondary text-lg my-3'>اختبارات سابقة وملازم يرفعها طلاب هندسة الحاسوب، ويراجعها فريق الجمعية قبل ما توصلك.</p>
           {/* Search Input */}
-          <BrandBox className='flex relative gap-3 items-center pe-2 ps-9 h-15 z-2'>
-            <IconSearch className='text-gray-500 absolute right-4' />
-            <Input placeholder='اسم المادة، مثلاً: نظم التشغيل' className='text-black text-lg! border-none focus-visible:ring-0 focus:none w-full' />
-            <Button variant={'website-ice-cream'} className={'w-20 h-11 absolute top-1/2 -translate-y-1/2 left-4'}>
-              ابحث
-            </Button>
+          <BrandBox className='relative h-15 z-2'>
+            <form
+              action={async formData => {
+                'use server';
+                const search = formData.get('search');
+                if (search) redirect(`tests?search=${search}`);
+              }}
+              className='flex relative gap-3 items-center h-full pe-2 ps-9 '
+            >
+              <IconSearch className='text-gray-500 absolute right-4' />
+              <Input id='search' name='search' placeholder='اسم المادة، مثلاً: نظم التشغيل' className='text-black text-lg! border-none focus-visible:ring-0 focus:none w-full' />
+              <Button type='submit' variant={'website-ice-cream'} className={'w-20 h-11 absolute top-1/2 -translate-y-1/2 left-4'}>
+                ابحث
+              </Button>
+            </form>
           </BrandBox>
           <BrandBox variant='light-blue' className='absolute rotate-30 top-10 left-15 rounded-xl w-16 h-15' />
           <BrandBox variant='ice-cream' className='absolute -bottom-15 -left-15  rounded-full w-50 h-50' />
@@ -66,6 +75,6 @@ const HeroSection = () => {
       </div>
     </>
   );
-}
+};
 
-export default HeroSection
+export default HeroSection;

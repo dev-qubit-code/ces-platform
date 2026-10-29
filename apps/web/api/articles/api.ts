@@ -5,13 +5,23 @@ import {ARTICLES} from '../api-endpoint';
 import type {TPaginationResponse} from '../type';
 import {articleApiToClient, articlesPageApiToClient} from './transform';
 import type {ArticleApiResponse, ArticlesApiPageResponse, TArticlesParams} from './type';
-import { VERSION_ONE } from '../base-instance';
-import { INews } from '@/app/news/components/news-item';
+import {VERSION_ONE} from '../base-instance';
+import {INews} from '@/app/news/components/news-item';
+import {serverApi} from '../server-instance';
 
 export const ARTICLES_KEY = (params?: TArticlesParams) => ['ARTICLES', params] as const;
 
 async function getAllArticles(params: TArticlesParams): Promise<AxiosResponse<TPaginationResponse<INews>>> {
   const response = await clientApi.get<ArticlesApiPageResponse>(`${VERSION_ONE}/${ARTICLES}`, {params});
+  return {...response, data: articlesPageApiToClient(response.data)};
+}
+export async function getAllArticlesByServer(params: TArticlesParams, token?: string): Promise<AxiosResponse<TPaginationResponse<INews>>> {
+  const response = await serverApi.get<ArticlesApiPageResponse>(`${VERSION_ONE}/${ARTICLES}`, {
+    params,
+    headers: {
+      Authorization: token ? `Bearer ${token}` : ''
+    }
+  });
   return {...response, data: articlesPageApiToClient(response.data)};
 }
 

@@ -1,15 +1,16 @@
 import type {AxiosResponse} from 'axios';
 import {useMutation, useQuery, type UseMutationOptions, type UseQueryOptions} from '@tanstack/react-query';
-import { toast } from 'sonner';
+import {toast} from 'sonner';
 
-import { VERSION_ONE } from '../base-instance';
+import {VERSION_ONE} from '../base-instance';
 import {APPROVED, STATUS, TESTS} from '../api-endpoint';
 import type {TPaginationResponse} from '../type';
 import type {TCreateTestBody, TCreateTestResponse, TTestByIdResponse, TTestResponse, TTestsParams, TUpdateTestBody} from './type';
 import {TestsDtoTransform} from './transform';
 import type {TTestStatus} from '@/enum/test-status.enum';
-import { TTest } from '@/app/tests/_components/test-item';
-import { clientApi } from '../client-instance';
+import {TTest} from '@/app/tests/_components/test-item';
+import {clientApi} from '../client-instance';
+import {serverApi} from '../server-instance';
 
 export const TESTS_KEY = (params?: TTestsParams) => ['TESTS', params] as const;
 
@@ -23,7 +24,21 @@ export async function getAllTests(params: TTestsParams) {
     }
   };
 }
-
+export async function getAllTestsByServer(params: TTestsParams, token?: string) {
+  const response = await serverApi.get<TPaginationResponse<TTestResponse>>(`${VERSION_ONE}/${TESTS}`, {
+    params,
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+  return {
+    ...response,
+    data: {
+      ...response.data,
+      items: TestsDtoTransform(response.data.items)
+    }
+  };
+}
 
 export function useTests<TData = AxiosResponse<TPaginationResponse<TTest>>>(params: TTestsParams, queryOption?: Omit<UseQueryOptions<AxiosResponse<TPaginationResponse<TTest>>, Error, TData, ReturnType<typeof TESTS_KEY>>, 'queryKey' | 'queryFn'>) {
   return useQuery<AxiosResponse<TPaginationResponse<TTest>>, Error, TData, ReturnType<typeof TESTS_KEY>>({
@@ -55,7 +70,6 @@ export function useTests<TData = AxiosResponse<TPaginationResponse<TTest>>>(para
 // function changeTestStatus({id, status}: {id: string; status: TTestStatus}) {
 //   return api.put<TTestResponse>(`${VERSION_ONE}/${TESTS}/${id}/${STATUS}`, {status});
 // }
-
 
 // export function useTestById<TData = AxiosResponse<TTestByIdResponse>>(id: string, queryOption?: Omit<UseQueryOptions<AxiosResponse<TTestByIdResponse>, Error, TData>, 'queryKey' | 'queryFn'>) {
 //   return useQuery<AxiosResponse<TTestByIdResponse>, Error, TData>({

@@ -6,14 +6,29 @@ import {NOTES} from '../api-endpoint';
 import type {TPaginationResponse} from '../type';
 import type {TCreateNoteBody, TCreateNoteResponse, TNoteByIdResponse, TNoteResponse, TNotesParams, TUpdateNoteBody} from './type';
 import {NotesDtoTransform} from './transform';
-import { VERSION_ONE } from '../base-instance';
-import { serverApi } from '../server-instance';
-import { TMemories } from '@/app/memoirs/_components/file-card';
+import {VERSION_ONE} from '../base-instance';
+import {serverApi} from '../server-instance';
+import {TMemories} from '@/app/memoirs/_components/file-card';
 
 export const NOTES_KEY = (params?: TNotesParams) => ['NOTES', params] as const;
 
 async function getAllNotes(params: TNotesParams) {
   const response = await clientApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {params});
+  return {
+    ...response,
+    data: {
+      ...response.data,
+      items: NotesDtoTransform(response.data.items)
+    }
+  };
+}
+export async function getAllNotesByServer(params: TNotesParams, token?: string) {
+  const response = await serverApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {
+    params,
+    headers: {
+      Authorization: token ? `Bearer ${token}` : undefined
+    }
+  });
   return {
     ...response,
     data: {

@@ -1,9 +1,16 @@
+import {getAllArticlesByServer} from '@/api/articles/api';
 import BrandBox from '@/components/brand-box';
-import { Badge } from '@repo/ui/components/ui/badge';
-import { Button } from '@repo/ui/components/ui/button';
+import {TOKEN_KEY} from '@/lib/constant';
+import {Badge} from '@repo/ui/components/ui/badge';
+import {Button} from '@repo/ui/components/ui/button';
+import {cookies} from 'next/headers';
 import Link from 'next/link';
 
-const NewsSection = () => {
+const NewsSection = async () => {
+  const cookie = await cookies();
+  const token = cookie.get(TOKEN_KEY)?.value;
+  // const response = await getAllArticlesByServer({page: 1, pageSize: 3}, token);
+  // const listOfNews = response.data.items;
   return (
     <div className='mt-20'>
       {/* Header */}
@@ -52,6 +59,6 @@ const NewsSection = () => {
       </div>
     </div>
   );
-}
+};
 
-export default NewsSection
+export default NewsSection;

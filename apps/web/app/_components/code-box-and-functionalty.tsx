@@ -3,6 +3,7 @@
 import BrandBox from '@/components/brand-box';
 import EditableCode from './editable-code';
 import CodeBox from '@/components/code-box';
+import {useRouter} from 'next/navigation';
 
 const initialCode = `// Search for an exam
 const exam = await ces.exams.find({
@@ -15,6 +16,7 @@ exam.status;
 exam.download();`;
 
 export default function CodeBoxAndFunctionality() {
+  const router = useRouter();
   async function handleSearch(code: string) {
     const match = code.match(/subject\s*:\s*["']([^"']+)["']/);
 
@@ -24,7 +26,7 @@ export default function CodeBoxAndFunctionality() {
       console.error('Subject not found');
       return;
     }
-    console.log('Searching for:', subject);
+    router.push(`/tests?search=${encodeURI(subject)}`);
   }
 
   return (
