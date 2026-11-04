@@ -1,1 +1,1 @@
-export {TESTS_KEY, useCreateTest, useDeleteTest, useTestById, useTests, useUpdateTest} from './api';
+export {TESTS_KEY, useTests} from './api';

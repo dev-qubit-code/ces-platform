@@ -1,6 +1,11 @@
 import type {TTestResponse} from './type';
 import {TTest, TestType} from '@/app/tests/_components/test-item';
 
+export const TEST_KIND = {
+  monthly: 0,
+  midterm: 1,
+  final: 2
+};
 const TestKindMap: Record<number, TestType> = {
   0: 'monthly',
   1: 'midterm',

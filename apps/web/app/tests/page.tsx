@@ -7,7 +7,7 @@ interface PageSearchParams {
   pageSize?: number;
   search?: string;
   testType?: string;
-  year?: string;
+  year?: number;
 }
 interface PageProps {
   searchParams: Promise<PageSearchParams>;

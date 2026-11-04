@@ -5,6 +5,10 @@ export type TTestsParams = {
   page: number;
   pageSize: number;
   Status?: TTestStatus;
+  SortColumn?: string;
+  SortDirection?: 'asc' | 'desc';
+  TestKind?: number;
+  Year?: number;
 };
 export type TTestResponse = {
   id: string;
