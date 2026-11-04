@@ -85,6 +85,13 @@ export function getRouters(role: UserRole) {
               }
             },
             {
+              path: '/logs',
+              lazy: async () => {
+                const {default: Component} = await import('@/feature/system-logs');
+                return {Component};
+              }
+            },
+            {
               path: '/about',
               lazy: async () => {
                 const {default: Component} = await import('@/feature/about');

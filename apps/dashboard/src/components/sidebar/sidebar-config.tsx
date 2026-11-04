@@ -80,6 +80,11 @@ export function getSidebarData(role: UserRole): SidebarData {
             url: '/issus'
           },
           {
+            title: 'سجلات النظام',
+            icon: Bug,
+            url: '/logs'
+          },
+          {
             title: 'نبدة المطورين',
             badge: 'v1.0.0',
             url: '/about',
