@@ -1,4 +1,4 @@
-import {LayoutDashboard, Bug, ListTodo, Package, Users, MessagesSquare, ShieldCheck, Command, InfoIcon, Users2} from 'lucide-react';
+import {LayoutDashboard, Bug, ListTodo, Package, Users, MessagesSquare, ShieldCheck, Command, InfoIcon, Users2, Logs} from 'lucide-react';
 import type {SidebarData} from './type';
 import type {UserRole} from '@/enum/user-role.enum';
 
@@ -81,7 +81,7 @@ export function getSidebarData(role: UserRole): SidebarData {
           },
           {
             title: 'سجلات النظام',
-            icon: Bug,
+            icon: Logs,
             url: '/logs'
           },
           {
