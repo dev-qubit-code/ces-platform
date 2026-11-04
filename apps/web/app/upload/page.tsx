@@ -27,6 +27,7 @@ function UploadContent() {
   const [activeType, setActiveType] = useState<UploadType>(() => getType(filterParam));
   // Sync selected type when navigating to /upload with a different filter.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setActiveType(getType(filterParam));
   }, [filterParam]);
   function handleTypeChange(type: UploadType) {

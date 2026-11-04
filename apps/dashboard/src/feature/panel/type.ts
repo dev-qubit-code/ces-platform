@@ -5,3 +5,9 @@ export type TRecentExams = {
   examTitle: string;
   timeAgo: string;
 };
+
+export type TLog = {
+  // id: string;
+  message: string;
+  logDateTime: string;
+};

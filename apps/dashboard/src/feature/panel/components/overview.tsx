@@ -1,6 +1,10 @@
 import {Bar, BarChart, ResponsiveContainer, XAxis, YAxis} from 'recharts';
 
 // تم تعديل الأشهر لتكون بالعربية وتغيير اسم المفتاح إلى activities (يمثل الملفات، الاختبارات، والمشاركات)
+export interface IChartData {
+  name: string;
+  activities: number;
+}
 const data = [
   {name: 'يناير', activities: Math.floor(Math.random() * 50) + 10},
   {name: 'فبراير', activities: Math.floor(Math.random() * 50) + 10},
