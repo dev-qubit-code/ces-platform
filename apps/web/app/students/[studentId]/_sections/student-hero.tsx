@@ -9,6 +9,9 @@ interface StudentHeroProps {
 
 export const StudentHero = ({major, name}: StudentHeroProps) => (
   <BrandBox variant='black' className='md:col-span-12 p-5 sm:p-8 md:p-12 min-h-80 md:min-h-112.5 flex flex-col justify-between relative overflow-hidden group rounded-[2.5rem]'>
+    <div className='brand-grid pointer-events-none absolute inset-0 opacity-60' />
+    <div className='pointer-events-none absolute -top-24 -left-16 size-64 rounded-full bg-[#8FCDF2]/15 blur-3xl' />
+    <div className='pointer-events-none absolute -bottom-24 -right-16 size-64 rounded-full bg-[#D4A72C]/15 blur-3xl' />
     <div className='relative z-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-b border-white/10 pb-6'>
       <Link href='/students' className='flex items-center gap-3 text-white/60 hover:text-white transition-colors duration-500 font-bold text-sm tracking-widest group/link'>
         <IconArrowRight className='transform group-hover/link:translate-x-2 transition-transform duration-500' size={22} stroke={1.5} />

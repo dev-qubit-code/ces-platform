@@ -6,7 +6,7 @@ export default function Loading() {
     <div className='custom-container' aria-busy='true'>
       <Skeleton className='min-h-80 w-full rounded-[40px] brand-skeleton' />
       <div className='my-10 flex flex-col gap-10 lg:flex-row lg:items-start'>
-        <div className='w-full space-y-4 rounded-2xl border border-[#1C2A39]/5 bg-[#FBFDFF] px-5 py-4 lg:max-w-80'>
+        <div className='-mx-3 w-[calc(100%+1.5rem)] space-y-4 rounded-none border-x-0 border-y border-[#1C2A39]/5 bg-[#FBFDFF] px-4 py-5 md:mx-0 md:w-full md:rounded-2xl md:border-x md:px-5 md:py-4 lg:max-w-80'>
           <div className='mb-4 flex items-center justify-between'>
             <Skeleton className='h-8 w-20 brand-skeleton' />
             <Skeleton className='h-5 w-16 brand-skeleton' />

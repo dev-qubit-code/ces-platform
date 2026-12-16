@@ -17,9 +17,11 @@ const page = () => {
       <BannerSection />
       <div className='flex flex-col lg:flex-row items-stretch lg:items-start gap-5 mt-10'>
         <ReportForm />
-        <BrandBox variant='black' className='p-5 w-full lg:max-w-90 rounded-2xl'>
-          <h2 className='text-2xl sm:text-3xl'>وش يصير بعد الإرسال؟</h2>
-          <ul className='space-y-5 mt-5'>
+        <BrandBox variant='black' className='relative overflow-hidden p-5 w-full lg:max-w-90 rounded-2xl'>
+          <div className='brand-dots pointer-events-none absolute inset-0 opacity-20' />
+          <div className='pointer-events-none absolute -top-16 -left-10 size-40 rounded-full bg-[#8FCDF2]/15 blur-3xl' />
+          <h2 className='relative text-2xl sm:text-3xl'>وش يصير بعد الإرسال؟</h2>
+          <ul className='relative space-y-5 mt-5'>
             {listOfStep.map((step, index) => {
               return (
                 <div key={index} className='flex items-start gap-3'>

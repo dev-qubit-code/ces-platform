@@ -58,14 +58,14 @@ const Filters = () => {
 
   if (!isMounted) return null;
   return (
-    <div className='my-5 flex flex-wrap items-center gap-2'>
-      <Button onClick={() => setActiveTechnology('all')} variant={activeTechnology === 'all' ? 'website-purple' : 'website-white'}>
+    <div className='-mx-3 my-5 flex flex-nowrap items-center gap-2 overflow-x-auto px-3 pb-2 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0'>
+      <Button onClick={() => setActiveTechnology('all')} variant={activeTechnology === 'all' ? 'website-purple' : 'website-white'} className='shrink-0'>
         الكل
       </Button>
       {isLoading
-        ? Array.from({length: 6}).map((_, index) => <Skeleton key={index} className='h-10 w-28 rounded-xl brand-skeleton' />)
+        ? Array.from({length: 6}).map((_, index) => <Skeleton key={index} className='h-10 w-28 shrink-0 rounded-xl brand-skeleton' />)
         : skills.map(skill => (
-            <Button key={skill.id} onClick={() => setActiveTechnology(skill.name)} variant={activeTechnology === skill.name ? 'website-purple' : 'website-white'}>
+            <Button key={skill.id} onClick={() => setActiveTechnology(skill.name)} variant={activeTechnology === skill.name ? 'website-purple' : 'website-white'} className='shrink-0'>
               {skill.name}
             </Button>
           ))}

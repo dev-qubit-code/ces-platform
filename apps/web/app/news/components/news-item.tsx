@@ -42,8 +42,9 @@ function NewsItem({id, title, thumbnailUrl, description, date}: INews) {
   return (
     <Link href={`/news/${id}`} className='block h-full outline-none'>
       <BrandBox className='flex h-full w-full cursor-pointer flex-col rounded-3xl p-3 transition-all duration-300 group hover:-translate-y-0.5 hover:bg-[#F7F7F7] hover:shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.749),inset_4px_6px_12px_rgba(28,42,57,0.161)]'>
-        <div className='flex h-40 items-center justify-center overflow-hidden rounded-xl bg-[#FFF4CC] shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.749),inset_4px_6px_12px_rgba(28,42,57,0.161)]'>
-          <Image src={thumbnailUrl || PaperBg} alt={title} className={cn('h-full w-full', thumbnailUrl ? 'object-cover' : 'object-contain p-3')} />
+        <div className='relative flex h-40 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-[#FFF4CC] via-[#FFF9E6] to-[#F5E0A0] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'>
+          {!thumbnailUrl && <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />}
+          <Image src={thumbnailUrl || PaperBg} alt={title} className={cn('relative h-full w-full', thumbnailUrl ? 'object-cover' : 'object-contain p-3 drop-shadow-md')} />
         </div>
 
         <div className='flex flex-1 flex-col p-3'>

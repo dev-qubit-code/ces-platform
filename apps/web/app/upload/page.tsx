@@ -58,15 +58,17 @@ function UploadContent() {
 
   return (
     <div className='custom-container space-y-6 sm:space-y-10 py-6 sm:py-10'>
-      <BrandBox variant='light-green' className='flex min-h-75 w-full flex-col lg:flex-row gap-6 items-start lg:items-center justify-between overflow-hidden p-6 sm:p-8 lg:p-12'>
-        <div className='flex-2 space-y-4 sm:space-y-5'>
-          <span className='block font-medium text-sm sm:text-base'>الرئيسية / الرفع والمشاركة</span>
+      <BrandBox variant='light-green' className='relative flex min-h-75 w-full flex-col lg:flex-row gap-6 items-start lg:items-center justify-between overflow-hidden p-6 sm:p-8 lg:p-12'>
+        <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />
+        <div className='pointer-events-none absolute -top-20 -left-16 size-56 rounded-full bg-white/40 blur-3xl' />
+        <div className='relative flex-2 space-y-4 sm:space-y-5'>
+          <span className='inline-flex w-fit items-center gap-2 rounded-full border border-[#1C2A39]/10 bg-white/45 px-3 py-1 text-xs sm:text-sm font-bold text-[#1C2A39]/80 backdrop-blur-sm'>الرئيسية / الرفع والمشاركة</span>
           <h1 className='mb-4 text-4xl font-bold sm:text-5xl md:text-7xl'>شـــارك زملاءك</h1>
           <p className='max-w-2xl text-base leading-relaxed sm:text-lg md:text-xl'>بدون تسجيل دخول. كل ما ترفعه يراجعه فريق الجمعية قبل ما يظهر للطلاب لضمان الجودة والفائدة.</p>
         </div>
-        <div className='relative me-8 hidden h-full grid-cols-3 place-content-center items-center gap-2 lg:grid'>
+        <div className='relative me-8 hidden h-full grid-cols-3 place-content-center items-center gap-2.5 lg:grid'>
           {listOfRandomTags.map((tag, index) => (
-            <Button key={tag} variant={listOfButtonVariants[index]} className={cn('pointer-events-none h-15 cursor-default rounded-xl', index === 3 && 'col-span-2')}>
+            <Button key={tag} variant={listOfButtonVariants[index]} className={cn('pointer-events-none h-15 cursor-default rounded-xl shadow-md', index === 3 && 'col-span-2')}>
               {tag}
             </Button>
           ))}
