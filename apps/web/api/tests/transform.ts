@@ -20,6 +20,7 @@ export function TestsDtoTransform(data: TTestResponse[]): TTest[] {
     // TODO: Add It From BC
     image: '',
     date: item.date,
-    type: TestKindMap[item.kind] ?? 'monthly'
+    type: TestKindMap[item.kind] ?? 'monthly',
+    fileUrl: item.fileUrl
   }));
 }

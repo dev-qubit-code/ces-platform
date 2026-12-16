@@ -1,17 +1,17 @@
-import type {ISSUE_PRIORITY} from '@/enum/issus-priority.enum';
-export type TIssuePriority = keyof typeof ISSUE_PRIORITY;
+export type TReportPriority = 0 | 1 | 2;
+
 export type TReportResponse = {
   id: string;
   title: string;
   description: string;
-  priority: TIssuePriority;
+  priority: number;
   createdAtUtc: string;
 };
 
 export type TCreateReportBody = {
   title: string;
   description: string;
-  priority: TIssuePriority;
+  priority: TReportPriority;
 };
 
 export type TReportsParams = {
@@ -19,5 +19,3 @@ export type TReportsParams = {
   page: number;
   pageSize: number;
 };
-
-export type TReportsResponse = TReportResponse[];

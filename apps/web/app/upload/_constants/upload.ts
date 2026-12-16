@@ -1,19 +1,7 @@
-export const subjectOptions = [
-  {label: 'هياكل البيانات', value: 'ds'},
-  {label: 'الدوائر المنطقية', value: 'logic'},
-  {label: 'البرمجة بلغة C', value: 'c'}
-];
-
-export const doctorOptions = [
-  {label: 'د. أحمد', value: 'ahmed'},
-  {label: 'د. محمد', value: 'mohammed'},
-  {label: 'د. فاطمة', value: 'fatima'}
-];
-
 export const examTypeOptions = [
-  {label: 'نصفي', value: 'midterm'},
-  {label: 'نهائي', value: 'final'},
-  {label: 'شهري', value: 'quiz'}
+  {label: 'شهري', value: '0'},
+  {label: 'نصفي', value: '1'},
+  {label: 'نهائي', value: '2'}
 ];
 
 export const linkTypeOptions = [

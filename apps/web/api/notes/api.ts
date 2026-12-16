@@ -39,19 +39,19 @@ export async function getAllNotesByServer(params: TNotesParams, token?: string) 
 }
 
 async function getNoteById(id: string) {
-  return serverApi.get<TNoteByIdResponse>(`${VERSION_ONE}/${NOTES}/${id}`);
+  return clientApi.get<TNoteByIdResponse>(`${VERSION_ONE}/${NOTES}/${id}`);
 }
 
 function createNote(body: TCreateNoteBody) {
-  return serverApi.post<TCreateNoteResponse>(`${VERSION_ONE}/${NOTES}`, body);
+  return clientApi.post<TCreateNoteResponse>(`${VERSION_ONE}/${NOTES}`, body);
 }
 
 function updateNote({id, data}: {id: string; data: TUpdateNoteBody}) {
-  return serverApi.put<TNoteResponse>(`${VERSION_ONE}/${NOTES}/${id}`, data);
+  return clientApi.put<TNoteResponse>(`${VERSION_ONE}/${NOTES}/${id}`, data);
 }
 
 function deleteNote(id: string) {
-  return serverApi.delete<TNoteResponse>(`${VERSION_ONE}/${NOTES}/${id}`);
+  return clientApi.delete<TNoteResponse>(`${VERSION_ONE}/${NOTES}/${id}`);
 }
 
 /* Hooks */
@@ -83,8 +83,8 @@ export function useCreateNote(option?: Omit<UseMutationOptions<AxiosResponse<TCr
         exact: false
       });
 
-      toast.success('تم إنشاء المذكرة', {
-        description: 'تم إنشاء المذكرة بنجاح.'
+      toast.success('تم رفع الملزمة', {
+        description: 'تم استلام الملزمة وسيتم مراجعتها قبل نشرها.'
       });
 
       option?.onSuccess?.(...args);

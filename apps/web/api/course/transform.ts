@@ -1,5 +1,4 @@
-import type {TCourse} from '@/feature/courses/type';
-import type {TCourseResponse} from './type';
+import type {TCourse, TCourseResponse} from './type';
 
 export function CoursesDtoTransform(data: TCourseResponse[]): TCourse[] {
   return data.map(course => ({

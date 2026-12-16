@@ -22,44 +22,53 @@ export interface TStudent {
 
 function StudentItem({name, id, major, technology, bio, whatsappNumber}: TStudent) {
   return (
-    <BrandBox className='flex flex-col w-full p-3 rounded-3xl'>
-      <div className='flex justify-center items-center rounded-xl bg-[#FFF4CC] shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.749),inset_4px_6px_12px_rgba(28,42,57,0.161)]'>
-        <Image src={PaperBg} alt='Paper bg' className='object-cover' />
+    <BrandBox className='flex h-full w-full flex-col rounded-3xl p-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md'>
+      <div className='flex h-36 items-center justify-center overflow-hidden rounded-xl bg-[#FFF4CC] shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.749),inset_4px_6px_12px_rgba(28,42,57,0.161)]'>
+        <Image src={PaperBg} alt='Paper bg' className='h-full w-full object-contain p-2' />
       </div>
-      <div className='flex-1 p-3 flex flex-col'>
+      <div className='flex flex-1 flex-col p-3'>
         <div className='flex items-start gap-3'>
-          <BrandBox variant='purple' className='font-bold text-3xl min-w-12 min-h-12 flex items-center justify-center rounded-xl'>
+          <BrandBox variant='purple' className='flex size-12 shrink-0 items-center justify-center rounded-xl text-2xl font-bold'>
             {name.charAt(0).toUpperCase()}
           </BrandBox>
           <div className='min-w-0 flex-1'>
-            <h4 className='text-2xl font-bold'>{name}</h4>
-            <Badge size='lg' className='my-2 rounded-lg bg-[#F1EDFE] text-[#33287A]'>
+            <h4 className='line-clamp-1 text-xl sm:text-2xl font-bold text-[#1C2A39]'>{name}</h4>
+            <Badge size='lg' className='mt-1 rounded-lg bg-[#F1EDFE] text-[#33287A]'>
               {major}
             </Badge>
           </div>
         </div>
-        <CustomTooltip content={bio} className='mb-3 overflow-hidden'>
-          <p className='text-lg text-gray-700  cursor-help'>{bio.length > 150 ? `${bio.slice(0, 150)}...` : bio}</p>
+        <CustomTooltip content={bio} className='my-3 overflow-hidden'>
+          <p className='line-clamp-3 cursor-help text-base leading-7 text-gray-700'>{bio}</p>
         </CustomTooltip>
-        <div className='flex flex-wrap items-center gap-2 my-2'>
-          {technology.map(tech => (
-            <Badge key={tech} size='lg' className='p-3 bg-[#F1EDFE] text-[#33287A] text-md font-bold rounded-lg'>
-              {tech}
-            </Badge>
-          ))}
-        </div>
+        {technology.length > 0 && (
+          <div className='mb-3 flex flex-wrap items-center gap-2'>
+            {technology.slice(0, 4).map(tech => (
+              <Badge key={tech} size='lg' className='rounded-lg bg-[#F1EDFE] p-2.5 text-sm font-bold text-[#33287A]'>
+                {tech}
+              </Badge>
+            ))}
+            {technology.length > 4 && (
+              <Badge size='lg' className='rounded-lg bg-[#EEF5FA] p-2.5 text-sm font-bold text-[#1C2A39]/70'>
+                +{technology.length - 4}
+              </Badge>
+            )}
+          </div>
+        )}
 
-        <div className='flex items-center gap-2'>
-          <Link href={`students/${id}`} className='flex-1'>
+        <div className='mt-auto flex items-center gap-2 pt-1'>
+          <Link href={`/students/${id}`} className='flex-1'>
             <Button variant='website-purple' className='w-full rounded-xl'>
               عرض الأعمال
             </Button>
           </Link>
-          <Link href={`https://wa.me/${whatsappNumber}`} target='_blank' rel='noopener noreferrer'>
-            <Button variant='website-white'>
-              <IconMessage className='size-6 rounded-xl' stroke={2} />
-            </Button>
-          </Link>
+          {whatsappNumber && (
+            <Link href={`https://wa.me/${whatsappNumber}`} target='_blank' rel='noopener noreferrer' aria-label={`تواصل مع ${name} عبر واتساب`}>
+              <Button variant='website-white' className='rounded-xl'>
+                <IconMessage className='size-6' stroke={2} />
+              </Button>
+            </Link>
+          )}
         </div>
       </div>
     </BrandBox>

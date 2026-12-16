@@ -5,8 +5,9 @@ import TestItem from '../_components/test-item';
 import TestsListSkeleton from '../_components/test-list-skelton';
 import {AppPagination} from '@/components/app-pagenation';
 import {usePagination} from '@/hooks/use-pagination';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {TEST_KIND} from '@/api/tests/transform';
+import {TEST_STATUS} from '@/enum/test-status.enum';
 interface SearchParams {
   page?: number;
   pageSize?: number;
@@ -20,41 +21,31 @@ interface TestListProps {
 
 const sortOptions = [
   {label: 'الأحدث', value: 'latest'},
-  {label: 'الأقدم', value: 'oldest'},
-  {label: 'الأكثر مشاهدة', value: 'most-viewed'},
-  {label: 'الأقل مشاهدة', value: 'least-viewed'}
+  {label: 'الأقدم', value: 'oldest'}
 ];
-const SORT_COLUMN: Record<string, string> = {
-  latest: 'CreatedAt',
-  oldest: 'CreatedAt',
-  'most-viewed': 'ViewCount',
-  'least-viewed': 'ViewCount'
-};
 const SORT_DIRECTION: Record<string, 'asc' | 'desc'> = {
   latest: 'desc',
-  oldest: 'asc',
-  'most-viewed': 'desc',
-  'least-viewed': 'asc'
+  oldest: 'asc'
 };
 function TestList({searchParams}: TestListProps) {
-  const [page, setPage] = useState(searchParams.page || 1);
-  const [pageSize, setPageSize] = useState(searchParams.pageSize || 10);
+  const [page, setPage] = useState(Number(searchParams.page) || 1);
+  const [pageSize, setPageSize] = useState(Number(searchParams.pageSize) || 10);
   const [order, setOrder] = useState('latest');
   const params = searchParams;
-  const testKind = params.testType as keyof typeof TEST_KIND;
-  const SortColumn = SORT_COLUMN[order];
+  const testKind = params.testType && params.testType !== 'all' ? TEST_KIND[params.testType as keyof typeof TEST_KIND] : undefined;
   const SortDirection = SORT_DIRECTION[order];
-  const {data, isLoading} = useTests(
+  const {data, isLoading, isFetching} = useTests(
     {
       page,
       pageSize,
       search: params.search?.trim(),
-      TestKind: TEST_KIND[testKind],
+      Status: TEST_STATUS.approved,
+      TestKind: testKind,
       Year: params.year,
-      SortColumn: SortColumn,
-      SortDirection: SortDirection
+      SortColumn: 'Date',
+      SortDirection
     },
-    {select: response => response.data}
+    {select: response => response.data, placeholderData: prev => prev}
   );
   const tests = data?.items || [];
   const paginationProps = usePagination({
@@ -62,6 +53,13 @@ function TestList({searchParams}: TestListProps) {
     setPage,
     setPageSize
   });
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPage(Number(params.page) || 1);
+  }, [params.page]);
+
+
   if (isLoading) {
     return <TestsListSkeleton />;
   }
@@ -70,18 +68,27 @@ function TestList({searchParams}: TestListProps) {
     <div className='flex-1 flex items-center flex-col gap-4'>
       <div className='min-h-50 w-full'>
         {/* item number and Sort */}
-        <div className='flex items-center justify-between mb-4'>
-          <span className='font-bold'>{data?.totalCount} اختبار</span>
+        <div className='flex flex-wrap items-center justify-between gap-3 mb-4'>
+          <span className='font-bold'>
+            {data?.totalCount ?? 0} اختبار {isFetching && <span className='text-sm font-normal text-muted-foreground'>- جارٍ التحديث...</span>}
+          </span>
           <Select label='الترتيب' value={order} onValueChange={value => setOrder(value)} options={sortOptions} outerClassName='w-40 gap-x-4 flex-row items-center' />
         </div>
-        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-          {tests.map((test, index) => (
-            <TestItem key={index} {...test} />
-          ))}
-        </div>
+        {tests.length === 0 ? (
+          <div className='flex min-h-50 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-[#1C2A39]/15 bg-[#FBFDFF] p-8 text-center'>
+            <p className='text-xl font-bold text-[#1C2A39]'>لا توجد اختبارات مطابقة</p>
+            <p className='text-sm text-[#1C2A39]/60'>جرّب تغيير نوع الاختبار أو السنة أو كلمة البحث.</p>
+          </div>
+        ) : (
+          <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+            {tests.map((test, index) => (
+              <TestItem key={test.id ?? index} {...test} />
+            ))}
+          </div>
+        )}
       </div>
       {/* Pagination */}
-      <AppPagination {...paginationProps!} />
+      {paginationProps && <AppPagination {...paginationProps} />}
     </div>
   );
 }

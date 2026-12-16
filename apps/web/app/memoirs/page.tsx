@@ -23,7 +23,7 @@ const page = async (props: PageProps) => {
   return (
     <div className='custom-container'>
       <BannerSection />
-      <div className='flex items-start gap-10 my-10'>
+      <div className='flex flex-col lg:flex-row items-start gap-10 my-10'>
         {/* filters */}
         <Suspense>
           <Filters />
@@ -31,7 +31,7 @@ const page = async (props: PageProps) => {
         {/* items */}
         <FileList searchParams={searchParams} />
       </div>
-      <BrandBox variant='black' className='p-8 flex items-center justify-between rounded-3xl'>
+      <BrandBox variant='black' className='p-8 flex flex-col md:flex-row gap-5 items-start md:items-center justify-between rounded-3xl'>
         <div className='space-y-3'>
           <h3 className='text-4xl font-bold'>عندك ملزمة أو ملخص مفيد؟</h3>
           <p>شاركه مع زملائك. يراجعه فريق الجمعية وينشره باسمك إذا حبيت.</p>

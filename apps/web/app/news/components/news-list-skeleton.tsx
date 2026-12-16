@@ -6,26 +6,17 @@ interface NewsSkeletonProps {
 
 function NewsItemSkeleton() {
   return (
-    <div className='w-full rounded-3xl border p-3'>
-      {/* Image */}
-      <Skeleton className='h-36 w-full rounded-xl bg-muted-foreground/20' />
+    <div className='flex h-full w-full flex-col rounded-3xl border border-[#1C2A39]/5 bg-[#FBFDFF] p-3'>
+      <Skeleton className='h-40 w-full rounded-xl brand-skeleton' />
 
-      {/* Content */}
-      <div className='p-3'>
-        {/* Title */}
-        <Skeleton className='mb-3 h-7 w-4/5 bg-muted-foreground/20' />
+      <div className='flex flex-1 flex-col p-3'>
+        <Skeleton className='mb-2 h-6 w-4/5 brand-skeleton' />
+        <Skeleton className='mb-1 h-4 w-full brand-skeleton' />
+        <Skeleton className='mb-3 h-4 w-3/4 brand-skeleton' />
 
-        {/* Description */}
-        <div className='space-y-2'>
-          <Skeleton className='h-4 w-full bg-muted-foreground/20' />
-          <Skeleton className='h-4 w-full bg-muted-foreground/20' />
-          <Skeleton className='h-4 w-3/4 bg-muted-foreground/20' />
-        </div>
-
-        {/* Status and Date */}
-        <div className='mt-3 flex items-center gap-2'>
-          <Skeleton className='h-10 w-20 rounded-lg bg-muted-foreground/20' />
-          <Skeleton className='h-10 w-24 rounded-lg bg-muted-foreground/20' />
+        <div className='mt-auto flex items-center gap-2'>
+          <Skeleton className='h-9 w-20 rounded-lg brand-skeleton' />
+          <Skeleton className='h-9 w-24 rounded-lg brand-skeleton' />
         </div>
       </div>
     </div>

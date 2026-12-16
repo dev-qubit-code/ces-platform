@@ -1,41 +1,33 @@
 import {notFound} from 'next/navigation';
 import {StudentHero, StudentBio, StudentAvatar, StudentTech, StudentLinkCard} from './_sections';
 import {getStudentInfoById} from '@/api/student-infos/api';
-import {cookies} from 'next/headers';
-import {TOKEN_KEY} from '@/lib/constant';
 
-// TODO : Make a Cookie Token variable in ENV for Get All Student
-// export async function generateStaticParams() {
-//   const cookie = await cookies();
-//   const token = cookie.get(TOKEN_KEY)?.value;
-//   const response = await getAllStudentInfosByServer({page: 1, pageSize: 1000}, token);
-//   const students = response.data.items;
-//   return students.map((student: {id: string}) => ({
-//     studentId: student.id
-//   }));
-// }
+interface PageProps {
+  params: Promise<{studentId: string}>;
+}
+
+async function getStudent(studentId: string) {
+  try {
+    const response = await getStudentInfoById(studentId);
+    return response.data;
+  } catch {
+    return null;
+  }
+}
 
 export async function generateMetadata({params}: PageProps) {
   const {studentId} = await params;
-  const cookie = await cookies();
-  const token = cookie.get(TOKEN_KEY)?.value;
-  const response = await getStudentInfoById(studentId, token);
-  const student = response.data;
+  const student = await getStudent(studentId);
+  if (!student) return {title: 'الطالب غير موجود'};
   return {
     title: student.name,
     description: student.bio
   };
 }
 
-interface PageProps {
-  params: Promise<{studentId: string}>;
-}
 export default async function StudentProfilePage({params}: PageProps) {
   const {studentId} = await params;
-  const cookie = await cookies();
-  const token = cookie.get(TOKEN_KEY)?.value;
-  const response = await getStudentInfoById(studentId, token);
-  const student = response.data;
+  const student = await getStudent(studentId);
 
   if (!student) {
     notFound();
@@ -52,11 +44,13 @@ export default async function StudentProfilePage({params}: PageProps) {
 
         <StudentTech technologies={student.technology} />
 
-        <div className='md:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
-          {student.links.map((link, index) => (
-            <StudentLinkCard key={link.key} link={link} index={index} />
-          ))}
-        </div>
+        {student.links.length > 0 && (
+          <div className='md:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
+            {student.links.map((link, index) => (
+              <StudentLinkCard key={`${link.key}-${index}`} link={link} index={index} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,21 +1,4 @@
-import type {TIssue} from '@/feature/issus/type';
-
-import type {TReportResponse, TCreateReportBody} from './type';
-import {ISSUE_PRIORITY} from '@/enum/issus-priority.enum';
-
-export function ReportDtoTransform(data: TReportResponse): TIssue {
-  return {
-    id: data.id,
-    title: data.title,
-    description: data.description,
-    priority: ISSUE_PRIORITY[data.priority],
-    createdAt: data.createdAtUtc
-  };
-}
-
-export function ReportsDtoTransform(data: TReportResponse[]): TIssue[] {
-  return data.map(ReportDtoTransform);
-}
+import type {TCreateReportBody, TReportResponse} from './type';
 
 export function CreateReportDtoTransform(data: TCreateReportBody): TCreateReportBody {
   return {
@@ -24,3 +7,5 @@ export function CreateReportDtoTransform(data: TCreateReportBody): TCreateReport
     priority: data.priority
   };
 }
+
+export type {TReportResponse};

@@ -1,7 +1,6 @@
-import type {TLecturers} from '@/feature/lecturers/type';
-import type {TTeacherResponse} from './type';
+import type {TTeacher, TTeacherResponse} from './type';
 
-export function TeachersDtoTransform(data: TTeacherResponse[]): TLecturers[] {
+export function TeachersDtoTransform(data: TTeacherResponse[]): TTeacher[] {
   return data.map(item => ({
     id: item.id,
     name: item.name,

@@ -12,18 +12,20 @@ export interface DataTablePaginationProps {
 }
 
 export function AppPagination({page, pageSize, total, onPageChange, onPageSizeChange}: DataTablePaginationProps) {
-  const pageCount = Math.ceil(total / pageSize);
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  const navButtonClass = 'size-9 rounded-xl border-[#1C2A39]/10 bg-white text-[#1C2A39] hover:bg-[#EEF5FA] hover:text-[#0E4E84]';
 
   return (
-    <div dir='ltr' className='flex items-center justify-between px-2'>
-      <div className='text-sm text-muted-foreground'>{total} row(s)</div>
+    <div dir='rtl' className='flex w-full flex-col items-center justify-between gap-4 rounded-2xl bg-[#FBFDFF] px-4 py-3 shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.06)] sm:flex-row'>
+      <div className='text-sm text-[#1C2A39]/60'>
+        إجمالي <span className='font-bold text-[#1C2A39]'>{total}</span> نتيجة
+      </div>
 
-      <div className='flex items-center gap-6'>
+      <div className='flex flex-wrap items-center justify-center gap-3 sm:gap-5'>
         <div className='flex items-center gap-2'>
-          <p className='text-sm font-medium'>Rows per page</p>
-
+          <span className='text-sm text-[#1C2A39]/70'>لكل صفحة</span>
           <Select value={String(pageSize)} onValueChange={value => onPageSizeChange(Number(value))}>
-            <SelectTrigger className='h-8 w-18'>
+            <SelectTrigger className='h-9 w-18 rounded-xl border-0 bg-[#EEF5FA] text-[#1C2A39] shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.14)]'>
               <SelectValue />
             </SelectTrigger>
 
@@ -37,37 +39,29 @@ export function AppPagination({page, pageSize, total, onPageChange, onPageSizeCh
           </Select>
         </div>
 
-        <div className='w-25 text-center text-sm font-medium'>
-          Page {page} of {pageCount || 1}
-        </div>
-
-        <div className='flex items-center gap-2'>
-          <Button variant='outline' size='icon' className='hidden size-8 lg:flex' onClick={() => onPageChange(1)} disabled={page <= 1}>
-            <span className='sr-only'>Go to first page</span>
-            <ChevronsLeft />
+        <div className='flex items-center gap-1.5'>
+          <Button variant='outline' size='icon' className={`${navButtonClass} hidden sm:flex`} onClick={() => onPageChange(1)} disabled={page <= 1}>
+            <span className='sr-only'>الصفحة الأولى</span>
+            <ChevronsRight />
           </Button>
 
-          <Button variant='outline' size='icon' className='size-8' onClick={() => onPageChange(page - 1)} disabled={page <= 1}>
-            <span className='sr-only'>Go to previous page</span>
-            <ChevronLeft />
-          </Button>
-
-          <Button
-            variant='outline'
-            size='icon'
-            className='size-8'
-            onClick={() => {
-              onPageChange(page => page + 1);
-            }}
-            disabled={page >= pageCount}
-          >
-            <span className='sr-only'>Go to next page</span>
+          <Button variant='outline' size='icon' className={navButtonClass} onClick={() => onPageChange(previous => Math.max(1, previous - 1))} disabled={page <= 1}>
+            <span className='sr-only'>الصفحة السابقة</span>
             <ChevronRight />
           </Button>
 
-          <Button variant='outline' size='icon' className='hidden size-8 lg:flex' onClick={() => onPageChange(pageCount)} disabled={page >= pageCount}>
-            <span className='sr-only'>Go to last page</span>
-            <ChevronsRight />
+          <span className='min-w-24 text-center text-sm font-bold text-[#1C2A39]'>
+            صفحة {page} من {pageCount}
+          </span>
+
+          <Button variant='outline' size='icon' className={navButtonClass} onClick={() => onPageChange(previous => Math.min(pageCount, previous + 1))} disabled={page >= pageCount}>
+            <span className='sr-only'>الصفحة التالية</span>
+            <ChevronLeft />
+          </Button>
+
+          <Button variant='outline' size='icon' className={`${navButtonClass} hidden sm:flex`} onClick={() => onPageChange(pageCount)} disabled={page >= pageCount}>
+            <span className='sr-only'>الصفحة الأخيرة</span>
+            <ChevronsLeft />
           </Button>
         </div>
       </div>

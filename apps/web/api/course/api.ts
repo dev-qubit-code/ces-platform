@@ -4,14 +4,14 @@ import {useMutation, useQuery, type UseMutationOptions, type UseQueryOptions} fr
 
 import {toast} from 'sonner';
 
-import {api, queryClient, VERSION_ONE} from '../client-instance';
+import {clientApi as api, queryClient} from '../client-instance';
+import {VERSION_ONE} from '../base-instance';
 
 import {COURSES} from '../api-endpoint';
 
 import type {TPaginationResponse} from '../type';
 
-import type {TCourseByIdResponse, TCourseResponse, TCoursesParams, TCreateCourseBody, TCreateCourseResponse, TUpdateCourseBody} from './type';
-import type {TCourse} from '@/feature/courses/type';
+import type {TCourse, TCourseByIdResponse, TCourseResponse, TCoursesParams, TCreateCourseBody, TCreateCourseResponse, TUpdateCourseBody} from './type';
 import {CoursesDtoTransform} from './transform';
 
 export const COURSES_KEY = (params?: TCoursesParams) => ['COURSES', params] as const;

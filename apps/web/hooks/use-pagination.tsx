@@ -21,8 +21,9 @@ export function usePagination<T>({pagination, setPage, setPageSize}: UsePaginati
     url.set('page', String(currentPageDebounce));
     url.set('pageSize', String(currentPageSizeDebounce));
     const queryString = url.toString();
-    router.push(!!currentPageSizeDebounce || !!currentPageDebounce ? `${pathname}?${queryString}` : pathname);
-  }, [currentPageDebounce, currentPageSizeDebounce, pathname]);
+    if (queryString === searchParams.toString()) return;
+    router.push(`${pathname}?${queryString}`);
+  }, [currentPageDebounce, currentPageSizeDebounce, pathname, router, searchParams]);
 
   if (!pagination) return undefined;
 

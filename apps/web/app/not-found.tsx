@@ -1,0 +1,22 @@
+import Link from 'next/link';
+import BrandBox from '@/components/brand-box';
+import {Button} from '@repo/ui/components/ui/button';
+import {IconHome} from '@tabler/icons-react';
+
+export default function NotFound() {
+  return (
+    <div className='custom-container py-16'>
+      <BrandBox variant='ice-cream' className='mx-auto flex max-w-2xl flex-col items-center gap-5 rounded-[2.5rem] p-6 sm:p-12 text-center'>
+        <span className='text-6xl sm:text-8xl font-black text-[#1C2A39]'>404</span>
+        <h1 className='text-2xl sm:text-3xl font-bold text-[#1C2A39]'>الصفحة غير موجودة</h1>
+        <p className='text-base sm:text-lg text-[#1C2A39]/70'>يبدو أن الرابط الذي فتحته غير صحيح أو أن المحتوى لم يعد متاحًا.</p>
+        <Link href='/'>
+          <Button variant='website-primary' className='gap-2 rounded-xl'>
+            <IconHome size={20} />
+            العودة للرئيسية
+          </Button>
+        </Link>
+      </BrandBox>
+    </div>
+  );
+}

@@ -13,6 +13,7 @@ import ExamForm from './_sections/exam-form';
 import MemoirForm from './_sections/memoir-form';
 import PortfolioForm from './_sections/portfolio-form';
 import UploadTypeCard from './_components/upload-type-card';
+import {BrandLoader, Spinner} from '@/components/loader';
 
 function getType(filterParam: string | null): UploadType {
   if (filterParam === 'memoir') return 'memoir';
@@ -20,11 +21,18 @@ function getType(filterParam: string | null): UploadType {
   return 'exam';
 }
 
+const loaderLabels: Record<UploadType, {label: string; description: string}> = {
+  exam: {label: 'جارٍ رفع الاختبار...', description: 'لا تغلق الصفحة حتى ينتهي الرفع'},
+  memoir: {label: 'جارٍ رفع الملزمة...', description: 'لا تغلق الصفحة حتى ينتهي الرفع'},
+  portfolio: {label: 'جارٍ حفظ ملف الأعمال...', description: 'لا تغلق الصفحة حتى ينتهي الحفظ'}
+};
+
 function UploadContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const filterParam = searchParams.get('filter');
   const [activeType, setActiveType] = useState<UploadType>(() => getType(filterParam));
+  const [isSubmitting, setIsSubmitting] = useState(false);
   // Sync selected type when navigating to /upload with a different filter.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -41,22 +49,22 @@ function UploadContent() {
   const listOfButtonVariants: VariantProps<typeof buttonVariants>['variant'][] = ['website-white', 'website-ice-cream', 'website-white', 'website-white', 'website-vanilla'];
   const renderSection = (): JSX.Element => {
     const sections: Record<UploadType, JSX.Element> = {
-      exam: <ExamForm />,
-      memoir: <MemoirForm />,
-      portfolio: <PortfolioForm />
+      exam: <ExamForm onPendingChange={setIsSubmitting} />,
+      memoir: <MemoirForm onPendingChange={setIsSubmitting} />,
+      portfolio: <PortfolioForm onPendingChange={setIsSubmitting} />
     };
     return sections[activeType];
   };
 
   return (
-    <div className='custom-container space-y-10 py-10'>
-      <BrandBox variant='light-green' className='flex min-h-75 w-full items-center justify-between overflow-hidden p-12'>
-        <div className='flex-2 space-y-5'>
-          <span className='block font-medium'>الرئيسية / الرفع والمشاركة</span>
-          <h1 className='mb-4 text-5xl font-bold md:text-7xl'>شـــارك زملاءك</h1>
-          <p className='max-w-2xl text-lg leading-relaxed md:text-xl'>بدون تسجيل دخول. كل ما ترفعه يراجعه فريق الجمعية قبل ما يظهر للطلاب لضمان الجودة والفائدة.</p>
+    <div className='custom-container space-y-6 sm:space-y-10 py-6 sm:py-10'>
+      <BrandBox variant='light-green' className='flex min-h-75 w-full flex-col lg:flex-row gap-6 items-start lg:items-center justify-between overflow-hidden p-6 sm:p-8 lg:p-12'>
+        <div className='flex-2 space-y-4 sm:space-y-5'>
+          <span className='block font-medium text-sm sm:text-base'>الرئيسية / الرفع والمشاركة</span>
+          <h1 className='mb-4 text-4xl font-bold sm:text-5xl md:text-7xl'>شـــارك زملاءك</h1>
+          <p className='max-w-2xl text-base leading-relaxed sm:text-lg md:text-xl'>بدون تسجيل دخول. كل ما ترفعه يراجعه فريق الجمعية قبل ما يظهر للطلاب لضمان الجودة والفائدة.</p>
         </div>
-        <div className='relative me-8 hidden h-full grid-cols-3 place-content-center items-center gap-2 md:grid'>
+        <div className='relative me-8 hidden h-full grid-cols-3 place-content-center items-center gap-2 lg:grid'>
           {listOfRandomTags.map((tag, index) => (
             <Button key={tag} variant={listOfButtonVariants[index]} className={cn('pointer-events-none h-15 cursor-default rounded-xl', index === 3 && 'col-span-2')}>
               {tag}
@@ -69,29 +77,42 @@ function UploadContent() {
         <UploadTypeCard title='ملزمة' subtitle='ملخصات ومذكرات دراسية' icon={<IconBook size={28} stroke={2} />} isActive={activeType === 'memoir'} onClick={() => handleTypeChange('memoir')} />
         <UploadTypeCard title='ملف أعمال' subtitle='أضف بياناتك لدليل الطلاب' icon={<IconBriefcase size={28} stroke={2} />} isActive={activeType === 'portfolio'} onClick={() => handleTypeChange('portfolio')} />
       </div>
-      <BrandBox variant='default' className='p-8 md:p-10'>
-        <div className='mb-8 border-b border-[#1C2A39]/10 pb-6'>
-          <h2 className='text-3xl font-bold text-[#1C2A39]'>
+      <BrandBox variant='default' className='p-4 sm:p-8 md:p-10'>
+        <div className='mb-6 sm:mb-8 border-b border-[#1C2A39]/10 pb-4 sm:pb-6'>
+          <h2 className='text-2xl sm:text-3xl font-bold text-[#1C2A39]'>
             {activeType === 'exam' && 'تفاصيل الاختبار'}
             {activeType === 'memoir' && 'تفاصيل الملزمة'}
             {activeType === 'portfolio' && 'ملف الأعمال (Portfolio)'}
           </h2>
         </div>
         {renderSection()}
-        <div className='mt-10 flex justify-end pt-8'>
-          <Button variant='website-primary' className='gap-2 rounded-xl px-10 py-6 text-lg' type='submit'>
-            <IconUpload size={22} />
-            رفع المحتوى
+        <div className='mt-8 sm:mt-10 flex justify-stretch sm:justify-end pt-6 sm:pt-8'>
+          <Button form={`${activeType}-form`} variant='website-primary' className='gap-2 rounded-xl px-6 sm:px-10 py-6 text-base sm:text-lg w-full sm:w-auto justify-center' type='submit' disabled={isSubmitting}>
+            {isSubmitting ? <Spinner size='sm' /> : <IconUpload size={22} />}
+            {isSubmitting ? 'جارٍ الرفع...' : 'رفع المحتوى'}
           </Button>
         </div>
       </BrandBox>
+      <BrandLoader visible={isSubmitting} label={loaderLabels[activeType].label} description={loaderLabels[activeType].description} />
     </div>
   );
 }
 
 export default function UploadPage() {
   return (
-    <Suspense fallback={<div className='p-10 text-center'>جاري التحميل...</div>}>
+    <Suspense
+      fallback={
+        <div className='custom-container space-y-10 py-10'>
+          <div className='h-75 w-full animate-pulse rounded-3xl brand-skeleton' />
+          <div className='grid grid-cols-1 gap-6 md:grid-cols-3'>
+            {Array.from({length: 3}).map((_, index) => (
+              <div key={index} className='h-28 animate-pulse rounded-3xl brand-skeleton' />
+            ))}
+          </div>
+          <div className='h-80 w-full animate-pulse rounded-3xl brand-skeleton' />
+        </div>
+      }
+    >
       <UploadContent />
     </Suspense>
   );

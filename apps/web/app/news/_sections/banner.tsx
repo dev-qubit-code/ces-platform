@@ -16,21 +16,21 @@ const BannerSection = () => {
   }, []);
 
   return (
-    <BrandBox variant='light-blue' className='flex h-70 w-full items-center justify-between p-12'>
-      <div className='flex-2 space-y-5'>
-        <span className='block'>الرئيسية / الأخبار</span>
-        <h1 className='mb-6 text-7xl font-bold'>الأخبـــار والفعاليات</h1>
-        <p className='w-100 text-xl text-gray-800'>دورات ومؤتمرات ومعارض الجمعية، أول ما تُعلن تلقاها هنا.</p>
+    <BrandBox variant='light-blue' className='flex min-h-70 w-full flex-col sm:flex-row gap-6 items-start sm:items-center justify-between p-6 sm:p-8 lg:p-12'>
+      <div className='flex-2 space-y-4 sm:space-y-5'>
+        <span className='block text-sm sm:text-base'>الرئيسية / الأخبار</span>
+        <h1 className='text-3xl sm:text-5xl lg:text-7xl font-bold'>الأخبـــار والفعاليات</h1>
+        <p className='max-w-xl text-base sm:text-lg lg:text-xl text-gray-800'>دورات ومؤتمرات ومعارض الجمعية، أول ما تُعلن تلقاها هنا.</p>
       </div>
 
-      <div className='relative me-8 h-full'>
-        <div className='size-40 rotate-5 overflow-hidden rounded-3xl'>
-          <BrandBox className='flex h-10 w-full items-center justify-center rounded-t-xl rounded-b-none bg-[#E8603C] text-xl font-bold text-white'>{currentDate ? monthNames[currentDate.getMonth()] : '...'}</BrandBox>
+      <div className='relative hidden sm:block me-4 lg:me-8 shrink-0'>
+        <div className='size-32 sm:size-40 rotate-5 overflow-hidden rounded-3xl'>
+          <BrandBox className='flex h-8 sm:h-10 w-full items-center justify-center rounded-t-xl rounded-b-none bg-[#E8603C] text-base sm:text-xl font-bold text-white'>{currentDate ? monthNames[currentDate.getMonth()] : '...'}</BrandBox>
 
-          <BrandBox className='flex h-full w-full justify-center rounded-t-none pt-8 text-5xl font-bold'>{currentDate ? dayNames[currentDate.getDay()] : '...'}</BrandBox>
+          <BrandBox className='flex h-full w-full justify-center rounded-t-none pt-5 sm:pt-8 text-3xl sm:text-5xl font-bold'>{currentDate ? dayNames[currentDate.getDay()] : '...'}</BrandBox>
         </div>
 
-        <BrandBox variant='vanilla' className='absolute -bottom-6 -left-10 size-20' />
+        <BrandBox variant='vanilla' className='absolute -bottom-6 -left-10 size-16 sm:size-20' />
       </div>
     </BrandBox>
   );

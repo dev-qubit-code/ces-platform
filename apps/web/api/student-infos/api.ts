@@ -7,7 +7,7 @@ import {STUDENT_INFOS} from '../api-endpoint';
 
 import type {TPaginationResponse} from '../type';
 
-import type {TCreateStudentInfoBody, TStudentInfoResponse, TStudentInfosParams} from './type';
+import type {TCreateStudentInfoBody, TSkillResponse, TStudentInfoResponse, TStudentInfosParams} from './type';
 
 import {CreateStudentInfoDtoTransform, StudentInfoDtoTransform, StudentInfosDtoTransform} from './transform';
 
@@ -17,6 +17,19 @@ import {TStudent} from '@/app/students/components/student-item';
 import {serverApi} from '../server-instance';
 
 export const STUDENT_INFOS_KEY = (params?: TStudentInfosParams) => ['STUDENT_INFOS', params] as const;
+export const SKILLS_KEY = ['SKILLS'] as const;
+
+async function getAllSkills() {
+  return clientApi.get<TSkillResponse[]>(`${VERSION_ONE}/${STUDENT_INFOS}/skills`);
+}
+
+export function useSkills<TData = AxiosResponse<TSkillResponse[]>>(queryOption?: Omit<UseQueryOptions<AxiosResponse<TSkillResponse[]>, Error, TData>, 'queryKey' | 'queryFn'>) {
+  return useQuery<AxiosResponse<TSkillResponse[]>, Error, TData>({
+    ...queryOption,
+    queryKey: SKILLS_KEY,
+    queryFn: getAllSkills
+  });
+}
 
 async function getAllStudentInfos(params: TStudentInfosParams) {
   const response = await clientApi.get<TPaginationResponse<TStudentInfoResponse>>(`${VERSION_ONE}/${STUDENT_INFOS}`, {params});
@@ -32,9 +45,7 @@ async function getAllStudentInfos(params: TStudentInfosParams) {
 export async function getAllStudentInfosByServer(params: TStudentInfosParams, token?: string) {
   const response = await serverApi.get<TPaginationResponse<TStudentInfoResponse>>(`${VERSION_ONE}/${STUDENT_INFOS}`, {
     params,
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
+    headers: token ? {Authorization: `Bearer ${token}`} : {}
   });
 
   return {
@@ -48,9 +59,7 @@ export async function getAllStudentInfosByServer(params: TStudentInfosParams, to
 
 export async function getStudentInfoById(id: string, token?: string) {
   const response = await serverApi.get<TStudentInfoResponse>(`${VERSION_ONE}/${STUDENT_INFOS}/${id}`, {
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
+    headers: token ? {Authorization: `Bearer ${token}`} : {}
   });
   return {
     ...response,
@@ -91,8 +100,8 @@ export function useCreateStudentInfo(option?: Omit<UseMutationOptions<AxiosRespo
         exact: false
       });
 
-      toast.success('تم إنشاء معلومات الطالب', {
-        description: 'تم إنشاء معلومات الطالب بنجاح.'
+      toast.success('تم رفع ملف الأعمال', {
+        description: 'سيظهر ملفك في دليل الطلاب بعد مراجعة الفريق.'
       });
 
       option?.onSuccess?.(...args);

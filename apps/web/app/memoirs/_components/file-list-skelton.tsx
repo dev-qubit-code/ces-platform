@@ -8,26 +8,15 @@ interface FilesListSkeletonProps {
 
 function FileCardSkeleton() {
   return (
-    <div className='flex w-full items-center gap-4 rounded-xl border p-3'>
-      {/* PDF icon */}
-      <Skeleton className='size-[55px] shrink-0 rounded-lg bg-muted-foreground/20' />
+    <div className='flex h-full w-full items-center gap-3 sm:gap-4 rounded-2xl border border-[#1C2A39]/5 bg-[#FBFDFF] p-3 sm:p-4'>
+      <Skeleton className='size-12 sm:size-14 shrink-0 rounded-xl brand-skeleton' />
 
-      {/* File information */}
-      <div className='flex min-w-0 flex-1 flex-col items-start gap-2'>
-        {/* File name */}
-        <Skeleton className='h-7 w-3/4 rounded-md bg-muted-foreground/20' />
-
-        {/* Badges */}
-        <div className='flex max-w-full flex-wrap items-center gap-2'>
-          <Skeleton className='h-7 w-24 rounded-lg bg-muted-foreground/20' />
-          <Skeleton className='h-7 w-28 rounded-lg bg-muted-foreground/20' />
+      <div className='flex min-w-0 flex-1 flex-col gap-2.5'>
+        <Skeleton className='h-6 w-4/5 brand-skeleton' />
+        <div className='flex flex-wrap items-center gap-2'>
+          <Skeleton className='h-7 w-24 rounded-lg brand-skeleton' />
+          <Skeleton className='h-7 w-28 rounded-lg brand-skeleton' />
         </div>
-      </div>
-
-      {/* Actions */}
-      <div className='flex shrink-0 flex-col gap-3'>
-        <Skeleton className='size-10 rounded-xl bg-muted-foreground/20' />
-        <Skeleton className='size-10 rounded-xl bg-muted-foreground/20' />
       </div>
     </div>
   );
@@ -35,22 +24,27 @@ function FileCardSkeleton() {
 
 function FilesListSkeleton({count = 9}: FilesListSkeletonProps) {
   return (
-    <div className='flex-1'>
-      {/* Item number and sort */}
-      <div className='mb-4 flex items-center justify-between'>
-        <Skeleton className='h-6 w-24 rounded-md bg-muted-foreground/20' />
-
-        <div className='flex items-center gap-4'>
-          <Skeleton className='h-5 w-14 rounded-md bg-muted-foreground/20' />
-          <Skeleton className='h-10 w-40 rounded-lg bg-muted-foreground/20' />
+    <div className='w-full flex-1'>
+      <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
+        <Skeleton className='h-6 w-24 brand-skeleton' />
+        <div className='flex items-center gap-3'>
+          <Skeleton className='h-5 w-14 brand-skeleton' />
+          <Skeleton className='h-10 w-36 rounded-xl brand-skeleton' />
         </div>
       </div>
 
-      {/* Files grid */}
       <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
         {Array.from({length: count}).map((_, index) => (
           <FileCardSkeleton key={index} />
         ))}
+      </div>
+
+      <div className='mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#FBFDFF] px-4 py-4'>
+        <Skeleton className='h-5 w-24 brand-skeleton' />
+        <div className='flex items-center gap-3'>
+          <Skeleton className='h-9 w-28 rounded-xl brand-skeleton' />
+          <Skeleton className='h-9 w-40 rounded-xl brand-skeleton' />
+        </div>
       </div>
     </div>
   );

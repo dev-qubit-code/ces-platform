@@ -3,9 +3,11 @@ import BrandBox from '@/components/brand-box';
 import Input from '@/components/input';
 import Select from '@/components/select';
 import {Button} from '@repo/ui/components/ui/button';
+import {Skeleton} from '@repo/ui/components/ui/skeleton';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {useCallback, useEffect, useState} from 'react';
 import {useDebounce} from '@repo/ui/hooks/use-debounce';
+import {useTestYears} from '@/api/tests/api';
 
 const testTypes = [
   {label: 'الكل', value: 'all'},
@@ -13,13 +15,7 @@ const testTypes = [
   {label: 'نصفي', value: 'midterm'},
   {label: 'نهائي', value: 'final'}
 ];
-const years = [
-  {label: 'الكل', value: 'all'},
-  {label: '2023', value: '2023'},
-  {label: '2022', value: '2022'},
-  {label: '2021', value: '2021'},
-  {label: '2020', value: '2020'}
-];
+
 const Filters = () => {
   const searchParams = useSearchParams();
   const [searchFilter, setSearchFilter] = useState<string>(searchParams.get('search') || '');
@@ -28,11 +24,20 @@ const Filters = () => {
   const [isMounted, setIsMounted] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  const {data, isLoading} = useTestYears({select: res => res.data});
+  const yearOptions = [{label: 'الكل', value: 'all'}, ...(data ?? []).sort((a, b) => b - a).map(year => ({label: String(year), value: String(year)}))];
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMounted(true);
   }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSearchFilter(searchParams.get('search') || '');
+    setTestFilter(searchParams.get('testType') || 'all');
+    setYearFilter(searchParams.get('year') || 'all');
+  }, [searchParams]);
 
   const createQueryString = useCallback(
     (name: string, value: string) => {
@@ -42,46 +47,35 @@ const Filters = () => {
       } else {
         params.set(name, value);
       }
+      params.delete('page');
       return params.toString();
     },
     [searchParams]
   );
 
-  function FilterChange(type: 'search' | 'level' | 'testType' | 'year', value: string) {
+  function FilterChange(type: 'search' | 'testType' | 'year', value: string) {
     const queryString = createQueryString(type, value);
-
     router.push(queryString ? `${pathname}?${queryString}` : pathname);
   }
+
   function handleClearFilters() {
     setSearchFilter('');
     setTestFilter('all');
     setYearFilter('all');
     router.push(pathname);
   }
+
   const searchDebounced = useDebounce(searchFilter);
-  const testDebounced = useDebounce(testFilter);
-  const yearDebounced = useDebounce(yearFilter);
 
   useEffect(() => {
-    FilterChange('search', searchDebounced);
+    const current = searchParams.get('search') || '';
+    if (searchDebounced !== current) FilterChange('search', searchDebounced);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchDebounced]);
-  useEffect(() => {
-    if (testDebounced === '') {
-      FilterChange('testType', 'all');
-    } else FilterChange('testType', testDebounced);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [testDebounced]);
-  useEffect(() => {
-    if (yearDebounced === '') {
-      FilterChange('year', 'all');
-    } else FilterChange('year', yearDebounced);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [yearDebounced]);
 
   if (!isMounted) return null;
   return (
-    <BrandBox className='max-w-80 px-5 py-4 rounded-2xl space-y-4'>
+    <BrandBox className='w-full lg:max-w-80 px-5 py-4 rounded-2xl space-y-4'>
       <div className='flex justify-between items-center mb-4'>
         <h5 className='text-2xl font-bold'>تصفية</h5>
         <Button variant={'link'} className={'text-[#1468AE]'} onClick={handleClearFilters}>
@@ -96,7 +90,15 @@ const Filters = () => {
         <div>
           {testTypes.map(testType => {
             return (
-              <Button key={testType.value} onClick={() => setTestFilter(testType.value)} variant={testFilter === testType.value ? 'website-primary' : 'website-white'} className='mr-2 mb-2 rounded-xl'>
+              <Button
+                key={testType.value}
+                onClick={() => {
+                  setTestFilter(testType.value);
+                  FilterChange('testType', testType.value);
+                }}
+                variant={testFilter === testType.value ? 'website-primary' : 'website-white'}
+                className='mr-2 mb-2 rounded-xl'
+              >
                 {testType.label}
               </Button>
             );
@@ -105,7 +107,22 @@ const Filters = () => {
       </div>
       {/* Date Filter */}
       <div>
-        <Select label='السنة' options={years} defaultValue={yearFilter} value={yearFilter} onValueChange={val => setYearFilter(val)} />
+        {isLoading ? (
+          <div className='space-y-2'>
+            <Skeleton className='h-5 w-16 brand-skeleton' />
+            <Skeleton className='h-11 w-full rounded-xl brand-skeleton' />
+          </div>
+        ) : (
+          <Select
+            label='السنة'
+            options={yearOptions}
+            value={yearFilter}
+            onValueChange={value => {
+              setYearFilter(value);
+              FilterChange('year', value);
+            }}
+          />
+        )}
       </div>
     </BrandBox>
   );

@@ -1,22 +1,29 @@
 'use client';
 import {Button} from '@repo/ui/components/ui/button';
+import {Skeleton} from '@repo/ui/components/ui/skeleton';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {useCallback, useEffect, useState} from 'react';
 import {useDebounce} from '@repo/ui/hooks/use-debounce';
-
-const listOfTechnologies = ['تصميم UI/UX', 'تطوير واجهات', 'تطوير خلفي', 'تطبيقات جوال', 'شبكات وأمن', 'ذكاء اصطناعي', 'تصميم جرافيك'];
+import {useSkills} from '@/api/student-infos';
 
 const Filters = () => {
-  const [activeTechnology, setActiveTechnology] = useState<string>('all');
-  const [isMounted, setIsMounted] = useState(false);
   const searchParams = useSearchParams();
+  const [activeTechnology, setActiveTechnology] = useState<string>(searchParams.get('filter') || 'all');
+  const [isMounted, setIsMounted] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  const {data, isLoading} = useSkills({select: res => res.data});
+  const skills = data ?? [];
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMounted(true);
   }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setActiveTechnology(searchParams.get('filter') || 'all');
+  }, [searchParams]);
 
   const createQueryString = useCallback(
     (name: string, value: string) => {
@@ -26,34 +33,42 @@ const Filters = () => {
       } else {
         params.set(name, value);
       }
+      params.delete('page');
       return params.toString();
     },
     [searchParams]
   );
 
-  function FilterChange(type: 'filter' | 'level' | 'testType' | 'year', value: string) {
+  function FilterChange(type: 'filter', value: string) {
     const queryString = createQueryString(type, value);
     router.push(queryString ? `${pathname}?${queryString}` : pathname);
   }
- 
+
   const activeTechnologyDebounced = useDebounce(activeTechnology);
 
   useEffect(() => {
-    if (activeTechnologyDebounced === '') {
-      FilterChange('filter', 'all');
-    } else FilterChange('filter', activeTechnologyDebounced);
+    const current = searchParams.get('filter') || 'all';
+    if (activeTechnologyDebounced === 'all') {
+      if (current !== 'all') FilterChange('filter', 'all');
+    } else if (activeTechnologyDebounced !== current) {
+      FilterChange('filter', activeTechnologyDebounced);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTechnologyDebounced]);
 
   if (!isMounted) return null;
   return (
-    <div className='flex gap-2 items-center my-5'>
-      <Button onClick={() => setActiveTechnology('all')} variant={activeTechnology === 'all' ? 'website-purple' : 'website-white'}>الكل</Button>
-      {listOfTechnologies.map(technology => (
-        <Button onClick={() => setActiveTechnology(technology)} key={technology} variant={activeTechnology === technology ? 'website-purple' : 'website-white'}>
-          {technology}
-        </Button>
-      ))}
+    <div className='my-5 flex flex-wrap items-center gap-2'>
+      <Button onClick={() => setActiveTechnology('all')} variant={activeTechnology === 'all' ? 'website-purple' : 'website-white'}>
+        الكل
+      </Button>
+      {isLoading
+        ? Array.from({length: 6}).map((_, index) => <Skeleton key={index} className='h-10 w-28 rounded-xl brand-skeleton' />)
+        : skills.map(skill => (
+            <Button key={skill.id} onClick={() => setActiveTechnology(skill.name)} variant={activeTechnology === skill.name ? 'website-purple' : 'website-white'}>
+              {skill.name}
+            </Button>
+          ))}
     </div>
   );
 };

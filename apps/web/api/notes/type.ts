@@ -2,6 +2,11 @@ export type TNotesParams = {
   search?: string;
   page: number;
   pageSize: number;
+  TeacherName?: string;
+  CourseName?: string;
+  Year?: number;
+  SortColumn?: string;
+  SortDirection?: 'asc' | 'desc';
 };
 
 export type TNoteResponse = {

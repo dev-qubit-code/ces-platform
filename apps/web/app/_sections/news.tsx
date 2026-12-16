@@ -1,62 +1,38 @@
 import {getAllArticlesByServer} from '@/api/articles/api';
 import BrandBox from '@/components/brand-box';
-import {TOKEN_KEY} from '@/lib/constant';
 import {Badge} from '@repo/ui/components/ui/badge';
-import {Button} from '@repo/ui/components/ui/button';
-import {cookies} from 'next/headers';
+import {buttonVariants} from '@repo/ui/components/ui/button';
+import {cn} from 'cn';
 import Link from 'next/link';
+import NewsItem from '../news/components/news-item';
 
 const NewsSection = async () => {
-  const cookie = await cookies();
-  const token = cookie.get(TOKEN_KEY)?.value;
-  // const response = await getAllArticlesByServer({page: 1, pageSize: 3}, token);
-  // const listOfNews = response.data.items;
+  const response = await getAllArticlesByServer({page: 1, pageSize: 3}).catch(() => null);
+  const listOfNews = response?.data.items ?? [];
+
   return (
     <div className='mt-20'>
       {/* Header */}
-      <div className='flex justify-between mb-5'>
-        <h2 className='text-5xl font-bold'>فعاليـــات الجمعية</h2>
-        <Link href={'/news'}>
-          <Button variant={'link'} className={'text-[#1468AE] font-bold'}>
-            كل الأخبار
-          </Button>
+      <div className='flex flex-col sm:flex-row gap-2 sm:items-center justify-between mb-5'>
+        <h2 className='text-3xl sm:text-5xl font-bold'>فعاليـــات الجمعية</h2>
+        <Link href={'/news'} className={cn(buttonVariants({variant: 'link'}), 'w-fit text-[#1468AE] font-bold')}>
+          كل الأخبار
         </Link>
       </div>
-      <div className='flex gap-5'>
-        <BrandBox className='flex-1 flex flex-col gap-5 px-5 pt-4 pb-8'>
-          <BrandBox variant='vanilla' className='w-full h-full'></BrandBox>
-          <div>
-            <Badge size={'lg'} className='bg-[#FFD9C9] text-[#8A2E0C] font-bold text-md rounded-lg'>
-              مؤتمر
-            </Badge>
-            <h4 className='text-4xl font-bold'>[عنوان الخبر]</h4>
-          </div>
-          <p>[وصف مختصر للخبر في سطرين، والتفاصيل كاملة داخل صفحة الخبر.]</p>
+      {listOfNews.length === 0 ? (
+        <BrandBox className='flex flex-col items-center justify-center gap-3 p-10 text-center'>
+          <Badge size={'lg'} className='bg-[#FFD9C9] text-[#8A2E0C] font-bold text-md rounded-lg'>
+            الأخبار
+          </Badge>
+          <p className='text-lg text-muted-foreground'>لا توجد أخبار منشورة حاليًا.</p>
         </BrandBox>
-        {/* BrandBox Col */}
-        <div className='flex flex-col gap-5'>
-          <BrandBox className='flex-1 flex items-center gap-5 p-4'>
-            <BrandBox variant='vanilla' className='w-40 h-50'></BrandBox>
-            <div>
-              <Badge size={'lg'} className='bg-[#FFD9C9] text-[#8A2E0C] font-bold text-md rounded-lg'>
-                مؤتمر
-              </Badge>
-              <h4 className='text-2xl font-bold'>[عنوان الخبر]</h4>
-              <p>[وصف مختصر للخبر في سطرين، والتفاصيل كاملة داخل صفحة الخبر.]</p>
-            </div>
-          </BrandBox>
-          <BrandBox className='flex-1 flex items-center gap-5 p-4'>
-            <BrandBox variant='vanilla' className='w-40 h-50'></BrandBox>
-            <div>
-              <Badge size={'lg'} className='bg-[#FFD9C9] text-[#8A2E0C] font-bold text-md rounded-lg'>
-                مؤتمر
-              </Badge>
-              <h4 className='text-2xl font-bold'>[عنوان الخبر]</h4>
-              <p>[وصف مختصر للخبر في سطرين، والتفاصيل كاملة داخل صفحة الخبر.]</p>
-            </div>
-          </BrandBox>
+      ) : (
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+          {listOfNews.map(news => (
+            <NewsItem key={news.id} {...news} />
+          ))}
         </div>
-      </div>
+      )}
     </div>
   );
 };

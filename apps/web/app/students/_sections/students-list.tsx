@@ -1,5 +1,5 @@
 'use client';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import StudentItem from '../components/student-item';
 import {useStudentInfos} from '@/api/student-infos';
 import {AppPagination} from '@/components/app-pagenation';
@@ -18,27 +18,41 @@ interface StudentsListProps {
 }
 
 const StudentsList = ({searchParams}: StudentsListProps) => {
-  const [page, setPage] = useState(searchParams.page || 1);
-  const [pageSize, setPageSize] = useState(searchParams.pageSize || 10);
-  const {data, isLoading} = useStudentInfos({page, pageSize, search: searchParams.search}, {select: data => data.data});
+  const [page, setPage] = useState(Number(searchParams.page) || 1);
+  const [pageSize, setPageSize] = useState(Number(searchParams.pageSize) || 10);
+  const skillName = searchParams.filter && searchParams.filter !== 'all' ? searchParams.filter : undefined;
+  const {data, isLoading} = useStudentInfos({page, pageSize, search: searchParams.search, SkillName: skillName}, {select: data => data.data});
   const listOfStudents = data?.items || [];
   const pagination = usePagination({
     pagination: data,
     setPage,
     setPageSize
   });
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPage(Number(searchParams.page) || 1);
+  }, [searchParams.page]);
+
   if (isLoading) return <StudentsListSkeleton />;
   return (
     <div className='flex-1 flex items-center flex-col gap-4'>
       <div className='min-h-50 w-full'>
         <span className='font-bold'>{data?.totalCount} طالب</span>
-        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-          {listOfStudents.map((student, index) => (
-            <StudentItem key={index} {...student} />
-          ))}
-        </div>
+        {listOfStudents.length === 0 ? (
+          <div className='mt-4 flex min-h-50 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-[#1C2A39]/15 bg-[#FBFDFF] p-8 text-center'>
+            <p className='text-xl font-bold text-[#1C2A39]'>لا يوجد طلاب مطابقون</p>
+            <p className='text-sm text-[#1C2A39]/60'>جرّب تغيير التقنية أو كلمة البحث.</p>
+          </div>
+        ) : (
+          <div className='mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+            {listOfStudents.map(student => (
+              <StudentItem key={student.id} {...student} />
+            ))}
+          </div>
+        )}
       </div>
-      <AppPagination {...pagination!} />
+      {pagination && <AppPagination {...pagination} />}
     </div>
   );
 };

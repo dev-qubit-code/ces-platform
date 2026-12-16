@@ -2,14 +2,14 @@ import type {AxiosResponse} from 'axios';
 import {useMutation, useQuery, type UseMutationOptions, type UseQueryOptions} from '@tanstack/react-query';
 import {toast} from 'sonner';
 
-import {api, queryClient, VERSION_ONE} from '../client-instance';
+import {clientApi as api, queryClient} from '../client-instance';
+import {VERSION_ONE} from '../base-instance';
 import {TEACHERS} from '../api-endpoint';
 
 import type {TPaginationResponse} from '../type';
 
-import type {TCreateTeacherBody, TCreateTeacherResponse, TTeacherByIdResponse, TTeacherResponse, TTeachersParams, TUpdateTeacherBody} from './type';
+import type {TCreateTeacherBody, TCreateTeacherResponse, TTeacher, TTeacherByIdResponse, TTeacherResponse, TTeachersParams, TUpdateTeacherBody} from './type';
 import {TeachersDtoTransform} from './transform';
-import type {TLecturers} from '@/feature/lecturers/type';
 
 export const TEACHERS_KEY = (params?: TTeachersParams) => ['TEACHERS', params] as const;
 
@@ -42,8 +42,8 @@ function deleteTeacher(id: string) {
 }
 
 /* Hooks */
-export function useTeachers<TData = AxiosResponse<TPaginationResponse<TLecturers>>>(params: TTeachersParams, queryOption?: Omit<UseQueryOptions<AxiosResponse<TPaginationResponse<TLecturers>>, Error, TData, ReturnType<typeof TEACHERS_KEY>>, 'queryKey' | 'queryFn'>) {
-  return useQuery<AxiosResponse<TPaginationResponse<TLecturers>>, Error, TData, ReturnType<typeof TEACHERS_KEY>>({
+export function useTeachers<TData = AxiosResponse<TPaginationResponse<TTeacher>>>(params: TTeachersParams, queryOption?: Omit<UseQueryOptions<AxiosResponse<TPaginationResponse<TTeacher>>, Error, TData, ReturnType<typeof TEACHERS_KEY>>, 'queryKey' | 'queryFn'>) {
+  return useQuery<AxiosResponse<TPaginationResponse<TTeacher>>, Error, TData, ReturnType<typeof TEACHERS_KEY>>({
     ...queryOption,
     queryKey: TEACHERS_KEY(params),
     queryFn: () => getAllTeachers(params)

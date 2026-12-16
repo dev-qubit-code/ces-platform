@@ -1,15 +1,20 @@
-import type { StudentPortfolioFormValues } from '@/feature/student-portfolios/components/edit-student-portfolio';
 import type {TPaginationResponse} from '../type';
 
 export type TStudentInfosParams = {
   search?: string;
   page: number;
   pageSize: number;
+  SkillName?: string;
+};
+
+export type TSkillResponse = {
+  id: string;
+  name: string;
 };
 
 export type TUpdateStudentInfoParams = {
   id: string;
-  data: StudentPortfolioFormValues;
+  data: TCreateStudentInfoBody;
 };
 
 export type TStudentInfoSkillResponse = {

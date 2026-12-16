@@ -19,6 +19,7 @@ export type TTestResponse = {
   courseId: string;
   teacherId: string;
   status: TTestStatus;
+  fileUrl?: string;
 };
 
 export type TCreateTestBody = {

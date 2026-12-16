@@ -30,6 +30,11 @@ async function getArticleById(id: string): Promise<AxiosResponse<INews>> {
   return {...response, data: articleApiToClient(response.data)};
 }
 
+export async function getArticleByIdByServer(id: string): Promise<AxiosResponse<INews>> {
+  const response = await serverApi.get<ArticleApiResponse>(`${VERSION_ONE}/${ARTICLES}/${id}`);
+  return {...response, data: articleApiToClient(response.data)};
+}
+
 // async function createArticle(input: CreateNewsInput): Promise<AxiosResponse<NewsArticle>> {
 //   const response = await api.post<ArticleApiResponse>(`${VERSION_ONE}/${ARTICLES}`, createNewsInputToApi(input));
 //   return {...response, data: articleApiToClient(response.data)};

@@ -11,6 +11,13 @@ export type TTeacherResponse = {
   notesCount: number;
 };
 
+export type TTeacher = {
+  id: string;
+  name: string;
+  testsCount: number;
+  filesCount: number;
+};
+
 export type TCreateTeacherBody = {
   name: string;
 };

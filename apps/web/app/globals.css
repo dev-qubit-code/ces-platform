@@ -137,3 +137,18 @@
 .custom-container {
   @apply xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-5;
 }
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.brand-skeleton {
+  background: linear-gradient(90deg, rgba(28, 42, 57, 0.07) 25%, rgba(14, 78, 132, 0.14) 37%, rgba(28, 42, 57, 0.07) 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.6s ease infinite;
+}

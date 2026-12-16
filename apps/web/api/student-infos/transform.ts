@@ -17,7 +17,7 @@ export function StudentInfoDtoTransform(data: TStudentInfoResponse): TStudent {
       };
     }),
     // TODO: Tell BC to add whatsappNumber to the backend response
-    whatsappNumber: 'whatsappNumberTest'
+    whatsappNumber: ''
   };
 }
 

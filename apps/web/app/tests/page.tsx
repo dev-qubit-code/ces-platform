@@ -17,7 +17,7 @@ const page = async (props: PageProps) => {
   return (
     <div className='custom-container'>
       <BannerSection />
-      <div className='flex items-start gap-10 mt-10'>
+      <div className='flex flex-col lg:flex-row items-start gap-10 mt-10'>
         {/* filters */}
         <Suspense>
           <Filters />
