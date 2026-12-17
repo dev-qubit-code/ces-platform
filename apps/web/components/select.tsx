@@ -20,13 +20,15 @@ type SelectProps = {
 };
 
 const Select = ({label, placeholder = 'اختر', options, value, defaultValue, onValueChange, className, outerClassName, disabled}: SelectProps) => {
-  const id = `select-${label}`;
+  const id = `select-${label || placeholder}`;
 
   return (
     <div className={cn('flex w-full flex-col gap-2', outerClassName)}>
-      <label htmlFor={id} className="text-right font-['Tajawal'] text-base leading-[19px] font-bold text-[#1C2A39]">
-        {label}
-      </label>
+      {label && (
+        <label htmlFor={id} className='text-start text-sm font-semibold text-brand-navy'>
+          {label}
+        </label>
+      )}
 
       <ShadcnSelect
         value={value}
@@ -38,8 +40,14 @@ const Select = ({label, placeholder = 'اختر', options, value, defaultValue, 
         }}
         disabled={disabled}
       >
-        <SelectTrigger id={id} className={cn('min-h-10 w-full rounded-2xl border-0 bg-[#EEF5FA] px-4 text-[#1C2A39] shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.14)] focus:ring-2 focus:ring-[#D4A72C]/50 focus:ring-offset-0', className)}>
-          <SelectValue>{options.find(option => option.value === (value ?? defaultValue))?.label ?? placeholder}</SelectValue>{' '}
+        <SelectTrigger
+          id={id}
+          className={cn(
+            'min-h-12 w-full rounded-xl border border-brand-navy/10 bg-white px-4 text-brand-navy shadow-none focus:ring-2 focus:ring-brand-blue/20 focus:ring-offset-0',
+            className
+          )}
+        >
+          <SelectValue>{options.find(option => option.value === (value ?? defaultValue))?.label ?? placeholder}</SelectValue>
         </SelectTrigger>
 
         <SelectContent>

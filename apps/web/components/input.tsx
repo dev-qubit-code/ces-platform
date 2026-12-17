@@ -7,7 +7,8 @@ type InputProps = ComponentProps<typeof ShadcnInput> & {
   unstyled?: boolean;
 };
 
-export const InputClassName = 'h-13.5 rounded-2xl border-0 bg-[#EEF5FA] px-4 text-[#1C2A39] shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.14)] placeholder:text-[#7F8B96] focus-visible:ring-2 focus-visible:ring-[#D4A72C]/50 focus-visible:ring-offset-0';
+export const InputClassName =
+  'h-12 rounded-xl border border-brand-navy/10 bg-white px-4 text-brand-navy shadow-none transition-[border-color,box-shadow] placeholder:text-brand-navy/35 focus-visible:border-brand-blue/40 focus-visible:ring-2 focus-visible:ring-brand-blue/20 focus-visible:ring-offset-0';
 
 const Input = ({label, id, className, unstyled = false, ...props}: InputProps) => {
   const inputId = id ?? `input-${label}`;
@@ -15,12 +16,20 @@ const Input = ({label, id, className, unstyled = false, ...props}: InputProps) =
   return (
     <div className={cn('flex w-full flex-col gap-2', unstyled && 'contents')}>
       {label && (
-        <label htmlFor={inputId} className='text-base leading-4.75 font-bold text-[#1C2A39]'>
+        <label htmlFor={inputId} className='text-sm font-semibold text-brand-navy'>
           {label}
         </label>
       )}
 
-      <ShadcnInput {...props} id={inputId} className={cn(!unstyled && InputClassName, unstyled && 'h-full w-full min-w-0 rounded-none border-0 bg-transparent p-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0', className)} />
+      <ShadcnInput
+        {...props}
+        id={inputId}
+        className={cn(
+          !unstyled && InputClassName,
+          unstyled && 'h-full w-full min-w-0 rounded-none border-0 bg-transparent p-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0',
+          className
+        )}
+      />
     </div>
   );
 };

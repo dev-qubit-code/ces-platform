@@ -3,39 +3,67 @@ import Link from 'next/link';
 import CESLogo from '@/public/ces-logo.png';
 import FooterYear from './footer-year';
 
-const quickLinks = [
+const siteLinks = [
+  {title: 'الرئيسية', href: '/'},
   {title: 'الاختبارات', href: '/tests'},
   {title: 'الملازم', href: '/memoirs'},
   {title: 'دليل الطلاب', href: '/students'},
-  {title: 'الأخبار', href: '/news'},
+  {title: 'الأخبار', href: '/news'}
+];
+
+const societyLinks = [
+  {title: 'عن الجمعية', href: '/about'},
   {title: 'ارفع محتوى', href: '/upload'},
-  {title: 'بلاغ', href: '/report'}
+  {title: 'أرسل بلاغاً', href: '/report'},
+  {title: 'الاختبارات', href: '/tests'}
 ];
 
 const Footer = () => {
   return (
-    <footer className='mt-20 border-t border-[#1C2A39]/10 bg-[#FBFDFF]'>
-      <div className='custom-container py-10'>
-        <div className='flex flex-col gap-8 md:flex-row md:items-start md:justify-between'>
-          <div className='max-w-md space-y-3'>
-            <div className='flex items-center gap-3'>
-              <div className='overflow-hidden rounded-full bg-white p-1 shadow-sm'>
-                <Image src={CESLogo} width={40} height={40} alt='جمعية هندسة الحاسوب' className='size-10 object-contain' />
-              </div>
-              <div>
-                <p className='text-lg font-black text-[#1C2A39]'>جمعية هندسة الحاسوب</p>
-                <p className='text-sm text-[#1C2A39]/60'>جامعة حضرموت - قسم هندسة الحاسوب</p>
-              </div>
-            </div>
-            <p className='text-sm leading-6 text-[#1C2A39]/70'>منصة تجمع الاختبارات والملازم وملفات أعمال الطلاب في مكان واحد، يرفعها الطلاب ويراجعها فريق الجمعية قبل نشرها.</p>
+    <footer className='relative flex min-h-[100svh] flex-col overflow-hidden bg-brand-navy text-white/70'>
+      <div className='hero-grain pointer-events-none absolute inset-0 opacity-10' aria-hidden='true' />
+      <div className='wrap-wide relative flex flex-1 flex-col pt-[clamp(64px,7vw,112px)]'>
+        <div className='grid gap-x-[clamp(48px,7.5vw,112px)] gap-y-10 md:grid-cols-[minmax(0,1fr)_max-content_max-content]'>
+          <div>
+            <Image src={CESLogo} alt='شعار جمعية هندسة الحاسوب' width={40} height={40} className='size-10 rounded-xl bg-white object-contain p-1' />
+            <h2 className='mt-5 max-w-[623px] text-[clamp(34px,3.8vw,56px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white'>
+              ابدأ بمراجعة مادتك.
+            </h2>
+            <p className='mb-[22px] mt-3 max-w-md text-base leading-[1.5] text-white/55'>
+              اختبارات وملازم يرفعها طلاب قسم هندسة الحاسوب في جامعة حضرموت، ويراجعها فريق الجمعية قبل النشر.
+            </p>
+            <Link href='/tests' className='install-box max-w-sm border-transparent! bg-brand-paper! text-brand-navy!'>
+              <span dir='ltr' className='truncate font-mono text-sm text-brand-navy'>
+                <span className='text-brand-gold'>$</span> ces exams --search
+              </span>
+              <span className='grid size-10 shrink-0 place-items-center rounded-lg bg-brand-navy/8 text-brand-navy transition-colors hover:bg-brand-navy/15'>
+                <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
+                  <path d='M19 12H5' />
+                  <path d='m12 19-7-7 7-7' />
+                </svg>
+              </span>
+            </Link>
           </div>
 
-          <nav aria-label='روابط سريعة' className='flex flex-col gap-3'>
-            <p className='text-base font-bold text-[#1C2A39]'>روابط سريعة</p>
-            <ul className='grid grid-cols-2 gap-x-8 gap-y-2'>
-              {quickLinks.map(link => (
+          <nav aria-label='صفحات الموقع'>
+            <h3 className='text-sm font-semibold text-white'>الموقع</h3>
+            <ul className='mt-4 space-y-2.5 text-[15px]'>
+              {siteLinks.map(link => (
                 <li key={link.href}>
-                  <Link href={link.href} className='text-sm text-[#1C2A39]/70 transition-colors hover:text-[#0E4E84]'>
+                  <Link href={link.href} className='transition-colors hover:text-white'>
+                    {link.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label='الجمعية'>
+            <h3 className='text-sm font-semibold text-white'>الجمعية</h3>
+            <ul className='mt-4 space-y-2.5 text-[15px]'>
+              {societyLinks.map(link => (
+                <li key={link.title}>
+                  <Link href={link.href} className='transition-colors hover:text-white'>
                     {link.title}
                   </Link>
                 </li>
@@ -44,9 +72,17 @@ const Footer = () => {
           </nav>
         </div>
 
-        <div className='mt-8 flex flex-col items-center justify-between gap-2 border-t border-[#1C2A39]/10 pt-5 text-sm text-[#1C2A39]/60 md:flex-row'>
-          <p>جميع الحقوق محفوظة © <FooterYear /> جمعية هندسة الحاسوب</p>
-          <p>صُنع بشغف من طلاب القسم</p>
+        <div className='mt-auto flex flex-col gap-2 border-t border-white/10 pt-6 text-sm leading-[1.45] text-white/45 sm:flex-row sm:items-center sm:justify-between'>
+          <p>
+            جميع الحقوق محفوظة © <FooterYear /> جمعية هندسة الحاسوب
+          </p>
+          <p>جامعة حضرموت · قسم هندسة الحاسوب</p>
+        </div>
+
+        <div className='mt-6 flex justify-center overflow-hidden' aria-hidden='true'>
+          <span dir='ltr' className='foot-word' style={{backgroundImage: 'linear-gradient(#ffffff 34%, #9dc6e6 100%)'}}>
+            CES
+          </span>
         </div>
       </div>
     </footer>

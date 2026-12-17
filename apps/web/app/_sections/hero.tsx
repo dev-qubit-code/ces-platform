@@ -1,93 +1,91 @@
-import BrandBox from '@/components/brand-box';
-import {Button} from '@repo/ui/components/ui/button';
-import {Input} from '@repo/ui/components/ui/input';
-import {IconSearch} from '@tabler/icons-react';
-import Paper from '@/public/home/paper.png';
-import Paper1 from '@/public/home/paper-1.png';
-import PdfImage from '@/public/home/pdf-image.png';
-import CodeBoxAndFunctionality from '../_components/code-box-and-functionalty';
+import {IconArrowLeft, IconSearch} from '@tabler/icons-react';
 import Image from 'next/image';
+import Link from 'next/link';
+import LogoImage from '@/public/ces-logo.png';
 import {redirect} from 'next/navigation';
+import SectionsShowcase from '../_components/sections-showcase';
+
+function Word({children}: {children: React.ReactNode}) {
+  return (
+    <span data-word className='-mb-[0.16em] inline-block overflow-hidden pb-[0.16em] align-top'>
+      <span className='inline-block'>{children}</span>
+    </span>
+  );
+}
 
 const HeroSection = () => {
   return (
-    <>
-      <div className='flex flex-col lg:flex-row gap-5 mb-5'>
-        <BrandBox variant='dark-blue' className='relative overflow-hidden p-6 sm:p-8 lg:p-12 flex-3'>
-          <div className='brand-grid pointer-events-none absolute inset-0' />
-          <div className='pointer-events-none absolute -top-24 -left-20 size-72 rounded-full bg-[#8FCDF2]/30 blur-3xl' />
-          <div className='pointer-events-none absolute -bottom-28 -right-16 size-72 rounded-full bg-[#D4A72C]/20 blur-3xl' />
-          <div className='pointer-events-none absolute top-10 left-10 size-24 rounded-full border border-white/15' />
-          <div className='pointer-events-none absolute top-16 left-16 size-12 rounded-full border border-dashed border-white/20' />
-          <div className='relative'>
-            <h1 className='text-5xl sm:text-7xl lg:text-8xl leading-[1.1] font-bold'>
-              ذاكِـــر من
-              <br />
-              اختبارات اللي
-              <br />
-              قبلك
-            </h1>
-            <p className='text-base sm:text-lg text-white/75 my-3'>اختبارات سابقة وملازم يرفعها طلاب هندسة الحاسوب، ويراجعها فريق الجمعية قبل ما توصلك.</p>
-            {/* Search Input */}
-            <BrandBox className='relative min-h-15 z-2'>
-              <form
-                action={async formData => {
-                  'use server';
-                  const search = String(formData.get('search') ?? '').trim();
-                  redirect(search ? `/tests?search=${encodeURIComponent(search)}` : '/tests');
-                }}
-                className='flex relative gap-3 items-center h-full pe-2 ps-2 sm:ps-9'
+    <section className='hero-bg relative overflow-hidden' aria-labelledby='hero-title'>
+      <div className='hero-grain pointer-events-none absolute inset-0' aria-hidden='true' />
+      <div className='hero-spot pointer-events-none' data-hero-spot aria-hidden='true' />
+
+      <div className='relative px-4 pb-[210px] pt-[124px] md:pb-[300px] md:pt-[198px]' data-hero>
+        <div className='mx-auto flex w-full max-w-[1377px] flex-col items-center text-center'>
+          <Link
+            href='/about'
+            data-hero-fade
+            className='mb-7 inline-flex h-[34px] max-w-full items-center gap-2 rounded-full bg-white/10 py-1 pe-3 ps-1 text-sm text-white/85 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] backdrop-blur-md transition-colors duration-150 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/80'
+          >
+            <Image src={LogoImage} alt='' width={26} height={26} className='size-6 rounded-full bg-white object-contain p-0.5' />
+            <span className='truncate'>
+              <b className='font-semibold text-white'>جمعية هندسة الحاسوب</b> · جامعة حضرموت
+            </span>
+            <IconArrowLeft size={14} className='shrink-0 text-white/70' aria-hidden='true' />
+          </Link>
+
+          <h1
+            id='hero-title'
+            className='max-w-[860px] text-balance text-[clamp(36px,5.2vw,72px)] font-semibold leading-[1.15] text-white'
+          >
+            <span className='block'>
+              <Word>كل</Word> <Word>اختبارات</Word> <Word>القسم</Word>
+            </span>
+            <span className='block'>
+              <Word>وملازمه</Word> <Word>في</Word> <Word>مكان</Word> <Word>واحد.</Word>
+            </span>
+          </h1>
+
+          <p data-hero-fade className='mt-6 max-w-[36rem] text-pretty text-[19px] leading-[1.55] text-white/80'>
+            اختبارات سابقة وملازم يرفعها طلاب هندسة الحاسوب، ويراجعها فريق الجمعية قبل النشر. ابحث عن مادتك وابدأ المراجعة.
+          </p>
+
+          <div data-hero-fade className='mt-9 flex w-full flex-col items-center justify-center gap-2.5 px-2 sm:flex-row'>
+            <form
+              action={async formData => {
+                'use server';
+                const search = String(formData.get('search') ?? '').trim();
+                redirect(search ? `/tests?search=${encodeURIComponent(search)}` : '/tests');
+              }}
+              className='hero-search'
+            >
+              <label htmlFor='search' className='sr-only'>
+                ابحث في الاختبارات
+              </label>
+              <IconSearch size={16} className='shrink-0 text-white/50' aria-hidden='true' />
+              <input id='search' name='search' type='search' placeholder='ابحث باسم المادة، مثلاً: نظم التشغيل' autoComplete='off' />
+              <button
+                type='submit'
+                className='inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-brand-gold px-4 text-sm font-bold text-brand-navy transition-colors duration-150 hover:bg-[#c79c25] active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
               >
-                <IconSearch className='text-gray-500 absolute right-4 hidden sm:block' />
-                <Input id='search' name='search' placeholder='اسم المادة، مثلاً: نظم التشغيل' className='text-black text-base sm:text-lg! border-none focus-visible:ring-0 focus:none w-full pe-20 sm:pe-24' />
-                <Button type='submit' variant={'website-ice-cream'} className={'w-16 sm:w-20 h-10 sm:h-11 absolute top-1/2 -translate-y-1/2 left-2 sm:left-4'}>
-                  ابحث
-                </Button>
-              </form>
-            </BrandBox>
+                ابحث
+              </button>
+            </form>
+
+            <Link
+              href='/tests'
+              className='inline-flex h-12 items-center gap-1.5 rounded-[11px] bg-white px-[23px] text-base font-semibold text-brand-navy transition-[background-color,transform] duration-150 hover:bg-[#f2f8fc] active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+            >
+              تصفح الاختبارات
+              <IconArrowLeft size={16} aria-hidden='true' />
+            </Link>
           </div>
-        </BrandBox>
-        <CodeBoxAndFunctionality />
+        </div>
       </div>
-      <div className='flex flex-col md:flex-row gap-5'>
-        <BrandBox variant='ice-cream' className='relative overflow-hidden p-5 flex-5 transition-transform duration-300 hover:-translate-y-1'>
-          <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />
-          <div className='relative'>
-            <h2 className='text-2xl sm:text-4xl font-bold mb-2'>الاختبـــارات</h2>
-            <p className='text-base sm:text-lg'>
-              صور اختبارات سابقة حسب <br />
-              المستوى والمادة
-            </p>
-            <div className='relative h-40'>
-              <Image src={Paper} alt='Paper' className='absolute top-0 left-5 drop-shadow-lg' />
-              <Image src={Paper1} alt='Paper1' className='absolute top-0 left-0 drop-shadow-lg' />
-            </div>
-          </div>
-        </BrandBox>
-        <BrandBox variant='vanilla' className='relative overflow-hidden p-5 flex-3 transition-transform duration-300 hover:-translate-y-1'>
-          <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />
-          <div className='relative'>
-            <h2 className='text-2xl sm:text-4xl font-bold mb-2'>المـــلازم</h2>
-            <p className='text-base sm:text-lg'>ملخصات وشرائح جاهزة للتحميل</p>
-            <Image src={PdfImage} width={150} alt='PdfImage' className='absolute bottom-0 left-1/2 -translate-x-1/2 mt-3 drop-shadow-lg' />
-          </div>
-        </BrandBox>
-        <BrandBox variant='purple' className='relative overflow-hidden p-5 flex flex-col flex-5 transition-transform duration-300 hover:-translate-y-1'>
-          <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />
-          <div className='relative flex flex-1 flex-col'>
-            <h2 className='text-2xl sm:text-4xl font-bold mb-2'>دليـــل أعمال الطلاب</h2>
-            <p className='text-base sm:text-lg'>تبحث عن مصمم أو مطور لمشروعك؟ شوف أعمال زملائك وتواصل معهم مباشرة.</p>
-            <div className='mt-auto pt-4 flex gap-2 flex-wrap'>
-              <BrandBox className='flex justify-center items-center font-bold h-8 flex-1'>Python</BrandBox>
-              <BrandBox className='flex justify-center items-center font-bold h-8 flex-1'>Linux</BrandBox>
-              <BrandBox className='flex justify-center items-center font-bold h-8 flex-1'>Flutter</BrandBox>
-              <BrandBox className='flex justify-center items-center font-bold h-8 flex-1'>React</BrandBox>
-              <BrandBox className='flex justify-center items-center font-bold h-8 flex-1'>Figma</BrandBox>
-            </div>
-          </div>
-        </BrandBox>
+
+      <div className='wrap-wide relative -mt-[150px] pb-0 pt-[22px] md:-mt-[232px]' data-hero-frame>
+        <SectionsShowcase />
       </div>
-    </>
+    </section>
   );
 };
 

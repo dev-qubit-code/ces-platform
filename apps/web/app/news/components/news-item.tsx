@@ -1,12 +1,11 @@
 'use client';
 
 import {useEffect, useState} from 'react';
-import BrandBox from '@/components/brand-box';
 import Image from 'next/image';
 import PaperBg from '@/public/home/paper.png';
-import {Badge} from '@repo/ui/components/ui/badge';
 import {cn} from 'cn';
 import Link from 'next/link';
+import {IconCalendarEvent} from '@tabler/icons-react';
 
 export interface INews {
   id: string;
@@ -39,34 +38,47 @@ function NewsItem({id, title, thumbnailUrl, description, date}: INews) {
     : '';
 
   const status = isExpired === null ? null : isExpired ? 'منتهي' : 'قادم';
+
   return (
-    <Link href={`/news/${id}`} className='block h-full outline-none'>
-      <BrandBox className='flex h-full w-full cursor-pointer flex-col rounded-3xl p-3 transition-all duration-300 group hover:-translate-y-0.5 hover:bg-[#F7F7F7] hover:shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.749),inset_4px_6px_12px_rgba(28,42,57,0.161)]'>
-        <div className='relative flex h-40 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-[#FFF4CC] via-[#FFF9E6] to-[#F5E0A0] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'>
-          {!thumbnailUrl && <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />}
-          <Image src={thumbnailUrl || PaperBg} alt={title} className={cn('relative h-full w-full', thumbnailUrl ? 'object-cover' : 'object-contain p-3 drop-shadow-md')} />
+    <Link
+      href={`/news/${id}`}
+      className='group block h-full rounded-[24px] outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2'
+    >
+      <article className='surface flex h-full w-full flex-col p-2.5 transition-shadow duration-200 group-hover:shadow-[var(--shadow-lift)]'>
+        <div className='relative flex h-44 items-center justify-center overflow-hidden rounded-[18px] bg-brand-paper'>
+          <Image
+            src={thumbnailUrl || PaperBg}
+            alt={title}
+            className={cn('h-full w-full', thumbnailUrl ? 'object-cover' : 'object-contain p-6')}
+          />
         </div>
 
-        <div className='flex flex-1 flex-col p-3'>
-          <h4 className='mb-2 line-clamp-2 text-lg sm:text-xl font-bold leading-8 text-[#1C2A39] transition-colors group-hover:text-[#0E4E84]'>{title}</h4>
+        <div className='flex flex-1 flex-col px-3 pb-3 pt-5'>
+          <h4 className='mb-2 line-clamp-2 text-lg font-bold leading-8 text-brand-navy transition-colors group-hover:text-brand-blue'>
+            {title}
+          </h4>
 
-          <p className='line-clamp-2 text-sm leading-6 text-muted-foreground'>{description}</p>
+          <p className='line-clamp-2 text-sm leading-7 text-brand-navy/60'>{description}</p>
 
-          <div className='mt-auto flex flex-wrap items-center gap-2 pt-3'>
-            {status && (
-              <Badge size='lg' className={cn('p-2.5 text-sm font-bold', isExpired ? 'bg-destructive/10 text-destructive' : 'bg-[#D6F3E4] text-success')}>
-                {status}
-              </Badge>
-            )}
-
-            {formattedDate && (
-              <Badge size='lg' className='bg-[#CFE8F8] p-2.5 text-sm font-bold text-black'>
-                {formattedDate}
-              </Badge>
-            )}
+          <div className='mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-brand-navy/8 pt-4 text-xs'>
+            <div className='flex flex-wrap items-center gap-3 text-brand-navy/55'>
+              {formattedDate && (
+                <span className='inline-flex items-center gap-1.5 font-mono'>
+                  <IconCalendarEvent size={14} aria-hidden='true' />
+                  {formattedDate}
+                </span>
+              )}
+              {status && (
+                <span className={cn('inline-flex items-center gap-1.5 font-medium', isExpired ? 'text-brand-navy/50' : 'text-brand-blue')}>
+                  <span className={cn('size-1.5 rounded-full', isExpired ? 'bg-brand-navy/30' : 'bg-brand-blue')} aria-hidden='true' />
+                  {status}
+                </span>
+              )}
+            </div>
+            <span className='font-semibold text-brand-blue'>التفاصيل</span>
           </div>
         </div>
-      </BrandBox>
+      </article>
     </Link>
   );
 }

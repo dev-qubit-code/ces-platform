@@ -1,61 +1,33 @@
-import BrandBox from '@/components/brand-box';
 import {Skeleton} from '@repo/ui/components/ui/skeleton';
 
-interface MemorizeAndTestSkeletonProps {
-  count?: number;
-}
-
-function ResourceItemSkeleton({type}: {type: 'test' | 'memorize'}) {
+function FeatureSkeleton() {
   return (
-    <BrandBox variant='list-item' className='mb-2 flex w-full items-center justify-between rounded-xl p-2'>
-      <div className='flex min-w-0 flex-1 items-center gap-3'>
-        <Skeleton className='size-[30px] shrink-0 rounded-md bg-muted-foreground/20' />
-
-        <div className='min-w-0 flex-1 space-y-2'>
-          <Skeleton className='h-5 w-3/4 bg-muted-foreground/20' />
-
-          {type === 'memorize' && <Skeleton className='h-4 w-1/3 bg-muted-foreground/20' />}
-        </div>
+    <div className='feature'>
+      <div className='feature-art art-sky'>
+        <Skeleton className='h-56 w-full max-w-[340px] rounded-[14px] bg-white/70' />
       </div>
-
-      {type === 'test' ? (
-        <div className='me-2 flex shrink-0 gap-2'>
-          <Skeleton className='h-8 w-20 rounded-lg bg-muted-foreground/20' />
-          <Skeleton className='h-8 w-16 rounded-lg bg-muted-foreground/20' />
-        </div>
-      ) : (
-        <Skeleton className='me-1 size-10 shrink-0 rounded-xl bg-muted-foreground/20' />
-      )}
-    </BrandBox>
+      <div className='flex flex-col justify-center gap-3 px-5 py-8 sm:px-9'>
+        <Skeleton className='h-7 w-40 rounded-lg brand-skeleton' />
+        <Skeleton className='h-4 w-full rounded-md brand-skeleton' />
+        <Skeleton className='h-4 w-4/5 rounded-md brand-skeleton' />
+        <Skeleton className='mt-2 h-4 w-28 rounded-md brand-skeleton' />
+      </div>
+    </div>
   );
 }
 
-function ResourceSectionSkeleton({type, count}: {type: 'test' | 'memorize'; count: number}) {
+function MemorizeAndTestSkeleton() {
   return (
-    <BrandBox className='min-w-0 flex-1 p-4'>
-      <div className='mb-3 flex items-center justify-between'>
-        <Skeleton className='h-7 w-24 bg-muted-foreground/20' />
-        <Skeleton className='h-9 w-28 rounded-lg bg-muted-foreground/20' />
-      </div>
-
-      <div>
-        {Array.from({length: count}).map((_, index) => (
-          <ResourceItemSkeleton key={index} type={type} />
-        ))}
-      </div>
-    </BrandBox>
-  );
-}
-
-function MemorizeAndTestSkeleton({count = 4}: MemorizeAndTestSkeletonProps) {
-  return (
-    <section className='mt-15' aria-busy='true'>
-      <Skeleton className='mb-3 h-12 w-64 bg-muted-foreground/20' />
-      <Skeleton className='h-7 w-80 max-w-full bg-muted-foreground/20' />
-
-      <div className='mt-5 flex flex-col gap-5 lg:flex-row'>
-        <ResourceSectionSkeleton type='test' count={count} />
-        <ResourceSectionSkeleton type='memorize' count={count} />
+    <section className='hp-section' aria-busy='true'>
+      <div className='wrap-wide'>
+        <div className='section-head'>
+          <Skeleton className='mx-auto h-9 w-72 max-w-full rounded-lg brand-skeleton' />
+          <Skeleton className='mx-auto mt-4 h-4 w-96 max-w-full rounded-md brand-skeleton' />
+        </div>
+        <div className='grid gap-6 sm:gap-7'>
+          <FeatureSkeleton />
+          <FeatureSkeleton />
+        </div>
       </div>
     </section>
   );

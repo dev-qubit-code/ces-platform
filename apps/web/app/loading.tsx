@@ -2,44 +2,33 @@ import {Skeleton} from '@repo/ui/components/ui/skeleton';
 
 export default function Loading() {
   return (
-    <div className='custom-container' aria-busy='true'>
-      <div className='mb-5 flex flex-col lg:flex-row gap-5'>
-        <Skeleton className='min-h-90 lg:min-h-105 lg:flex-3 rounded-[48px] brand-skeleton' />
-        <Skeleton className='min-h-70 lg:min-h-105 lg:flex-2 rounded-[48px] brand-skeleton' />
-      </div>
-      <div className='grid grid-cols-1 md:grid-cols-3 gap-5'>
-        {Array.from({length: 3}).map((_, index) => (
-          <Skeleton key={index} className='h-52 rounded-[40px] brand-skeleton' />
-        ))}
-      </div>
-
-      <div className='mt-15 space-y-3'>
-        <Skeleton className='h-10 w-48 brand-skeleton' />
-        <Skeleton className='h-5 w-72 max-w-full brand-skeleton' />
-        <div className='mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2'>
-          {Array.from({length: 2}).map((_, index) => (
-            <div key={index} className='space-y-3 rounded-[48px] border border-[#1C2A39]/5 bg-[#FBFDFF] p-4'>
-              <div className='flex items-center justify-between'>
-                <Skeleton className='h-6 w-20 brand-skeleton' />
-                <Skeleton className='h-5 w-24 brand-skeleton' />
-              </div>
-              {Array.from({length: 4}).map((_, row) => (
-                <Skeleton key={row} className='h-14 w-full rounded-xl brand-skeleton' />
-              ))}
-            </div>
-          ))}
+    <div aria-busy='true'>
+      <div className='hero-bg relative overflow-hidden pb-10 pt-10 sm:pt-14 lg:pt-16'>
+        <div className='wrap flex flex-col items-center gap-5 text-center'>
+          <Skeleton className='h-8 w-60 max-w-full rounded-full bg-white/15' />
+          <div className='mt-2 flex w-full flex-col items-center gap-3'>
+            <Skeleton className='h-12 w-4/5 max-w-xl rounded-xl bg-white/15 sm:h-16' />
+            <Skeleton className='h-12 w-2/3 max-w-md rounded-xl bg-white/15 sm:h-16' />
+          </div>
+          <Skeleton className='h-5 w-full max-w-lg rounded-md bg-white/15' />
+          <div className='flex w-full flex-col items-center justify-center gap-2.5 sm:flex-row'>
+            <Skeleton className='h-12 w-full max-w-[460px] rounded-xl bg-white/20' />
+            <Skeleton className='h-12 w-44 rounded-xl bg-white/20' />
+          </div>
+          <Skeleton className='mt-6 h-11 w-80 max-w-full rounded-full bg-white' />
+          <Skeleton className='h-[360px] w-full rounded-[20px] bg-white sm:h-[460px] lg:h-[520px]' />
         </div>
       </div>
 
-      <div className='mt-20'>
-        <div className='mb-5 flex items-center justify-between'>
-          <Skeleton className='h-10 w-52 brand-skeleton' />
-          <Skeleton className='h-5 w-20 brand-skeleton' />
-        </div>
-        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-          {Array.from({length: 3}).map((_, index) => (
-            <Skeleton key={index} className='h-72 rounded-3xl brand-skeleton' />
-          ))}
+      <div className='hp-section pt-16 sm:pt-20'>
+        <div className='wrap-wide space-y-4'>
+          <Skeleton className='mx-auto h-5 w-32 rounded-md brand-skeleton' />
+          <Skeleton className='h-28 w-full rounded-[20px] brand-skeleton' />
+          <div className='grid gap-px overflow-hidden rounded-[20px] brand-skeleton sm:grid-cols-2 lg:grid-cols-4'>
+            {Array.from({length: 4}).map((_, index) => (
+              <div key={index} className='h-36 bg-white/60' />
+            ))}
+          </div>
         </div>
       </div>
     </div>

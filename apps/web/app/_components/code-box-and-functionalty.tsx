@@ -1,8 +1,6 @@
 'use client';
 
-import BrandBox from '@/components/brand-box';
 import EditableCode from './editable-code';
-import CodeBox from '@/components/code-box';
 import {useRouter} from 'next/navigation';
 
 const initialCode = `// Search for an exam
@@ -26,14 +24,16 @@ export default function CodeBoxAndFunctionality() {
       console.error('Subject not found');
       return;
     }
-    router.push(`/tests?search=${encodeURI(subject)}`);
+    router.push(`/tests?search=${encodeURIComponent(subject)}`);
   }
 
   return (
-    <BrandBox variant='light-blue' className='p-4 flex-2'>
-      <CodeBox hasActionWindow fileName='exams.ts' className='h-full'>
-        <EditableCode initialCode={initialCode} path='exams.ts' language='typescript' onRun={handleSearch} />
-      </CodeBox>
-    </BrandBox>
+    <div dir='ltr' className='overflow-hidden rounded-2xl border border-white/10 bg-[#14202b] shadow-[0_24px_50px_-28px_rgba(12,26,40,0.8)]'>
+      <div className='flex items-center justify-between border-b border-white/10 px-5 py-3'>
+        <span className='font-mono text-xs text-white/55'>exams.ts</span>
+        <span className='font-mono text-[11px] tracking-wider text-white/35'>CES API</span>
+      </div>
+      <EditableCode initialCode={initialCode} path='exams.ts' language='typescript' height='244px' onRun={handleSearch} />
+    </div>
   );
 }
