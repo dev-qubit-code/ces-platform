@@ -1,7 +1,9 @@
 import {Suspense} from 'react';
 import HeroSection from './_sections/hero';
+import Marquee from './_sections/marquee';
 import HomeMotion from './_components/home-motion';
 import Board from './_sections/board';
+import ShowcasePanel from './_sections/showcase-panel';
 import FeaturesSection from './_sections/features';
 import CodeExampleSection from './_sections/code-example';
 import UploadCtaSection from './_sections/upload-cta';
@@ -16,7 +18,9 @@ export default function Home() {
     <>
       <HomeMotion />
       <HeroSection />
+      <Marquee />
       <Board />
+      <ShowcasePanel />
       <Suspense fallback={<MemorizeAndTestSkeleton />}>
         <FeaturesSection />
       </Suspense>

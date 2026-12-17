@@ -14,13 +14,13 @@ const CodeBox = ({fileName, className, children, hasActionWindow}: CodeBoxProps)
       {(fileName || hasActionWindow) && (
         <div className='flex gap-x-3 items-center justify-start'>
           {hasActionWindow && (
-            <div className='flex gap-1.5'>
-              <div className='size-2.5 rounded-full bg-brand-gold' />
-              <div className='size-2.5 rounded-full bg-[#5b9bc9]' />
-              <div className='size-2.5 rounded-full bg-white/25' />
+            <div className='flex gap-1'>
+              <div className='w-3 h-3 rounded-full bg-[#FFB79C]' />
+              <div className='w-3 h-3 rounded-full bg-[#F7D774]' />
+              <div className='w-3 h-3 rounded-full bg-[#8EDCB5]' />
             </div>
           )}
-          {fileName && <div className='rounded-lg text-sm py-0.5 px-2 bg-white/10 text-white/80'>{fileName}</div>}
+          {fileName && <div className='rounded-lg text-sm py-0.5 px-2 bg-[#2A3A4D]'>{fileName}</div>}
         </div>
       )}
       {children}

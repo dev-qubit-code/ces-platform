@@ -4,7 +4,6 @@ import 'lenis/dist/lenis.css';
 import './globals.css';
 import Header from '@/components/header';
 import SmoothScroll from './_components/smooth-scroll';
-import SiteMotion from './_components/site-motion';
 import Footer from '@/components/footer';
 import {cn} from '@/lib/utils';
 import {Suspense} from 'react';
@@ -46,7 +45,6 @@ export default function RootLayout({children}: LayoutProps<'/'>) {
           تجاوز إلى المحتوى
         </a>
         <SmoothScroll />
-        <SiteMotion />
         <ReactQueryProvider>
           <Suspense fallback={<div className='h-20' />}>
             <Header />
