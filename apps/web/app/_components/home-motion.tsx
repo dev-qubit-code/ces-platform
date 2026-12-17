@@ -10,11 +10,10 @@ const sheetRotations = [-9, 7, 6, -7];
 export default function HomeMotion() {
   useEffect(() => {
     let cancelled = false;
-    let ctx: {revert: () => void} | undefined;
-    let mm: {revert: () => void} | undefined;
+    const mm = gsap.matchMedia();
     let ro: ResizeObserver | undefined;
     let roTimer = 0;
-    let moTimer = 0;
+    const moTimer = 0;
     const cleanups: Array<() => void> = [];
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,7 +21,7 @@ export default function HomeMotion() {
 
     gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 
-    ctx = gsap.context(() => {
+        const ctx = gsap.context(() => {
       const intro = document.querySelector<HTMLElement>('[data-intro]');
 
       if (reduce) {
@@ -327,7 +326,6 @@ export default function HomeMotion() {
       });
 
       // ---------- features: pinned stack of chapter cards (desktop) ----------
-      mm = gsap.matchMedia();
       mm.add('(min-width: 1024px)', () => {
         const section = document.querySelector<HTMLElement>('.features-pin');
         const deck = section?.querySelector<HTMLElement>('[data-feature-deck]');
@@ -455,8 +453,8 @@ export default function HomeMotion() {
       window.clearTimeout(roTimer);
       window.clearTimeout(moTimer);
       ro?.disconnect();
-      mm?.revert();
-      ctx?.revert();
+      mm.revert();
+      ctx.revert();
       cleanups.forEach(fn => fn());
     };
   }, []);
