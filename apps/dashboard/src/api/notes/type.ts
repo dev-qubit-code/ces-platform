@@ -1,3 +1,5 @@
+import type {TNoteStatus} from '@/enum/note-status.enum';
+
 export type TNotesParams = {
   search?: string;
   page: number;
@@ -10,6 +12,8 @@ export type TNoteResponse = {
   date: string;
   name: string;
   teacherName: string;
+  status: TNoteStatus;
+  fileUrl?: string;
 };
 
 export type TCreateNoteBody = {
@@ -17,6 +21,7 @@ export type TCreateNoteBody = {
   courseId: string;
   teacherId: string;
   date: string;
+  file: File;
 };
 
 export type TCreateNoteResponse = TNoteResponse;
@@ -34,4 +39,6 @@ export type TNoteByIdResponse = {
   name: string;
   teacherId: string;
   courseId: string;
+  status: TNoteStatus;
+  fileUrl?: string;
 };

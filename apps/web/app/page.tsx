@@ -1,24 +1,33 @@
+import {Suspense} from 'react';
 import HeroSection from './_sections/hero';
-import MemorizeAndTestSection from './_sections/memorize-and-test';
-import UploadTestSection from './_sections/upload-test';
-import NewsSection from './_sections/news';
-import AboutUsSections from './_sections/about-us';
-import ReportSections from './_sections/report';
+import Marquee from './_sections/marquee';
+import HomeMotion from './_components/home-motion';
+import Board from './_sections/board';
+import FeaturesSection from './_sections/features';
+import CodeExampleSection from './_sections/code-example';
+import UploadCtaSection from './_sections/upload-cta';
+import AboutSection from './_sections/about';
+import FaqSection from './_sections/faq';
+import SupportSection from './_sections/support';
+import TryBriefSection from './_sections/try-brief';
+import MemorizeAndTestSkeleton from './_sections/memorize-and-test-skeleton';
 
 export default function Home() {
   return (
-    <div className='custom-container'>
+    <>
+      <HomeMotion />
       <HeroSection />
-      {/* sections 2 */}
-      <MemorizeAndTestSection />
-      {/* sections 3 */}
-      <UploadTestSection />
-      {/* sections 4 */}
-      <NewsSection />
-      {/* sections 5 */}
-      <AboutUsSections />
-      {/* sections 6 */}
-      <ReportSections />
-    </div>
+      <Marquee />
+      <Board />
+      <Suspense fallback={<MemorizeAndTestSkeleton />}>
+        <FeaturesSection />
+      </Suspense>
+      <CodeExampleSection />
+      <UploadCtaSection />
+      <AboutSection />
+      <FaqSection />
+      <SupportSection />
+      <TryBriefSection />
+    </>
   );
 }

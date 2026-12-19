@@ -3,12 +3,14 @@ export const getNewsStatus = (date: string): 'منتهي' | 'قادم' => {
 };
 
 export const formatNewsDate = (date: string): string => {
+  const day = date?.slice(0, 10);
+  if (!day) return '';
   return new Intl.DateTimeFormat('ar-EG', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
     timeZone: 'UTC'
-  }).format(new Date(`${date}T00:00:00Z`));
+  }).format(new Date(`${day}T00:00:00Z`));
 };
 
 export const generateGoogleCalendarUrl = (title: string, description: string, date: string): string => {

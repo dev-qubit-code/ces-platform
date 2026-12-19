@@ -1,59 +1,115 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ArrowRight} from 'lucide-react';
+import {Suspense} from 'react';
 import {NewsCover} from './_sections/news-cover';
 import {NewsContent} from './_sections/news-content';
 import {NewsActions} from './_sections/news-actions';
-import {Button} from '@repo/ui/components/ui/button';
+import {buttonVariants} from '@repo/ui/components/ui/button';
+import {cn} from 'cn';
 import {getNewsStatus, formatNewsDate} from './_lib/news-utils';
-export interface NewsItem {
-  id: string;
-  title: string;
-  description: string;
-  date: string;
-  coverImage: string;
+import {getArticleByIdByServer} from '@/api/articles/api';
+import PaperBg from '@/public/home/paper.png';
+import type {Metadata} from 'next';
+import {SITE_NAME, absoluteUrl} from '@/lib/site';
+
+export async function generateMetadata({params}: {params: Promise<{newsId: string}>}): Promise<Metadata> {
+  const {newsId} = await params;
+  try {
+    const {data: article} = await getArticleByIdByServer(newsId);
+    const description = article.description?.slice(0, 160) || `${article.title} - أخبار ${SITE_NAME}`;
+    const url = `/news/${newsId}`;
+    const images = article.thumbnailUrl ? [{url: article.thumbnailUrl, alt: article.title}] : undefined;
+    return {
+      title: article.title,
+      description,
+      keywords: [article.title, 'أخبار جمعية هندسة الحاسوب', 'فعاليات', SITE_NAME],
+      alternates: {
+        canonical: url
+      },
+      openGraph: {
+        type: 'article',
+        title: article.title,
+        description,
+        url,
+        siteName: SITE_NAME,
+        publishedTime: article.date || undefined,
+        images
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: article.title,
+        description,
+        images: article.thumbnailUrl ? [article.thumbnailUrl] : undefined
+      }
+    };
+  } catch {
+    return {title: 'الخبر غير موجود'};
+  }
 }
 
-const getNewsById = async (id: string): Promise<NewsItem | null> => {
-  return {
-    id,
-    title: 'معرض CES 2023: أحدث الابتكارات في مجال التكنولوجيا',
-    description: 'يعد معرض CES 2023 منصة عالمية لعرض أحدث الابتكارات في مجال التكنولوجيا، حيث يشارك فيه العديد من الشركات الرائدة في صناعة الإلكترونيات والتقنيات الحديثة.\n\nفي هذا المعرض تم الكشف عن أجهزة الجيل القادم.',
-    date: '2023-01-01',
-    coverImage: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2000&auto=format&fit=crop'
-  };
-};
+async function NewsDetails({newsId}: {newsId: string}) {
+  const article = await getArticleByIdByServer(newsId)
+    .then(res => res.data)
+    .catch(() => null);
 
-export default async function NewsDetailsPage({params}: {params: Promise<{newsId: string}>}) {
-  const {newsId} = await params;
-  const newsItem = await getNewsById(newsId);
-  if (!newsItem) {
+  if (!article) {
     notFound();
   }
-  const status = getNewsStatus(newsItem.date);
-  const formattedDate = formatNewsDate(newsItem.date);
+
+  const date = article.date?.slice(0, 10) || '';
+  const status = getNewsStatus(date);
+  const formattedDate = formatNewsDate(date);
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: article.title,
+    description: article.description || article.title,
+    image: [article.thumbnailUrl ? absoluteUrl(article.thumbnailUrl) : absoluteUrl('/opengraph-image')],
+    datePublished: article.date || undefined,
+    inLanguage: 'ar',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': absoluteUrl(`/news/${newsId}`)
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      logo: {'@type': 'ImageObject', url: absoluteUrl('/icon.png')}
+    }
+  };
+
   return (
-    <div className='custom-container mx-auto py-10' dir='rtl'>
+    <div className='custom-container mx-auto py-6 sm:py-10' dir='rtl'>
+      <script type='application/ld+json' dangerouslySetInnerHTML={{__html: JSON.stringify(articleJsonLd)}} />
       <div className='mb-6'>
-        <Button variant='website-white' className='flex w-fit items-center gap-2 font-bold'>
-          <Link href='/news'>
-            <ArrowRight size={18} />
-            العودة للأخبار
-          </Link>
-        </Button>
+        <Link href='/news' className={cn(buttonVariants({variant: 'website-white'}), 'flex w-fit items-center gap-2 font-bold')}>
+          <ArrowRight size={18} />
+          العودة للأخبار
+        </Link>
       </div>
 
-      <NewsCover src={newsItem.coverImage} alt={newsItem.title} />
+      <NewsCover src={article.thumbnailUrl || PaperBg.src} alt={article.title} />
 
       <div className='grid grid-cols-1 gap-8 lg:grid-cols-3 relative'>
         <div className='lg:col-span-2'>
-          <NewsContent title={newsItem.title} description={newsItem.description} status={status} formattedDate={formattedDate} />
+          <NewsContent title={article.title} description={article.description || ''} status={status} formattedDate={formattedDate} />
         </div>
 
         <aside className='relative'>
-          <NewsActions title={newsItem.title} description={newsItem.description} date={newsItem.date} />
+          <NewsActions title={article.title} description={article.description || ''} date={date} />
         </aside>
       </div>
     </div>
+  );
+}
+
+export default async function NewsDetailsPage({params}: {params: Promise<{newsId: string}>}) {
+  const {newsId} = await params;
+
+  return (
+    <Suspense fallback={<div className='custom-container py-10 text-center'>جاري تحميل الخبر...</div>}>
+      <NewsDetails newsId={newsId} />
+    </Suspense>
   );
 }

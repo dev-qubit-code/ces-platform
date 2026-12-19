@@ -1,5 +1,6 @@
 import {TOKEN_KEY} from '@/lib/constant';
 import {BACKEND_URL} from '@/lib/env';
+import {getApiErrorMessage} from '@/lib/api-error';
 import {QueryClient} from '@tanstack/react-query';
 import axios from 'axios';
 import {toast} from 'sonner';
@@ -27,8 +28,23 @@ api.interceptors.request.use(config => {
 api.interceptors.response.use(
   response => response,
   error => {
-    console.error(`API Error [${error.response?.status ?? 'Network'}]`, error.response?.data ?? error.message);
-    toast.error(`API Error [${error.response?.status ?? 'Network'}]`, error.response?.data ?? error.message);
+    const status = error.response?.status as number | undefined;
+    const isLoginPage = typeof window !== 'undefined' && window.location.pathname.startsWith('/login');
+
+    // Expired or invalid session: clear the token and return to the login page once.
+    if (status === 401 && !isLoginPage) {
+      if (cooke.get(TOKEN_KEY)) {
+        cooke.remove(TOKEN_KEY);
+        toast.error('انتهت الجلسة', {description: 'يرجى تسجيل الدخول مرة أخرى.'});
+        window.location.replace('/login');
+      }
+      return Promise.reject(error);
+    }
+
+    console.error(`API Error [${status ?? 'Network'}]`, error.response?.data ?? error.message);
+    toast.error(status ? `تعذّر إتمام العملية (${status})` : 'تعذّر الاتصال بالخادم', {
+      description: getApiErrorMessage(error)
+    });
     return Promise.reject(error);
   }
 );

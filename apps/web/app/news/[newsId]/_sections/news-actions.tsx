@@ -32,7 +32,7 @@ export function NewsActions({title, description, date}: NewsActionsProps) {
   };
 
   return (
-    <BrandBox variant='list-item' className='flex flex-col gap-4 p-6 rounded-[32px] sticky top-8'>
+    <BrandBox variant='list-item' className='flex flex-col gap-4 p-4 sm:p-6 rounded-[32px] lg:sticky lg:top-8'>
       <h3 className='mb-2 text-center text-xl font-bold text-[#1C2A39]'>تفاعل مع الخبر</h3>
 
       <Button variant='website-primary' onClick={handleWhatsAppShare} className='flex w-full items-center justify-center gap-2'>

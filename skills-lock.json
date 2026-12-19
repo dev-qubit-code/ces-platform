@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "anatomy": {
+      "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "computedHash": "a9a04fcc6d8e5e8229657523b02779954821b31d630617cdb6457dfd34cd0993",
+      "skillPath": "SKILL.md",
+      "source": "wheresryan22/anatomy",
+      "sourceType": "github"
+    },
+    "awwwards": {
+      "commit": "9532295aa6e02a84225c5f41dcbe81386e8e1ca6",
+      "computedHash": "9ca61df22f9961f50abd7e8b149aa169524304cfbfaa99a0779d440a871e12e5",
+      "skillPath": "awwwards/SKILL.md",
+      "source": "juliobsz/skills",
+      "sourceType": "github"
+    },
+    "awwwards-web-design": {
+      "commit": "454614764cab3dac18e6165a5eb3ef067659c2cd",
+      "computedHash": "1cfcee3c9830cc60173062677b46d7c69ecd2a3da6726be24b70e662e48b7684",
+      "skillPath": "skills/awwwards-web-design/SKILL.md",
+      "source": "owenisas/awwwards-web-design",
+      "sourceType": "github"
+    },
+    "design-taste-frontend": {
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "jury": {
+      "commit": "9532295aa6e02a84225c5f41dcbe81386e8e1ca6",
+      "computedHash": "1931964a5c1b9191e054fa3b252d346618d8beb93ca622d1c14fd85c450fe5a7",
+      "skillPath": "jury/SKILL.md",
+      "source": "juliobsz/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

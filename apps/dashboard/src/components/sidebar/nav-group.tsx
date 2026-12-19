@@ -4,7 +4,7 @@ import {ChevronRight} from 'lucide-react';
 import {Collapsible, CollapsibleContent, CollapsibleTrigger} from '@/components/ui/collapsible';
 import {SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, useSidebar} from '@/components/ui/sidebar';
 import {Badge} from '../ui/badge';
-import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger} from '@/components/ui/dropdown-menu';
+import {DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger} from '@/components/ui/dropdown-menu';
 import {type NavCollapsible, type NavItem, type NavLink, type NavGroup as NavGroupProps} from './type';
 import { cn } from '@/lib/utils';
 
@@ -99,21 +99,23 @@ function SidebarMenuCollapsedDropdown({item, href}: {item: NavCollapsible; href:
           </SidebarMenuButton>
         </DropdownMenuTrigger>
         <DropdownMenuContent side='right' align='start' sideOffset={4}>
-          <DropdownMenuLabel>
-            {item.title} {item.badge ? `(${item.badge})` : ''}
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          {item.items.map(sub => (
-            <Link key={`${sub.title}-${sub.url}`} to={sub.url}>
-              <DropdownMenuItem>
-                <div className={`${checkIsActive(href, sub) ? 'bg-secondary' : ''}`}>
-                  {sub.icon && <sub.icon />}
-                  <span className='max-w-52 text-wrap'>{sub.title}</span>
-                  {sub.badge && <span className='ms-auto text-xs'>{sub.badge}</span>}
-                </div>
-              </DropdownMenuItem>
-            </Link>
-          ))}
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>
+              {item.title} {item.badge ? `(${item.badge})` : ''}
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            {item.items.map(sub => (
+              <Link key={`${sub.title}-${sub.url}`} to={sub.url}>
+                <DropdownMenuItem>
+                  <div className={`flex w-full items-center gap-2 rounded-lg px-1 py-0.5 ${checkIsActive(href, sub) ? 'bg-secondary font-semibold text-primary' : ''}`}>
+                    {sub.icon && <sub.icon />}
+                    <span className='max-w-52 text-wrap'>{sub.title}</span>
+                    {sub.badge && <span className='ms-auto text-xs'>{sub.badge}</span>}
+                  </div>
+                </DropdownMenuItem>
+              </Link>
+            ))}
+          </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
     </SidebarMenuItem>

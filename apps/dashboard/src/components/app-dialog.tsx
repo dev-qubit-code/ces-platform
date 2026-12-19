@@ -11,6 +11,7 @@ export function AppDialog() {
     <Dialog defaultOpen={false} open={!!dialog} onOpenChange={() => onClose()}>
       <DialogContent dir='rtl' className='sm:max-w-lg'>
         <DialogHeader>
+          <span className='h-1 w-8 rounded-full bg-gold' />
           <DialogTitle className='text-xl font-bold'>{dialog?.title}</DialogTitle>
 
           {dialog?.description && <DialogDescription>{dialog.description}</DialogDescription>}

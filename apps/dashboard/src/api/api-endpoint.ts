@@ -10,3 +10,5 @@ export const TESTS = 'tests';
 export const STATUS = 'status';
 export const APPROVED = 'approved';
 export const ARTICLES = 'articles';
+export const DASHBOARD = 'dashboard';
+export const LOGS = 'logs';

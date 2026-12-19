@@ -1,27 +1,25 @@
 import BrandBox from '@/components/brand-box';
-import {Button} from '@repo/ui/components/ui/button';
+import {buttonVariants} from '@repo/ui/components/ui/button';
+import {cn} from 'cn';
 import {IconUpload} from '@tabler/icons-react';
-import Image from 'next/image';
-import React from 'react';
-import PaperImage from '@/public/tests/paper.png';
-import PaperBgImage from '@/public/home/paper.png';
+import Link from 'next/link';
+import {DocumentStack} from '@/components/banner-art';
 
 const BannerSection = () => {
   return (
-    <BrandBox variant='ice-cream' className='w-full h-80 flex justify-between items-center p-10'>
-      <div className='space-y-5 flex-2'>
-        <span className='block'>الرئيسية / الاختبارات</span>
-        <h1 className='text-7xl mb-6 font-bold'>الاختبـــارات السابقة</h1>
-        <p className='text-xl text-gray-800'>صور اختبارات القسم من السنوات الماضية، رفعها الطلاب وراجعها فريق الجمعية.</p>
-        <Button variant={'website-primary'} className={'rounded-xl'}>
+    <BrandBox variant='ice-cream' className='relative w-full min-h-80 flex flex-col md:flex-row gap-6 justify-between items-start md:items-center p-6 sm:p-8 lg:p-10 overflow-hidden'>
+      <div className='brand-dots pointer-events-none absolute inset-0 opacity-50' />
+      <div className='pointer-events-none absolute -top-20 -left-16 size-56 rounded-full bg-white/40 blur-3xl' />
+      <div className='relative space-y-4 sm:space-y-5 flex-2'>
+        <span className='inline-flex w-fit items-center gap-2 rounded-full border border-[#1C2A39]/10 bg-white/45 px-3 py-1 text-xs sm:text-sm font-bold text-[#1C2A39]/80 backdrop-blur-sm'>الرئيسية / الاختبارات</span>
+        <h1 className='text-3xl sm:text-5xl lg:text-7xl font-bold'>الاختبـــارات السابقة</h1>
+        <p className='text-base sm:text-lg lg:text-xl text-[#1C2A39]/75'>صور اختبارات القسم من السنوات الماضية، رفعها الطلاب وراجعها فريق الجمعية.</p>
+        <Link href={'/upload?filter=exam'} className={cn(buttonVariants({variant: 'website-primary'}), 'w-fit gap-2 rounded-xl')}>
           <IconUpload />
           ارفع اختباراً
-        </Button>
+        </Link>
       </div>
-      <div className='h-full relative flex-1 me-8'>
-        <Image src={PaperBgImage} width={200} alt='paper-bg' className='absolute top-0 left-0  object-cover' />
-        <Image src={PaperImage} width={200} alt='paper' className='absolute top-0 left-4 object-cover' />
-      </div>
+      <DocumentStack className='relative me-4 lg:me-8' />
     </BrandBox>
   );
 };

@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import type {ColumnDef} from '@tanstack/react-table';
 import {DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger} from '@/components/ui/dropdown-menu';
 import {Button} from '@/components/ui/button';

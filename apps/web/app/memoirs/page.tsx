@@ -1,104 +1,61 @@
 import {Suspense} from 'react';
 import BannerSection from './_sections/banner';
 import Filters from './_sections/filters';
-import Select from '@/components/select';
-import FileCard, {FileCardProps} from './_components/file-card';
 import BrandBox from '@/components/brand-box';
-import { Button } from '@repo/ui/components/ui/button';
-const sortOptions = [
-  {label: 'الأحدث', value: 'latest'},
-  {label: 'الأقدم', value: 'oldest'},
-  {label: 'الأكثر مشاهدة', value: 'most-viewed'},
-  {label: 'الأقل مشاهدة', value: 'least-viewed'}
-];
+import {buttonVariants} from '@repo/ui/components/ui/button';
+import {cn} from 'cn';
+import FileList from './_sections/file-list';
+import Link from 'next/link';
+import type {Metadata} from 'next';
 
-const listOfFiles: FileCardProps[] = [
-  {
-    title: 'شرائح قواعد البيانات',
-    lectureName: 'د.رشا بن ثعلب',
-    courseName: 'قواعد البيانات',
-    onDownload: () => console.log('Download: قواعد البيانات'),
-    onView: () => console.log('View: قواعد البيانات')
+export const metadata: Metadata = {
+  title: 'الملازم والملخصات',
+  description: 'ملازم وملخصات وشروحات مواد قسم هندسة الحاسوب بصيغة PDF، مرتبة حسب المادة والدكتور والسنة الدراسية. تصفّح وحمّل مجاناً وبدون تسجيل دخول.',
+  keywords: ['ملازم هندسة الحاسوب', 'ملخصات', 'ملازم PDF', 'مواد هندسة الحاسوب', 'جامعة حضرموت'],
+  alternates: {
+    canonical: '/memoirs'
   },
-  {
-    title: 'مقدمة في هياكل البيانات',
-    lectureName: 'د.محمد العتيبي',
-    courseName: 'هياكل البيانات',
-    onDownload: () => console.log('Download: هياكل البيانات'),
-    onView: () => console.log('View: هياكل البيانات')
-  },
-  {
-    title: 'أساسيات البرمجة بلغة Java',
-    lectureName: 'د.أحمد محمد',
-    courseName: 'البرمجة بلغة Java',
-    onDownload: () => console.log('Download: Java'),
-    onView: () => console.log('View: Java')
-  },
-  {
-    title: 'شبكات الحاسوب',
-    lectureName: 'د.خالد أحمد',
-    courseName: 'شبكات الحاسوب',
-    onDownload: () => console.log('Download: شبكات الحاسوب'),
-    onView: () => console.log('View: شبكات الحاسوب')
-  },
-  {
-    title: 'تحليل وتصميم الأنظمة',
-    lectureName: 'د.سارة علي',
-    courseName: 'تحليل وتصميم الأنظمة',
-    onDownload: () => console.log('Download: تحليل الأنظمة'),
-    onView: () => console.log('View: تحليل الأنظمة')
-  },
-  {
-    title: 'مبادئ هندسة البرمجيات',
-    lectureName: 'د.فاطمة عبدالله',
-    courseName: 'مبادئ هندسة البرمجيات',
-    onDownload: () => console.log('Download: هندسة البرمجيات'),
-    onView: () => console.log('View: هندسة البرمجيات')
-  },
-  {
-    title: 'الذكاء الاصطناعي وتعلم الآلة',
-    lectureName: 'د.علي محمد',
-    courseName: 'الذكاء الاصطناعي',
-    onDownload: () => console.log('Download: الذكاء الاصطناعي'),
-    onView: () => console.log('View: الذكاء الاصطناعي')
-  },
-  {
-    title: 'البرمجة الكائنية',
-    lectureName: 'د.سلمان العتيبي',
-    courseName: 'البرمجة الكائنية',
-    onDownload: () => console.log('Download: البرمجة الكائنية'),
-    onView: () => console.log('View: البرمجة الكائنية')
+  openGraph: {
+    title: 'الملازم والملخصات | جمعية هندسة الحاسوب',
+    description: 'ملازم وملخصات مواد قسم هندسة الحاسوب بصيغة PDF.',
+    url: '/memoirs'
   }
-];
-const page = () => {
+};
+
+interface PageSearchParams {
+  page?: number;
+  pageSize?: number;
+  search?: string;
+  course?: string;
+  lecturer?: string;
+  year?: string;
+}
+interface PageProps {
+  searchParams: Promise<PageSearchParams>;
+}
+
+const page = async (props: PageProps) => {
+  const searchParams = await props.searchParams;
   return (
     <div className='custom-container'>
       <BannerSection />
-      <div className='flex items-start gap-10 my-10'>
+      <div className='flex flex-col lg:flex-row items-start gap-10 my-10'>
         {/* filters */}
         <Suspense>
           <Filters />
         </Suspense>
         {/* items */}
-        <div className='flex-1'>
-          {/* item number and Sort */}
-          <div className='flex items-center justify-between mb-4'>
-            <span className='font-bold'>9 ملزمة</span>
-            <Select label='الترتيب' options={sortOptions} outerClassName='w-40 gap-x-4 flex-row items-center' />
-          </div>
-          <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-            {listOfFiles.map(({onDownload, onView, ...file}, index) => (
-              <FileCard key={index} {...file} />
-            ))}
-          </div>
-        </div>
+        <FileList searchParams={searchParams} />
       </div>
-      <BrandBox variant='black' className='p-8 flex items-center justify-between rounded-3xl'>
-        <div className='space-y-3'>
-          <h3 className='text-4xl font-bold'>عندك ملزمة أو ملخص مفيد؟</h3>
-          <p>شاركه مع زملائك. يراجعه فريق الجمعية وينشره باسمك إذا حبيت.</p>
+      <BrandBox variant='black' className='relative overflow-hidden p-6 sm:p-8 flex flex-col md:flex-row gap-5 items-start md:items-center justify-between rounded-3xl'>
+        <div className='pointer-events-none absolute -top-16 -left-10 size-48 rounded-full bg-[#D4A72C]/20 blur-3xl' />
+        <div className='relative space-y-3'>
+          <h3 className='text-2xl sm:text-4xl font-bold'>عندك ملخص أو أي شي يهم الطالب؟</h3>
+          <p className='text-sm sm:text-base text-white/75'>ملزمة، ملخص، شرائح، أو أسئلة مراجعة — شاركها مع زملائك. يراجعها فريق الجمعية وينشرها.</p>
         </div>
-        <Button variant={'website-vanilla'}>ارفع ملزمة</Button>
+        <Link href={'/upload?filter=memoir'} className={cn(buttonVariants({variant: 'website-vanilla'}), 'relative w-full sm:w-auto justify-center')}>
+          ارفع ملزمة
+        </Link>
       </BrandBox>
     </div>
   );

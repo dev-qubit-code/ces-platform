@@ -1,32 +1,75 @@
 import {notFound} from 'next/navigation';
-import {StudentProfile} from './_types';
 import {StudentHero, StudentBio, StudentAvatar, StudentTech, StudentLinkCard} from './_sections';
+import {getStudentInfoById} from '@/api/student-infos/api';
+import type {Metadata} from 'next';
+import {SITE_NAME, absoluteUrl} from '@/lib/site';
 
-const getStudentById = async (id: string): Promise<StudentProfile | null> => {
+interface PageProps {
+  params: Promise<{studentId: string}>;
+}
+
+async function getStudent(studentId: string) {
+  try {
+    const response = await getStudentInfoById(studentId);
+    return response.data;
+  } catch {
+    return null;
+  }
+}
+
+export async function generateMetadata({params}: PageProps): Promise<Metadata> {
+  const {studentId} = await params;
+  const student = await getStudent(studentId);
+  if (!student) return {title: 'الطالب غير موجود'};
+  const description = student.bio?.slice(0, 160) || `ملف أعمال الطالب ${student.name} في ${SITE_NAME}${student.major ? ` - ${student.major}` : ''}`;
+  const url = `/students/${studentId}`;
   return {
-    id,
-    name: 'أحمد عبدالله',
-    major: 'هندسة برمجيات',
-    bio: 'أبني واجهات رقمية لا تُنسى. أدمج بين المنطق الهندسي الصارم والحس الفني العميق لخلق تجارب مستخدم تتجاوز المألوف وتترك أثراً حقيقياً.',
-    technologies: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'Framer Motion', 'Node.js', 'PostgreSQL'],
-    links: [
-      {key: 'https://github.com/', name: 'جيت هب'},
-      {key: 'https://linkedin.com/', name: 'لينكد إن'},
-      {key: 'https://portfolio.com/', name: 'معرض الأعمال'},
-      {key: 'mailto:ahmed@example.com', name: 'البريد الإلكتروني'}
-    ]
+    title: student.name,
+    description,
+    keywords: [student.name, student.major, 'أعمال الطلاب', 'مشاريع طلابية', SITE_NAME].filter((value): value is string => Boolean(value)),
+    alternates: {
+      canonical: url
+    },
+    openGraph: {
+      type: 'profile',
+      title: student.name,
+      description,
+      url,
+      siteName: SITE_NAME
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: student.name,
+      description
+    }
   };
-};
+}
 
-export default async function StudentProfilePage({params}: {params: {id: string}}) {
-  const student = await getStudentById(params.id);
+export default async function StudentProfilePage({params}: PageProps) {
+  const {studentId} = await params;
+  const student = await getStudent(studentId);
 
   if (!student) {
     notFound();
   }
 
+  const profileJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: student.name,
+      description: student.bio || undefined,
+      jobTitle: student.major || undefined,
+      knowsAbout: student.technology,
+      url: absoluteUrl(`/students/${studentId}`),
+      sameAs: student.links.map(link => (/^https?:\/\//i.test(link.name) ? link.name : `https://${link.name}`)).filter(Boolean)
+    }
+  };
+
   return (
     <div className='custom-container mx-auto min-h-screen py-4 md:py-8 selection:bg-black selection:text-white' dir='rtl'>
+      <script type='application/ld+json' dangerouslySetInnerHTML={{__html: JSON.stringify(profileJsonLd)}} />
       <div className='grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-auto'>
         <StudentHero name={student.name} major={student.major} />
 
@@ -34,13 +77,15 @@ export default async function StudentProfilePage({params}: {params: {id: string}
 
         <StudentAvatar name={student.name} />
 
-        <StudentTech technologies={student.technologies} />
+        <StudentTech technologies={student.technology} />
 
-        <div className='md:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
-          {student.links.map((link, index) => (
-            <StudentLinkCard key={link.key} link={link} index={index} />
-          ))}
-        </div>
+        {student.links.length > 0 && (
+          <div className='md:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
+            {student.links.map((link, index) => (
+              <StudentLinkCard key={`${link.key}-${index}`} link={link} index={index} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

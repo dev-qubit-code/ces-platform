@@ -14,19 +14,19 @@ export function NewsContent({title, description, formattedDate, status}: NewsCon
   const isExpired = status === 'منتهي';
 
   return (
-    <BrandBox variant='default' className='p-8 h-full'>
-      <div className='mb-6 flex items-center gap-3'>
-        <Badge size='lg' className={cn('p-3 text-sm font-bold', isExpired ? 'bg-destructive/10 text-destructive' : 'bg-[#D6F3E4] text-success')}>
+    <BrandBox variant='default' className='p-5 sm:p-8 h-full'>
+      <div className='mb-6 flex flex-wrap items-center gap-3'>
+        <Badge size='lg' className={cn('p-3 text-sm font-bold', isExpired ? 'bg-destructive/10 text-destructive' : 'bg-[#EEF5FA] text-success')}>
           {status}
         </Badge>
-        <Badge size='lg' className='bg-[#CFE8F8] p-3 text-sm font-bold text-black'>
+        <Badge size='lg' className='bg-[#EDF5FB] p-3 text-sm font-bold text-black'>
           {formattedDate}
         </Badge>
       </div>
 
-      <h1 className='mb-6 text-4xl font-bold leading-relaxed text-[#1C2A39]'>{title}</h1>
+      <h1 className='mb-6 text-2xl sm:text-4xl font-bold leading-relaxed text-[#1C2A39]'>{title}</h1>
 
-      <div className='text-lg leading-loose text-gray-700 whitespace-pre-wrap'>{description}</div>
+      <div className='text-base sm:text-lg leading-loose text-gray-700 whitespace-pre-wrap break-words'>{description}</div>
     </BrandBox>
   );
 }

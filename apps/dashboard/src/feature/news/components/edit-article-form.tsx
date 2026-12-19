@@ -5,7 +5,6 @@ import * as z from 'zod';
 import {FieldGroup, FieldSet} from '@/components/ui/field';
 import InputField from '@/components/form/input-field';
 import TextareaField from '@/components/form/textarea-field';
-import FileUploadField from '@/components/form/file-upload-field';
 import {useAppSheet} from '@/store/sheet-store';
 import {useArticleById, useUpdateArticle} from '@/api/articles/api';
 import type {UpdateNewsInput} from '../type';
@@ -13,8 +12,7 @@ import type {UpdateNewsInput} from '../type';
 const ArticleSchema = z.object({
   title: z.string().min(3, 'عنوان الخبر يجب أن يكون 3 أحرف على الأقل'),
   description: z.string().min(3, 'وصف الخبر مطلوب'),
-  date: z.string().min(1, 'التاريخ مطلوب'),
-  thumbnailFile: z.custom<File>().optional()
+  date: z.string().min(1, 'التاريخ مطلوب')
 });
 
 type ArticleFormValues = z.infer<typeof ArticleSchema>;
@@ -25,12 +23,12 @@ export default function EditArticleForm({id, onClose}: {id: string; onClose: () 
   const {mutate: updateArticle, isPending} = useUpdateArticle();
   const form = useForm<ArticleFormValues>({
     resolver: zodResolver(ArticleSchema),
-    defaultValues: {title: '', description: '', date: '', thumbnailFile: undefined}
+    defaultValues: {title: '', description: '', date: ''}
   });
 
   useEffect(() => {
     if (article) {
-      form.reset({title: article.title, description: article.description, date: article.date.slice(0, 10), thumbnailFile: undefined});
+      form.reset({title: article.title, description: article.description, date: article.date.slice(0, 10)});
     }
   }, [article, form]);
 
@@ -56,7 +54,6 @@ export default function EditArticleForm({id, onClose}: {id: string; onClose: () 
           <InputField label='عنوان الخبر' control={form.control} register={form.register('title')} props={{disabled}} />
           <TextareaField label='وصف الخبر' control={form.control} register={form.register('description')} props={{disabled, rows: 5}} />
           <InputField label='تاريخ الخبر' control={form.control} register={form.register('date')} props={{type: 'date', disabled}} />
-          <FileUploadField label='صورة الغلاف (اختياري)' control={form.control} register={{name: 'thumbnailFile'}} accept='image/*' />
         </FieldGroup>
       </FieldSet>
     </form>

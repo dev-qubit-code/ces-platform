@@ -1,13 +1,15 @@
 import type {UserRole} from '@/enum/user-role.enum';
 import AppLayout from '@/layout/app-layout';
 import AuthMiddleware from '@/middlewares/auth.middleware';
+import RouteError from '@/components/route-error';
 import PersistUserMiddleware from '@/middlewares/persist-user.middleware';
-import {createBrowserRouter} from 'react-router';
+import {createBrowserRouter, Navigate} from 'react-router';
 export function getRouters(role: UserRole) {
   return createBrowserRouter([
     {
       path: '/',
       Component: () => <AuthMiddleware />,
+      errorElement: <RouteError />,
       children: [
         {
           Component: () => <AppLayout />,
@@ -22,6 +24,10 @@ export function getRouters(role: UserRole) {
             {
               path: '/tests',
               children: [
+                {
+                  index: true,
+                  element: <Navigate to='/tests/all' replace />
+                },
                 {
                   path: 'all',
                   lazy: async () => {
@@ -54,10 +60,26 @@ export function getRouters(role: UserRole) {
             },
             {
               path: '/memoirs',
-              lazy: async () => {
-                const {default: Component} = await import('@/feature/memoirs');
-                return {Component};
-              }
+              children: [
+                {
+                  index: true,
+                  element: <Navigate to='/memoirs/all' replace />
+                },
+                {
+                  path: 'all',
+                  lazy: async () => {
+                    const {default: Component} = await import('@/feature/memoirs/all');
+                    return {Component};
+                  }
+                },
+                {
+                  path: 'pending',
+                  lazy: async () => {
+                    const {default: Component} = await import('@/feature/memoirs/pending');
+                    return {Component};
+                  }
+                }
+              ]
             },
             {
               path: '/student-portfolios',
@@ -85,6 +107,13 @@ export function getRouters(role: UserRole) {
               }
             },
             {
+              path: '/logs',
+              lazy: async () => {
+                const {default: Component} = await import('@/feature/system-logs');
+                return {Component};
+              }
+            },
+            {
               path: '/about',
               lazy: async () => {
                 const {default: Component} = await import('@/feature/about');
@@ -95,6 +124,13 @@ export function getRouters(role: UserRole) {
               path: '/news',
               lazy: async () => {
                 const {default: Component} = await import('@/feature/news');
+                return {Component};
+              }
+            },
+            {
+              path: '*',
+              lazy: async () => {
+                const {default: Component} = await import('@/components/not-found');
                 return {Component};
               }
             }

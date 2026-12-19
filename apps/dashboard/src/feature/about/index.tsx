@@ -15,7 +15,7 @@ const About = () => {
   return (
     <div className='flex flex-col gap-6 w-full pb-10'>
       <div className='flex flex-col gap-2'>
-        <h2 className='text-3xl font-bold tracking-tight'>نبدة المطورين</h2>
+        <h2 className='text-2xl font-bold tracking-tight sm:text-3xl'>نبذة المطورين</h2>
         <p className='text-muted-foreground'>نظرة مفصلة على العقول التقنية خلف بناء هذا النظام.</p>
       </div>
 

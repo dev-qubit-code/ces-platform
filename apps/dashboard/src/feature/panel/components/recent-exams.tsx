@@ -1,25 +1,17 @@
-import {Badge} from '@/components/ui/badge';
-import {recentExamsData, resentStatus} from '../helper';
+import {formatDate} from '@/lib/utils';
+import type {TLog} from '../type';
 
-export function RecentExams() {
+interface RecentExamsProps {
+  logs: TLog[];
+}
+export function RecentExams({logs}: RecentExamsProps) {
   return (
     <div className='space-y-8'>
-      {recentExamsData.map(exam => (
-        <div key={exam.id} className='flex items-center gap-4'>
-          <div className='flex flex-1 flex-wrap items-center justify-between'>
-            <div className='space-y-1'>
-              <p className='text-sm leading-none font-medium'>{exam.examTitle}</p>
-              <p className='text-sm text-muted-foreground'>
-                الحالة :{' '}
-                <Badge variant={resentStatus[exam.status]}>
-                  {exam.status == 'pending' && 'معلق'}
-                  {exam.status == 'approved' && 'موافق علية'}
-                  {exam.status == 'notApproved' && 'مرفوق'}
-                  {exam.status == 'none' && 'لا يوجد'}
-                </Badge>
-              </p>
-            </div>
-            <div className='text-sm font-medium text-muted-foreground'>{exam.timeAgo}</div>
+      {logs.map((exam, inx) => (
+        <div key={inx} className='flex items-center gap-4 @container'>
+          <div className='flex flex-1 gap-1 flex-wrap flex-col-reverse @md:flex-row @md:flex-nowrap @md:items-center justify-between'>
+            <p className='text-sm leading-none font-medium'>{exam.message}</p>
+            <div className='text-sm font-medium text-muted-foreground'>{formatDate(exam.logDateTime)}</div>
           </div>
         </div>
       ))}

@@ -4,6 +4,7 @@ import * as z from 'zod';
 import {FieldGroup, FieldSet} from '@/components/ui/field';
 import InputField from '@/components/form/input-field';
 import SelectField from '@/components/form/select-field';
+import FileUploadField from '@/components/form/file-upload-field';
 import {useAppSheet} from '@/store/sheet-store';
 import {useEffect} from 'react';
 import {useCreateNote} from '@/api/notes/api';
@@ -25,7 +26,8 @@ const MemoirSchema = z.object({
   }),
   date: z.string().min(1, {
     message: 'التاريخ مطلوب'
-  })
+  }),
+  file: z.custom<File>(value => value instanceof File, {message: 'ملف الملزمة مطلوب'})
 });
 export type MemoirFormValues = z.infer<typeof MemoirSchema>;
 
@@ -34,7 +36,7 @@ const AddMemoirForm = ({onClose}: {onClose: () => void}) => {
 
   const form = useForm<MemoirFormValues>({
     resolver: zodResolver(MemoirSchema),
-    defaultValues: {name: '', courseId: '', teacherId: '', date: ''}
+    defaultValues: {name: '', courseId: '', teacherId: '', date: '', file: undefined as unknown as File}
   });
   const {mutate: createNote, isPending} = useCreateNote();
 
@@ -78,6 +80,8 @@ const AddMemoirForm = ({onClose}: {onClose: () => void}) => {
           <SelectField label='الدكتور' onLoadMore={teachers.loadMore} isLoadingMore={teachers.isLoadingMore} control={form.control} register={{name: 'teacherId'}} options={teachers.options} placeholder={teachers.isFirstLoading ? 'جاري التحميل...' : 'اختر الدكتور'} props={{disabled: isLoading}} />
 
           <InputField label='التاريخ' control={form.control} register={form.register('date')} props={{type: 'date', disabled: isLoading}} />
+
+          <FileUploadField label='ملف الملزمة' control={form.control} register={{name: 'file'}} accept='image/*,.pdf' />
         </FieldGroup>
       </FieldSet>
     </form>

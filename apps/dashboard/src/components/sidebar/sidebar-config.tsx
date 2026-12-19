@@ -1,4 +1,4 @@
-import {LayoutDashboard, Bug, ListTodo, Package, Users, MessagesSquare, ShieldCheck, Command, InfoIcon, Users2} from 'lucide-react';
+import {LayoutDashboard, Bug, ListTodo, Package, Users, MessagesSquare, ShieldCheck, Command, InfoIcon, Users2, Logs} from 'lucide-react';
 import type {SidebarData} from './type';
 import type {UserRole} from '@/enum/user-role.enum';
 
@@ -47,11 +47,20 @@ export function getSidebarData(role: UserRole): SidebarData {
           },
           {
             title: 'ملزمة',
-            url: '/memoirs',
-            icon: Users
+            icon: Users,
+            items: [
+              {
+                title: 'كل الملازم',
+                url: '/memoirs/all'
+              },
+              {
+                title: 'الملازم المعلقة',
+                url: '/memoirs/pending'
+              }
+            ]
           },
           {
-            title: 'الاخبار',
+            title: 'الأخبار',
             url: '/news',
             icon: ListTodo
           }
@@ -80,7 +89,12 @@ export function getSidebarData(role: UserRole): SidebarData {
             url: '/issus'
           },
           {
-            title: 'نبدة المطورين',
+            title: 'سجلات النظام',
+            icon: Logs,
+            url: '/logs'
+          },
+          {
+            title: 'نبذة المطورين',
             badge: 'v1.0.0',
             url: '/about',
             icon: InfoIcon

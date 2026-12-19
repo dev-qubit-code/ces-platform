@@ -48,10 +48,10 @@ const Issues = () => {
     onView
   });
   return (
-    <div className='flex w-full flex-col gap-4'>
+    <div className='flex w-full min-w-0 max-w-full flex-col gap-4'>
       <div className='flex flex-col gap-2'>
-        <h2 className='text-3xl font-bold tracking-tight'>الشكاوى</h2>
-        <p className='text-muted-foreground'>إدارة شكاوى المستخدمين ومتابعة حالتها.</p>
+        <h2 className='text-2xl font-bold tracking-tight sm:text-3xl'>الشكاوى</h2>
+        <p className='text-muted-foreground'>استعراض الشكاوى والبلاغات الواردة من المستخدمين.</p>
       </div>
       <div className='w-full'>
         <DataTable columns={IssuesColumns} data={data} isLoading={isLoading} paginationProps={paginationProps} SearchElement={<Input value={search} onChange={event => setSearch(event.target.value)} placeholder='ابحث عن شكوى...' className='w-full max-w-sm' />} />

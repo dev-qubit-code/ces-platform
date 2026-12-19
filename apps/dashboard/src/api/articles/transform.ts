@@ -20,15 +20,14 @@ export function articlesPageApiToClient(page: ArticlesApiPageResponse): TPaginat
 }
 
 export function createNewsInputToApi(input: CreateNewsInput): CreateArticleApiRequest {
-  return {title: input.title, date: input.date, description: input.description, thumbnail: input.thumbnailFile};
+  return {title: input.title, date: input.date, description: input.description};
 }
 
 export function updateNewsInputToApi(input: UpdateNewsInput): UpdateArticleApiRequest {
   return {
     title: input.title,
     date: input.date,
-    description: input.description,
-    ...(input.thumbnailFile ? {thumbnail: input.thumbnailFile} : {})
+    description: input.description
   };
 }
 
