@@ -1,4 +1,4 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ces-platform.vercel.app').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ces-platform-dev.vercel.app').replace(/\/$/, '');
 
 export const SITE_NAME = 'جمعية هندسة الحاسوب';
 

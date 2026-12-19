@@ -43,7 +43,7 @@ export default async function OpengraphImage() {
 
         <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
           <span style={{width: 84, height: 8, borderRadius: 99, background: '#D4A72C'}} />
-          <span style={{fontSize: 24, color: 'rgba(237,245,251,0.7)'}}>ces-platform.vercel.app</span>
+          <span style={{fontSize: 24, color: 'rgba(237,245,251,0.7)'}}>ces-platform-dev.vercel.app</span>
         </div>
       </div>
     ),
