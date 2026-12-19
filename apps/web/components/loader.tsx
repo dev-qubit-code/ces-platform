@@ -28,7 +28,7 @@ export function BrandLoader({visible, label = 'جارٍ التنفيذ...', desc
 
   return (
     <div role='status' aria-live='polite' className='fixed inset-0 z-50 flex items-center justify-center bg-[#EDF5FB]/75 backdrop-blur-sm'>
-      <div className='flex w-[calc(100%-2rem)] max-w-90 sm:min-w-72 flex-col items-center gap-4 rounded-[2rem] border border-white/70 bg-[#FBFDFF] px-10 py-8 shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.08),0_25px_50px_-12px_rgba(28,42,57,0.25)]'>
+      <div className='flex w-[calc(100%-2rem)] max-w-90 sm:min-w-72 flex-col items-center gap-4 rounded-[2rem] border border-white/70 bg-[#EDF5FB] px-10 py-8 shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.08),0_25px_50px_-12px_rgba(28,42,57,0.25)]'>
         <div className='relative flex size-20 items-center justify-center'>
           <span className='absolute inset-0 animate-spin rounded-full border-4 border-[#1C2A39]/10 border-t-[#D4A72C]' />
           <span className='absolute inset-2 animate-spin rounded-full border-2 border-transparent border-b-[#0E4E84]/60 [animation-duration:1.8s] [animation-direction:reverse]' />

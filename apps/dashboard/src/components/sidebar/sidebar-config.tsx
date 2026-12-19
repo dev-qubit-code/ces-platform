@@ -47,8 +47,17 @@ export function getSidebarData(role: UserRole): SidebarData {
           },
           {
             title: 'ملزمة',
-            url: '/memoirs',
-            icon: Users
+            icon: Users,
+            items: [
+              {
+                title: 'كل الملازم',
+                url: '/memoirs/all'
+              },
+              {
+                title: 'الملازم المعلقة',
+                url: '/memoirs/pending'
+              }
+            ]
           },
           {
             title: 'الاخبار',

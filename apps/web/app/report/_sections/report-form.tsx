@@ -83,7 +83,7 @@ const ReportForm = () => {
         <Input label='وسيلة تواصل للمتابعة (اختياري)' value={contactMethod} onChange={e => setContactMethod(e.target.value)} disabled={isPending} />
         {error && <p className='text-sm font-bold text-destructive'>{error}</p>}
         {sent && (
-          <div className='flex items-center gap-2 rounded-xl bg-[#D6F3E4] px-4 py-3 text-sm font-bold text-[#1C2A39]'>
+          <div className='flex items-center gap-2 rounded-xl bg-[#EEF5FA] px-4 py-3 text-sm font-bold text-[#1C2A39]'>
             <IconCircleCheck size={20} />
             تم إرسال البلاغ بنجاح، وسيتم مراجعته من قبل الفريق.
           </div>

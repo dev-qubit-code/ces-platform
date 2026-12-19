@@ -9,6 +9,7 @@ import SelectField from '@/components/form/select-field';
 import type {TLecturers} from '@/feature/lecturers/type';
 import type {TCourse} from '@/feature/courses/type';
 import {PAGE_SIZE} from '@/lib/constant';
+import {getFileViewUrl} from '@/lib/file-view';
 
 type ViewTestFormValues = {
   courseId: string;
@@ -113,6 +114,14 @@ const ViewTestForm = ({id}: {id: string}) => {
             placeholder='نوع الاختبار'
             props={{readOnly: true, disabled: isLoading}}
           />
+
+          {test?.fileUrl ? (
+            <a href={getFileViewUrl(test.fileUrl)} target='_blank' rel='noopener noreferrer' className='inline-flex w-fit items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90'>
+              عرض الاختبار
+            </a>
+          ) : (
+            <p className='text-sm text-muted-foreground'>لا يوجد ملف مرفق لهذا الاختبار.</p>
+          )}
         </FieldGroup>
       </FieldSet>
     </form>

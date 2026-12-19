@@ -60,10 +60,10 @@ const News = () => {
   }
   const columns = getNewsColumns({onView: id => setSheet({title: 'عرض الخبر', description: 'عرض بيانات الخبر.', content: <ViewArticle id={id} />, secondaryAction: {text: 'إغلاق'}}), onUpdate: openEdit, onDelete: openDelete});
   return (
-    <div className='flex w-full flex-col gap-4'>
-      <div className='flex items-start justify-between'>
+    <div className='flex w-full min-w-0 max-w-full flex-col gap-4'>
+      <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
         <div>
-          <h2 className='text-3xl font-bold tracking-tight'>الأخبار</h2>
+          <h2 className='text-2xl font-bold tracking-tight sm:text-3xl'>الأخبار</h2>
           <p className='text-muted-foreground'>إدارة أخبار الجمعية وإضافة الأخبار وتعديلها.</p>
         </div>
         <Button onClick={openCreate}>

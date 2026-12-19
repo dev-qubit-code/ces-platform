@@ -12,7 +12,7 @@ const cells = [
   {
     href: '/memoirs',
     title: 'الملازم والملخصات',
-    description: 'ملفات وشرائح جاهزة للعرض والتحميل.',
+    description: 'ملخصات ومذكرات وشرائح وأي شي يهم الطالب في المادة.',
     icon: IconBook2
   },
   {
@@ -44,48 +44,65 @@ const cells = [
 const Board = () => {
   const LeadIcon = lead.icon;
   return (
-    <section className='hp-section pt-16 sm:pt-20' aria-labelledby='board-label'>
+    <section className='hp-section pt-14 sm:pt-16' aria-labelledby='board-label'>
       <div className='wrap-board'>
-        <h2 id='board-label' className='text-center text-[15px] font-medium text-brand-navy/60' data-enter>
-          ابدأ من هنا
-        </h2>
+        <div className='flex items-center justify-center gap-3' data-enter>
+          <span className='hp-kicker'>
+            <span className='hp-kicker-dot' aria-hidden='true' />
+            ابدأ من هنا
+          </span>
+        </div>
 
-        <div className='cells mt-[18px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-5' data-enter data-enter-i='1'>
+        <div className='mt-5 grid gap-3' data-enter data-enter-i='1'>
           <Link
             href={lead.href}
-            className='group col-span-full flex flex-col gap-4 p-[30px] transition-colors duration-150 hover:bg-brand-mist focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue'
+            className='board-lead group relative flex flex-col gap-6 overflow-hidden rounded-[28px] p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8 lg:p-10'
           >
-            <span className='grid size-[60px] shrink-0 place-items-center rounded-2xl bg-brand-mist text-brand-blue shadow-[0_0_0_1px_rgba(28,42,57,0.08)] group-hover:bg-white'>
-              <LeadIcon size={28} aria-hidden='true' />
-            </span>
-            <span className='min-w-0 flex-1'>
-              <span className='flex items-center justify-between gap-3'>
-                <span className='text-[22px] font-semibold leading-tight text-brand-navy'>{lead.title}</span>
-                <IconArrowUpRight size={18} className='shrink-0 text-brand-navy/35 transition-colors group-hover:text-brand-blue' aria-hidden='true' />
+            <div className='board-lead-grid pointer-events-none absolute inset-0' aria-hidden='true' />
+            <span className='board-lead-glow pointer-events-none absolute -bottom-24 -left-16 size-72 rounded-full' aria-hidden='true' />
+            <div className='relative max-w-[640px]'>
+              <span className='flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-white/45' dir='ltr'>
+                <span className='text-brand-gold'>01</span> / ARCHIVE
               </span>
-              <span className='mt-1.5 block max-w-[600px] text-[15.5px] leading-[1.5] text-brand-navy/60'>{lead.description}</span>
+              <h2 id='board-label' className='mt-4 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[34px]'>
+                {lead.title}
+              </h2>
+              <p className='mt-3 text-[15px] leading-[1.65] text-white/65 sm:text-[16px]'>{lead.description}</p>
+            </div>
+            <span className='relative flex shrink-0 items-center gap-3'>
+              <span className='grid size-12 place-items-center rounded-2xl bg-white/10 text-brand-gold shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]'>
+                <LeadIcon size={22} aria-hidden='true' />
+              </span>
+              <span className='grid size-12 place-items-center rounded-full bg-brand-gold text-brand-navy transition-transform duration-300 group-hover:-translate-x-1'>
+                <IconArrowUpRight size={20} aria-hidden='true' />
+              </span>
             </span>
           </Link>
 
-          {cells.map(item => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className='group flex flex-col p-[22px] transition-colors duration-150 hover:bg-brand-mist focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue'
-              >
-                <span className='flex items-start justify-between gap-3'>
-                  <span className='grid size-10 place-items-center rounded-xl bg-white text-brand-blue shadow-[0_0_0_1px_rgba(28,42,57,0.08)]'>
-                    <Icon size={20} aria-hidden='true' />
+          <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5'>
+            {cells.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className='board-cell group flex flex-col rounded-[22px] p-5'
+                >
+                  <span className='flex items-start justify-between gap-3'>
+                    <span className='grid size-10 place-items-center rounded-xl bg-brand-navy text-brand-gold transition-colors duration-300 group-hover:bg-brand-blue'>
+                      <Icon size={19} aria-hidden='true' />
+                    </span>
+                    <span className='font-mono text-[11px] text-brand-navy/30' dir='ltr'>
+                      0{index + 2}
+                    </span>
                   </span>
-                  <IconArrowUpRight size={16} className='mt-1 shrink-0 text-brand-navy/30 transition-colors group-hover:text-brand-blue' aria-hidden='true' />
-                </span>
-                <span className='mt-3.5 text-[15.5px] font-semibold text-brand-navy'>{item.title}</span>
-                <span className='mt-1 block text-sm leading-[1.45] text-brand-navy/55'>{item.description}</span>
-              </Link>
-            );
-          })}
+                  <span className='mt-4 text-[15.5px] font-semibold text-brand-navy'>{item.title}</span>
+                  <span className='mt-1 block text-sm leading-[1.5] text-brand-navy/55'>{item.description}</span>
+                  <span className='board-cell-line mt-4 block h-px w-full' aria-hidden='true' />
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
         <div className='hang' data-enter data-enter-i='2'>

@@ -7,6 +7,12 @@ const mockResults = [
   {title: 'مبادئ نظم التشغيل', meta: 'الفصل الأول', type: 'شهري'}
 ];
 
+const tone: Record<string, string> = {
+  نهائي: 'bg-brand-navy text-white',
+  نصفي: 'bg-brand-blue/10 text-brand-blue',
+  شهري: 'bg-brand-gold/16 text-brand-navy'
+};
+
 const CodeExampleSection = () => {
   return (
     <section className='hp-section' aria-labelledby='example-title'>
@@ -17,7 +23,10 @@ const CodeExampleSection = () => {
         </div>
 
         <div className='ex-prompt' data-enter data-enter-i='1'>
-          <h3>المطلوب</h3>
+          <span className='ex-prompt-tag'>
+            <span className='hp-kicker-dot' aria-hidden='true' />
+            المطلوب
+          </span>
           <p>ابحث عن اختبار مادة «نظم التشغيل» من نوع نهائي.</p>
         </div>
       </div>
@@ -27,23 +36,28 @@ const CodeExampleSection = () => {
 
         <div className='ex-builds' data-enter data-enter-i='2'>
           <figure className='ex-build is-without'>
-            <figcaption>بحث بالاسم</figcaption>
+            <figcaption>
+              <span className='ex-fig-num font-mono' dir='ltr'>01</span>
+              بحث بالاسم
+            </figcaption>
             <div className='ex-screen p-4'>
-              <div className='flex items-center gap-2 rounded-lg bg-brand-paper px-3 py-2.5 text-xs text-brand-navy/45'>
-                <IconSearch size={14} aria-hidden='true' />
+              <div className='flex items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-xs text-brand-navy/60 shadow-[0_0_0_1px_rgba(28,42,57,0.06)]'>
+                <IconSearch size={14} className='text-brand-blue' aria-hidden='true' />
                 نظم التشغيل
               </div>
               <div className='mt-3 space-y-2'>
                 {mockResults.map(item => (
-                  <div key={item.meta + item.type} className='flex items-center gap-2.5 rounded-lg border border-brand-navy/8 px-3 py-2.5'>
-                    <span className='grid size-7 shrink-0 place-items-center rounded-md bg-brand-mist text-brand-blue'>
+                  <div key={item.meta + item.type} className='flex items-center gap-2.5 rounded-xl bg-white px-3 py-2.5 shadow-[0_0_0_1px_rgba(28,42,57,0.06)]'>
+                    <span className='grid size-7 shrink-0 place-items-center rounded-lg bg-brand-mist text-brand-blue'>
                       <IconFileText size={14} aria-hidden='true' />
                     </span>
                     <span className='min-w-0 flex-1'>
                       <span className='block truncate text-xs font-semibold text-brand-navy'>{item.title}</span>
                       <span className='block text-[10px] text-brand-navy/45'>{item.meta}</span>
                     </span>
-                    <span className='chip'>{item.type}</span>
+                    <span className={`rounded-md px-2 py-0.5 text-[10px] font-semibold ${tone[item.type] ?? 'bg-brand-mist text-brand-blue'}`}>
+                      {item.type}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -51,7 +65,10 @@ const CodeExampleSection = () => {
           </figure>
 
           <figure className='ex-build is-with'>
-            <figcaption>بحث بالكود</figcaption>
+            <figcaption>
+              <span className='ex-fig-num font-mono' dir='ltr'>02</span>
+              بحث بالكود
+            </figcaption>
             <div className='ex-screen p-2'>
               <CodeBoxAndFunctionality />
             </div>

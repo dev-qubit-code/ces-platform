@@ -75,7 +75,7 @@ function TestList({searchParams}: TestListProps) {
           <Select label='الترتيب' value={order} onValueChange={value => setOrder(value)} options={sortOptions} outerClassName='w-40 gap-x-4 flex-row items-center' />
         </div>
         {tests.length === 0 ? (
-          <div className='flex min-h-50 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-[#1C2A39]/15 bg-[#FBFDFF] p-8 text-center'>
+          <div className='flex min-h-50 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-[#1C2A39]/15 bg-[#EDF5FB] p-8 text-center'>
             <p className='text-xl font-bold text-[#1C2A39]'>لا توجد اختبارات مطابقة</p>
             <p className='text-sm text-[#1C2A39]/60'>جرّب تغيير نوع الاختبار أو السنة أو كلمة البحث.</p>
           </div>

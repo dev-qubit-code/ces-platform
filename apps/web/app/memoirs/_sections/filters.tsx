@@ -21,8 +21,8 @@ const Filters = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  const {options: courseOptions, isLoading: isCoursesLoading} = useCourseOptions();
-  const {options: teacherOptions, isLoading: isTeachersLoading} = useTeacherOptions();
+  const {nameOptions: courseOptions, isLoading: isCoursesLoading} = useCourseOptions();
+  const {nameOptions: teacherOptions, isLoading: isTeachersLoading, isError: isTeachersError} = useTeacherOptions();
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -77,7 +77,7 @@ const Filters = () => {
     <BrandBox className='-mx-3 w-[calc(100%+1.5rem)] space-y-4 rounded-none border-x-0 px-4 py-5 md:mx-0 md:w-full md:rounded-2xl md:border-x md:px-5 md:py-4 lg:max-w-80'>
       <div className='flex justify-between items-center mb-4'>
         <h5 className='text-2xl font-bold'>تصفية</h5>
-        <Button variant={'link'} className={'text-[#1468AE]'} onClick={handleClearFilters}>
+        <Button variant={'link'} className={'text-[#0E4E84]'} onClick={handleClearFilters}>
           مسح الكل
         </Button>
       </div>
@@ -98,7 +98,7 @@ const Filters = () => {
       <Select
         label='الدكتور'
         options={[{label: 'الكل', value: 'all'}, ...teacherOptions]}
-        placeholder={isTeachersLoading ? 'جاري التحميل...' : 'اختر الدكتور'}
+        placeholder={isTeachersLoading ? 'جاري التحميل...' : isTeachersError ? 'تعذر تحميل قائمة الدكاترة' : 'اختر الدكتور'}
         value={lectureFilter}
         onValueChange={value => {
           setLectureFilter(value);

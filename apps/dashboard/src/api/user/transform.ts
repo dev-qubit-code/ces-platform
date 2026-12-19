@@ -42,7 +42,6 @@ export function UpdateUserDtoTransform(data: UpdateUserFormValues): TUpdateUserB
     name: data.name,
     email: data.email,
     password: data.password,
-    role: RoleMap[data.role],
-    isActive: data.status == 'active'
+    role: RoleMap[data.role]
   };
 }

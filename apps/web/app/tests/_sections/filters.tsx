@@ -3,7 +3,7 @@ import BrandBox from '@/components/brand-box';
 import Input from '@/components/input';
 import Select from '@/components/select';
 import {Button} from '@repo/ui/components/ui/button';
-import {Skeleton} from '@repo/ui/components/ui/skeleton';
+import {Skeleton} from '@/components/skeleton';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {useCallback, useEffect, useState} from 'react';
 import {useDebounce} from '@repo/ui/hooks/use-debounce';
@@ -78,7 +78,7 @@ const Filters = () => {
     <BrandBox className='-mx-3 w-[calc(100%+1.5rem)] space-y-4 rounded-none border-x-0 px-4 py-5 md:mx-0 md:w-full md:rounded-2xl md:border-x md:px-5 md:py-4 lg:max-w-80'>
       <div className='flex justify-between items-center mb-4'>
         <h5 className='text-2xl font-bold'>تصفية</h5>
-        <Button variant={'link'} className={'text-[#1468AE]'} onClick={handleClearFilters}>
+        <Button variant={'link'} className={'text-[#0E4E84]'} onClick={handleClearFilters}>
           مسح الكل
         </Button>
       </div>
@@ -109,8 +109,8 @@ const Filters = () => {
       <div>
         {isLoading ? (
           <div className='space-y-2'>
-            <Skeleton className='h-5 w-16 brand-skeleton' />
-            <Skeleton className='h-11 w-full rounded-xl brand-skeleton' />
+            <Skeleton className='h-5 w-16' />
+            <Skeleton className='h-11 w-full rounded-xl' />
           </div>
         ) : (
           <Select

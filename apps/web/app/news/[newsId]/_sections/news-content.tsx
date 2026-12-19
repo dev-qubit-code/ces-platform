@@ -16,10 +16,10 @@ export function NewsContent({title, description, formattedDate, status}: NewsCon
   return (
     <BrandBox variant='default' className='p-5 sm:p-8 h-full'>
       <div className='mb-6 flex flex-wrap items-center gap-3'>
-        <Badge size='lg' className={cn('p-3 text-sm font-bold', isExpired ? 'bg-destructive/10 text-destructive' : 'bg-[#D6F3E4] text-success')}>
+        <Badge size='lg' className={cn('p-3 text-sm font-bold', isExpired ? 'bg-destructive/10 text-destructive' : 'bg-[#EEF5FA] text-success')}>
           {status}
         </Badge>
-        <Badge size='lg' className='bg-[#CFE8F8] p-3 text-sm font-bold text-black'>
+        <Badge size='lg' className='bg-[#EDF5FB] p-3 text-sm font-bold text-black'>
           {formattedDate}
         </Badge>
       </div>

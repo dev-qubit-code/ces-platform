@@ -5,7 +5,6 @@ import * as z from 'zod';
 import {FieldGroup, FieldSet} from '@/components/ui/field';
 import InputField from '@/components/form/input-field';
 import TextareaField from '@/components/form/textarea-field';
-import FileUploadField from '@/components/form/file-upload-field';
 import {useAppSheet} from '@/store/sheet-store';
 import {useCreateArticle} from '@/api/articles/api';
 import type {CreateNewsInput} from '../type';
@@ -13,8 +12,7 @@ import type {CreateNewsInput} from '../type';
 const ArticleSchema = z.object({
   title: z.string().min(3, 'عنوان الخبر يجب أن يكون 3 أحرف على الأقل'),
   description: z.string().min(3, 'وصف الخبر مطلوب'),
-  date: z.string().min(1, 'التاريخ مطلوب'),
-  thumbnailFile: z.custom<File>().optional()
+  date: z.string().min(1, 'التاريخ مطلوب')
 });
 
 type ArticleFormValues = z.infer<typeof ArticleSchema>;
@@ -24,7 +22,7 @@ export default function AddArticleForm({onClose}: {onClose: () => void}) {
   const {mutate: createArticle, isPending} = useCreateArticle();
   const form = useForm<ArticleFormValues>({
     resolver: zodResolver(ArticleSchema),
-    defaultValues: {title: '', description: '', date: '', thumbnailFile: undefined}
+    defaultValues: {title: '', description: '', date: ''}
   });
 
   useEffect(() => {
@@ -48,7 +46,6 @@ export default function AddArticleForm({onClose}: {onClose: () => void}) {
           <InputField label='عنوان الخبر' control={form.control} register={form.register('title')} props={{disabled: isPending}} />
           <TextareaField label='وصف الخبر' control={form.control} register={form.register('description')} props={{disabled: isPending, rows: 5}} />
           <InputField label='تاريخ الخبر' control={form.control} register={form.register('date')} props={{type: 'date', disabled: isPending}} />
-          <FileUploadField label='صورة الغلاف' control={form.control} register={{name: 'thumbnailFile'}} accept='image/*' />
         </FieldGroup>
       </FieldSet>
     </form>

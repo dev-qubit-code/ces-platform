@@ -7,6 +7,7 @@ export function NotesDtoTransform(data: TNoteResponse[]): TMemories[] {
     name: item.name,
     courseName: item.courseName,
     lectureName: item.teacherName,
-    date: item.date
+    date: item.date,
+    fileUrl: item.fileUrl
   }));
 }

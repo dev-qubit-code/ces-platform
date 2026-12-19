@@ -124,7 +124,7 @@ const FeaturesSection = async () => {
                   ) : (
                     listOfMemorize.map((item, index) => (
                       <div key={index} className='frag-row'>
-                        <span className='grid size-7 shrink-0 place-items-center rounded-lg bg-[#fbf3dc] text-[#8a6a12]'>
+                        <span className='grid size-7 shrink-0 place-items-center rounded-lg bg-[#EEF5FA] text-[#0E4E84]'>
                           <IconBook2 size={14} aria-hidden='true' />
                         </span>
                         <span className='min-w-0 flex-1'>
@@ -139,7 +139,7 @@ const FeaturesSection = async () => {
               </div>
               <div className='feature-copy'>
                 <h3>ملازم وملخصات</h3>
-                <p>ملفات وشرائح جاهزة للعرض والتحميل، جمعها طلاب القسم في مكان واحد.</p>
+                <p>ملخصات ومذكرات وشرائح وأسئلة مراجعة، وأي شي يهم الطالب في المادة، جمعها طلاب القسم في مكان واحد.</p>
                 <Link
                   href='/memoirs'
                   className='link-underline mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-blue transition-colors hover:text-brand-navy'

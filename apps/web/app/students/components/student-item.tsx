@@ -23,7 +23,7 @@ export interface TStudent {
 function StudentItem({name, id, major, technology, bio, whatsappNumber}: TStudent) {
   return (
     <BrandBox className='flex h-full w-full flex-col rounded-3xl p-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md'>
-      <div className='relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-[#FFF4CC] via-[#FFF9E6] to-[#F5E0A0] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'>
+      <div className='relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-[#EDF5FB] via-[#EEF5FA] to-[#DCEAF5] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'>
         <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />
         <Image src={PaperBg} alt='Paper bg' className='relative h-full w-full object-contain p-2 drop-shadow-md' />
       </div>
@@ -34,7 +34,7 @@ function StudentItem({name, id, major, technology, bio, whatsappNumber}: TStuden
           </BrandBox>
           <div className='min-w-0 flex-1'>
             <h4 className='line-clamp-1 text-xl sm:text-2xl font-bold text-[#1C2A39]'>{name}</h4>
-            <Badge size='lg' className='mt-1 rounded-lg bg-[#F1EDFE] text-[#33287A]'>
+            <Badge size='lg' className='mt-1 rounded-lg bg-[#EEF5FA] text-[#0E4E84]'>
               {major}
             </Badge>
           </div>
@@ -45,7 +45,7 @@ function StudentItem({name, id, major, technology, bio, whatsappNumber}: TStuden
         {technology.length > 0 && (
           <div className='mb-3 flex flex-wrap items-center gap-2'>
             {technology.slice(0, 4).map(tech => (
-              <Badge key={tech} size='lg' className='rounded-lg bg-[#F1EDFE] p-2.5 text-sm font-bold text-[#33287A]'>
+              <Badge key={tech} size='lg' className='rounded-lg bg-[#EEF5FA] p-2.5 text-sm font-bold text-[#0E4E84]'>
                 {tech}
               </Badge>
             ))}

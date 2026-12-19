@@ -18,14 +18,12 @@ export interface CreateArticleApiRequest {
   title: string;
   date: string;
   description: string;
-  thumbnail: File;
 }
 
 export interface UpdateArticleApiRequest {
   title: string;
   date: string;
   description: string;
-  thumbnail?: File;
 }
 
 export type ArticlesApiPageResponse = TPaginationResponse<ArticleApiResponse>;

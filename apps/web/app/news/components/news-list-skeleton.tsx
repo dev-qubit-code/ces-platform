@@ -1,4 +1,4 @@
-import {Skeleton} from '@repo/ui/components/ui/skeleton';
+import {Skeleton} from '@/components/skeleton';
 
 interface NewsSkeletonProps {
   count?: number;
@@ -6,17 +6,15 @@ interface NewsSkeletonProps {
 
 function NewsItemSkeleton() {
   return (
-    <div className='flex h-full w-full flex-col rounded-3xl border border-[#1C2A39]/5 bg-[#FBFDFF] p-3'>
-      <Skeleton className='h-40 w-full rounded-xl brand-skeleton' />
-
+    <div className='flex h-full w-full flex-col rounded-3xl border border-[#1C2A39]/5 bg-white p-3 shadow-[var(--shadow-card)]'>
+      <Skeleton className='h-40 w-full rounded-xl' />
       <div className='flex flex-1 flex-col p-3'>
-        <Skeleton className='mb-2 h-6 w-4/5 brand-skeleton' />
-        <Skeleton className='mb-1 h-4 w-full brand-skeleton' />
-        <Skeleton className='mb-3 h-4 w-3/4 brand-skeleton' />
-
+        <Skeleton className='mb-2 h-6 w-4/5' />
+        <Skeleton className='mb-1 h-4 w-full' />
+        <Skeleton className='mb-3 h-4 w-3/4' />
         <div className='mt-auto flex items-center gap-2'>
-          <Skeleton className='h-9 w-20 rounded-lg brand-skeleton' />
-          <Skeleton className='h-9 w-24 rounded-lg brand-skeleton' />
+          <Skeleton className='h-9 w-20 rounded-lg' />
+          <Skeleton className='h-9 w-24 rounded-lg' />
         </div>
       </div>
     </div>

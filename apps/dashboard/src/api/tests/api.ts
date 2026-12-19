@@ -28,11 +28,24 @@ async function getTestById(id: string) {
   return api.get<TTestByIdResponse>(`${VERSION_ONE}/${TESTS}/${id}`);
 }
 
+function postTest(body: TCreateTestBody, endpoint: string) {
+  const formData = new FormData();
+  formData.append('File', body.file);
+  return api.post<TCreateTestResponse>(`${VERSION_ONE}/${TESTS}${endpoint}`, formData, {
+    params: {
+      CourseId: body.courseId,
+      TeacherId: body.teacherId,
+      TestDate: body.testDate,
+      kind: body.kind
+    }
+  });
+}
+
 function createTest(body: TCreateTestBody) {
-  return api.post<TCreateTestResponse>(`${VERSION_ONE}/${TESTS}`, body);
+  return postTest(body, '');
 }
 function createApprovedTest(body: TCreateTestBody) {
-  return api.post<TCreateTestResponse>(`${VERSION_ONE}/${TESTS}/${APPROVED}`, body);
+  return postTest(body, `/${APPROVED}`);
 }
 
 function updateTest({id, data}: {id: string; data: TUpdateTestBody}) {

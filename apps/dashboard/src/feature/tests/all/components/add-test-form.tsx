@@ -4,6 +4,7 @@ import * as z from 'zod';
 import {FieldGroup, FieldSet} from '@/components/ui/field';
 import InputField from '@/components/form/input-field';
 import SelectField from '@/components/form/select-field';
+import FileUploadField from '@/components/form/file-upload-field';
 import {useAppSheet} from '@/store/sheet-store';
 import {useEffect} from 'react';
 import {useCreateApprovedTest} from '@/api/tests/api';
@@ -23,7 +24,8 @@ const TestSchema = z.object({
   testDate: z.string().min(1, {
     message: 'التاريخ مطلوب'
   }),
-  kind: z.coerce.number<number>().min(0).max(2)
+  kind: z.coerce.number<number>().min(0).max(2),
+  file: z.custom<File>(value => value instanceof File, {message: 'ملف الاختبار مطلوب'})
 });
 
 export type TestFormValues = z.infer<typeof TestSchema>;
@@ -33,7 +35,7 @@ const AddTestForm = ({onClose}: {onClose: () => void}) => {
 
   const form = useForm<TestFormValues>({
     resolver: zodResolver(TestSchema),
-    defaultValues: {courseId: '', teacherId: '', testDate: '', kind: 0}
+    defaultValues: {courseId: '', teacherId: '', testDate: '', kind: 0, file: undefined as unknown as File}
   });
 
   const {mutate: createTest, isPending} = useCreateApprovedTest();
@@ -63,8 +65,9 @@ const AddTestForm = ({onClose}: {onClose: () => void}) => {
       {
         courseId: values.courseId,
         teacherId: values.teacherId,
-        date: values.testDate,
-        kind: Number(values.kind)
+        testDate: values.testDate,
+        kind: Number(values.kind),
+        file: values.file
       },
       {
         onSuccess: () => {
@@ -96,6 +99,8 @@ const AddTestForm = ({onClose}: {onClose: () => void}) => {
             placeholder='اختر نوع الاختبار'
             props={{disabled: isLoading}}
           />
+
+          <FileUploadField label='ملف الاختبار' control={form.control} register={{name: 'file'}} accept='image/*,.pdf' />
         </FieldGroup>
       </FieldSet>
     </form>

@@ -27,7 +27,7 @@ const BannerSection = () => {
 
       <div className='relative hidden sm:block me-4 lg:me-8 shrink-0'>
         <div className='relative size-32 sm:size-40 rotate-5 overflow-hidden rounded-3xl border border-white/70 bg-white/90 shadow-[0_22px_40px_-16px_rgba(28,42,57,0.4)]'>
-          <div className='flex h-8 sm:h-10 w-full items-center justify-center bg-gradient-to-r from-[#E8603C] to-[#F08A5D] text-base sm:text-xl font-bold text-white'>{currentDate ? monthNames[currentDate.getMonth()] : '...'}</div>
+          <div className='flex h-8 sm:h-10 w-full items-center justify-center bg-gradient-to-r from-[#0E4E84] to-[#1C2A39] text-base sm:text-xl font-bold text-white'>{currentDate ? monthNames[currentDate.getMonth()] : '...'}</div>
 
           <div className='flex h-full w-full justify-center pt-5 sm:pt-8 text-3xl sm:text-5xl font-bold text-[#1C2A39]'>{currentDate ? dayNames[currentDate.getDay()] : '...'}</div>
         </div>

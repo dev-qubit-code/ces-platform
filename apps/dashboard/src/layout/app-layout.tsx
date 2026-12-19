@@ -10,18 +10,20 @@ import {Outlet} from 'react-router';
 const AppLayout = () => {
   const breadcrumb = useHeader(state => state.breadcrumb);
   return (
-    <div>
+    <div className='min-w-0 max-w-full'>
       <LayoutProvider>
         <SidebarProvider>
           <AppSidebar />
-          <SidebarInset className='relative'>
+          <SidebarInset className='relative min-h-svh'>
             <Header breadcrumb={breadcrumb} />
-            <div className='container mx-auto p-4 mb-10'>
+            <div className='mx-auto w-full min-w-0 max-w-[1400px] flex-1 p-4 pb-16 md:p-6 md:pb-20'>
               <Outlet />
             </div>
             <AppSheet />
             <AppDialog />
-            <footer className='absolute bottom-0 w-full border-t py-2 text-center text-sm text-muted-foreground'>جميع الحقوق محفوظة © {new Date().getFullYear()} جمعية الحاسوب</footer>
+            <footer className='absolute bottom-0 w-full border-t border-border/70 bg-card/50 py-3 text-center text-xs text-muted-foreground backdrop-blur-sm'>
+              جميع الحقوق محفوظة © {new Date().getFullYear()} جمعية هندسة الحاسوب — <span className='text-gold'>CES Platform</span>
+            </footer>
           </SidebarInset>
         </SidebarProvider>
       </LayoutProvider>

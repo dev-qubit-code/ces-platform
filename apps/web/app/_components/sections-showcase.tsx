@@ -5,14 +5,14 @@ import {gsap} from 'gsap';
 import {IconArrowLeft, IconBook2, IconDownload, IconFileText, IconSearch, IconUpload, IconUsersGroup} from '@tabler/icons-react';
 import {cn} from 'cn';
 
-const tabs = [
-  {id: 'tests', label: 'الاختبارات'},
-  {id: 'memoirs', label: 'الملازم'},
-  {id: 'students', label: 'دليل الطلاب'},
-  {id: 'upload', label: 'الرفع'}
-] as const;
+type TabId = 'tests' | 'memoirs' | 'students' | 'upload';
 
-type TabId = (typeof tabs)[number]['id'];
+const tabItems: {id: TabId; label: string; hint: string}[] = [
+  {id: 'tests', label: 'الاختبارات', hint: 'اختبار'},
+  {id: 'memoirs', label: 'الملازم', hint: 'ملزمة'},
+  {id: 'students', label: 'دليل الطلاب', hint: 'طالب'},
+  {id: 'upload', label: 'ارفع محتوى', hint: 'رفع'}
+];
 
 const mockExams = [
   {title: 'نظم التشغيل', meta: 'الفصل الأول', type: 'نهائي'},
@@ -36,140 +36,179 @@ const mockProjects = [
   {title: 'لوحة تحكم للمكتبة', tags: ['React', 'API'], initials: 'ط'}
 ];
 
-function MockNav({active}: {active: string}) {
+const typeTone: Record<string, string> = {
+  نهائي: 'bg-brand-navy text-white',
+  نصفي: 'bg-brand-blue/10 text-brand-blue',
+  شهري: 'bg-brand-gold/16 text-brand-navy'
+};
+
+function WindowNav({active}: {active: TabId}) {
   return (
-    <div className='flex items-center justify-between rounded-xl bg-white px-3 py-2 shadow-[var(--shadow-card)] sm:px-4'>
-      <span className='flex items-center gap-1.5 text-[11px] font-bold text-brand-navy'>
-        <span className='size-4 rounded-full bg-brand-navy' />
-        جمعية هندسة الحاسوب
+    <div className='flex items-center justify-between gap-3 border-b border-brand-navy/8 px-4 py-3 sm:px-6'>
+      <div className='flex items-center gap-2.5'>
+        <span className='grid size-7 place-items-center rounded-lg bg-brand-navy text-[10px] font-bold text-brand-gold' dir='ltr'>
+          CES
+        </span>
+        <span className='text-[12px] font-semibold text-brand-navy sm:text-[13px]'>جمعية هندسة الحاسوب</span>
+      </div>
+      <div className='hidden items-center gap-1 text-[12px] text-brand-navy/50 md:flex'>
+        {tabItems.slice(0, 3).map(item => (
+          <span
+            key={item.id}
+            className={cn(
+              'rounded-lg px-3 py-1.5 transition-colors',
+              active === item.id ? 'bg-brand-mist font-semibold text-brand-navy' : 'hover:text-brand-navy'
+            )}
+          >
+            {item.label}
+          </span>
+        ))}
+      </div>
+      <span className='inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-brand-navy px-3 py-1.5 text-[11px] font-semibold text-white'>
+        <IconUpload size={12} className='text-brand-gold' aria-hidden='true' />
+        ارفع محتوى
       </span>
-      <span className='hidden items-center gap-4 text-[11px] text-brand-navy/50 sm:flex'>
-        <span className={active === 'tests' ? 'font-semibold text-brand-navy' : undefined}>الاختبارات</span>
-        <span className={active === 'memoirs' ? 'font-semibold text-brand-navy' : undefined}>الملازم</span>
-        <span className={active === 'students' ? 'font-semibold text-brand-navy' : undefined}>دليل الطلاب</span>
+    </div>
+  );
+}
+
+function SearchRow() {
+  return (
+    <div className='flex flex-wrap items-center justify-between gap-2.5 px-4 pb-1 sm:px-6'>
+      <span className='inline-flex h-9 min-w-0 flex-1 items-center gap-2 rounded-xl bg-white px-3 text-[12px] text-brand-navy/40 shadow-[var(--shadow-card)] sm:max-w-64'>
+        <IconSearch size={14} className='shrink-0 text-brand-navy/45' aria-hidden='true' />
+        ابحث باسم المادة...
       </span>
-      <span className='rounded-lg bg-brand-navy px-2.5 py-1 text-[10px] font-semibold text-white'>ارفع محتوى</span>
+      <div className='flex items-center gap-1.5'>
+        <span className='rounded-full bg-brand-navy px-3 py-1.5 text-[11px] font-semibold text-white'>كل السنوات</span>
+        <span className='rounded-full bg-white px-3 py-1.5 text-[11px] font-medium text-brand-navy/60 shadow-[var(--shadow-card)]'>نهائي</span>
+        <span className='hidden rounded-full bg-white px-3 py-1.5 text-[11px] font-medium text-brand-navy/60 shadow-[var(--shadow-card)] sm:inline'>نصفي</span>
+      </div>
     </div>
   );
 }
 
 function TestsMock() {
   return (
-    <div className='flex h-full flex-col bg-brand-paper p-4 sm:p-6'>
-      <MockNav active='tests' />
-      <div className='mt-4 flex flex-wrap items-center justify-between gap-2'>
-        <span className='inline-flex min-w-0 flex-1 items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[11px] text-brand-navy/45 shadow-[var(--shadow-card)] sm:max-w-60'>
-          <IconSearch size={12} aria-hidden='true' />
-          ابحث باسم المادة...
-        </span>
-        <span className='flex gap-1.5'>
-          <span className='rounded-full bg-brand-blue px-3 py-1.5 text-[10px] font-semibold text-white'>كل السنوات</span>
-          <span className='rounded-full bg-white px-3 py-1.5 text-[10px] text-brand-navy/55'>نهائي</span>
-          <span className='hidden rounded-full bg-white px-3 py-1.5 text-[10px] text-brand-navy/55 sm:inline'>نصفي</span>
-        </span>
+    <>
+      <WindowNav active='tests' />
+      <div className='flex min-h-0 flex-1 flex-col gap-4 bg-brand-paper px-4 py-4 sm:px-6 sm:py-5'>
+        <SearchRow />
+        <div className='grid min-h-0 flex-1 grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3'>
+          {mockExams.map(exam => (
+            <article
+              key={exam.title}
+              className='sc-card flex flex-col rounded-2xl bg-white p-3.5 shadow-[var(--shadow-card)]'
+            >
+              <div className='flex items-start justify-between gap-2'>
+                <span className='grid size-8 place-items-center rounded-xl bg-brand-mist text-brand-blue'>
+                  <IconFileText size={15} aria-hidden='true' />
+                </span>
+                <span className={cn('rounded-md px-2 py-0.5 text-[10px] font-semibold', typeTone[exam.type] ?? 'bg-brand-mist text-brand-blue')}>
+                  {exam.type}
+                </span>
+              </div>
+              <span className='mt-3 text-[12.5px] font-semibold leading-5 text-brand-navy sm:text-[14px]'>{exam.title}</span>
+              <span className='mt-0.5 text-[11px] text-brand-navy/45'>{exam.meta}</span>
+            </article>
+          ))}
+        </div>
       </div>
-      <div className='mt-4 grid min-h-0 flex-1 grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3'>
-        {mockExams.map(exam => (
-          <div key={exam.title} className='flex flex-col rounded-xl bg-white p-3 shadow-[var(--shadow-card)]'>
-            <span className='grid size-7 place-items-center rounded-lg bg-brand-mist text-brand-blue'>
-              <IconFileText size={14} aria-hidden='true' />
-            </span>
-            <span className='mt-2 text-[12px] font-bold text-brand-navy sm:text-[13px]'>{exam.title}</span>
-            <span className='mt-0.5 text-[10px] text-brand-navy/45'>{exam.meta}</span>
-            <span className='chip mt-2 w-fit'>{exam.type}</span>
-          </div>
-        ))}
-      </div>
-    </div>
+    </>
   );
 }
 
 function MemoirsMock() {
   return (
-    <div className='flex h-full flex-col bg-brand-paper p-4 sm:p-6'>
-      <MockNav active='memoirs' />
-      <div className='mt-4 grid min-h-0 flex-1 gap-2.5 sm:grid-cols-2 sm:gap-3'>
-        {mockNotes.map(note => (
-          <div key={note.title} className='flex items-center gap-3 rounded-xl bg-white p-3 shadow-[var(--shadow-card)]'>
-            <span className='grid size-9 shrink-0 place-items-center rounded-lg bg-[#fbf3dc] text-[#8a6a12]'>
-              <IconBook2 size={16} aria-hidden='true' />
-            </span>
-            <span className='min-w-0 flex-1'>
-              <span className='block truncate text-[12px] font-bold text-brand-navy sm:text-[13px]'>{note.title}</span>
-              <span className='mt-0.5 block text-[10px] text-brand-navy/45'>{note.meta}</span>
-            </span>
-            <span className='grid size-7 shrink-0 place-items-center rounded-lg bg-brand-mist text-brand-blue'>
-              <IconDownload size={14} aria-hidden='true' />
-            </span>
-          </div>
-        ))}
+    <>
+      <WindowNav active='memoirs' />
+      <div className='flex min-h-0 flex-1 flex-col gap-4 bg-brand-paper px-4 py-4 sm:px-6 sm:py-5'>
+        <SearchRow />
+        <div className='grid min-h-0 flex-1 gap-2.5 sm:grid-cols-2 sm:gap-3'>
+          {mockNotes.map(note => (
+            <article key={note.title} className='sc-card flex items-center gap-3 rounded-2xl bg-white p-3.5 shadow-[var(--shadow-card)]'>
+              <span className='grid size-10 shrink-0 place-items-center rounded-xl bg-brand-gold/16 text-brand-navy'>
+                <IconBook2 size={17} aria-hidden='true' />
+              </span>
+              <span className='min-w-0 flex-1'>
+                <span className='block truncate text-[12.5px] font-semibold text-brand-navy sm:text-[14px]'>{note.title}</span>
+                <span className='mt-0.5 block text-[11px] text-brand-navy/45'>{note.meta}</span>
+              </span>
+              <span className='grid size-8 shrink-0 place-items-center rounded-xl bg-brand-navy text-white'>
+                <IconDownload size={14} aria-hidden='true' />
+              </span>
+            </article>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
 function StudentsMock() {
   return (
-    <div className='flex h-full flex-col bg-brand-paper p-4 sm:p-6'>
-      <MockNav active='students' />
-      <div className='mt-4 grid min-h-0 flex-1 grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3'>
-        {mockProjects.map(project => (
-          <div key={project.title} className='flex flex-col rounded-xl bg-white p-3 shadow-[var(--shadow-card)]'>
-            <span className='grid size-9 place-items-center rounded-full bg-brand-navy text-[12px] font-bold text-white'>{project.initials}</span>
-            <span className='mt-2 text-[12px] font-bold leading-5 text-brand-navy sm:text-[13px]'>{project.title}</span>
-            <span className='mt-auto flex flex-wrap gap-1 pt-2'>
-              {project.tags.map(tag => (
-                <span key={tag} className='chip'>
-                  {tag}
-                </span>
-              ))}
-            </span>
+    <>
+      <WindowNav active='students' />
+      <div className='flex min-h-0 flex-1 flex-col gap-4 bg-brand-paper px-4 py-4 sm:px-6 sm:py-5'>
+        <SearchRow />
+        <div className='grid min-h-0 flex-1 grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3'>
+          {mockProjects.map(project => (
+            <article key={project.title} className='sc-card flex flex-col rounded-2xl bg-white p-3.5 shadow-[var(--shadow-card)]'>
+              <span className='grid size-9 place-items-center rounded-full bg-brand-navy text-[12px] font-bold text-brand-gold'>{project.initials}</span>
+              <span className='mt-2.5 text-[12.5px] font-semibold leading-5 text-brand-navy sm:text-[14px]'>{project.title}</span>
+              <div className='mt-auto flex flex-wrap gap-1 pt-2'>
+                {project.tags.map(tag => (
+                  <span key={tag} className='rounded-md bg-brand-mist px-2 py-0.5 text-[10px] font-semibold text-brand-blue'>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+          <div className='hidden flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-brand-navy/15 p-3 text-center text-brand-navy/45 sm:flex'>
+            <IconUsersGroup size={20} aria-hidden='true' />
+            <span className='text-[11px] leading-5'>أعمال طلاب القسم في مكان واحد</span>
           </div>
-        ))}
-        <div className='hidden flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-brand-navy/15 p-3 text-center text-brand-navy/45 sm:flex'>
-          <IconUsersGroup size={20} aria-hidden='true' />
-          <span className='text-[11px] leading-5'>أعمال طلاب القسم في مكان واحد</span>
         </div>
       </div>
-      <span className='mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-blue'>
-        تصفح دليل الطلاب
-        <IconArrowLeft size={12} aria-hidden='true' />
-      </span>
-    </div>
+    </>
   );
 }
 
 function UploadMock() {
   return (
-    <div className='flex h-full flex-col bg-brand-paper p-4 sm:p-6'>
-      <MockNav active='upload' />
-      <div className='mt-4 grid min-h-0 flex-1 gap-2.5 sm:grid-cols-[1.2fr_1fr] sm:gap-3'>
-        <div className='flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-brand-navy/20 bg-white p-4 text-center'>
-          <span className='grid size-10 place-items-center rounded-xl bg-brand-mist text-brand-blue'>
-            <IconUpload size={18} aria-hidden='true' />
-          </span>
-          <span className='text-[13px] font-semibold text-brand-navy'>اسحب الصور هنا أو اختر ملفاً</span>
-          <span className='text-[11px] text-brand-navy/45'>JPG · PNG · PDF</span>
-        </div>
-        <div className='flex flex-col gap-2.5'>
-          <div className='rounded-xl bg-white p-3 shadow-[var(--shadow-card)]'>
-            <span className='block text-[11px] text-brand-navy/45'>نوع المحتوى</span>
-            <span className='mt-1 flex gap-1.5'>
-              <span className='rounded-full bg-brand-blue px-2.5 py-1 text-[10px] font-semibold text-white'>اختبار</span>
-              <span className='rounded-full bg-brand-mist px-2.5 py-1 text-[10px] text-brand-navy/55'>ملزمة</span>
+    <>
+      <WindowNav active='upload' />
+      <div className='flex min-h-0 flex-1 flex-col gap-4 bg-brand-paper px-4 py-4 sm:px-6 sm:py-5'>
+        <SearchRow />
+        <div className='grid min-h-0 flex-1 gap-3 sm:grid-cols-[1.15fr_1fr]'>
+          <div className='flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-dashed border-brand-navy/20 bg-white p-4 text-center'>
+            <span className='grid size-11 place-items-center rounded-2xl bg-brand-mist text-brand-blue'>
+              <IconUpload size={19} aria-hidden='true' />
+            </span>
+            <span className='text-[13px] font-semibold text-brand-navy'>اسحب الصور هنا أو اختر ملفاً</span>
+            <span className='text-[11px] text-brand-navy/45'>JPG · PNG · PDF</span>
+          </div>
+          <div className='flex flex-col gap-2.5'>
+            <div className='rounded-2xl bg-white p-3.5 shadow-[var(--shadow-card)]'>
+              <span className='block text-[11px] text-brand-navy/45'>نوع المحتوى</span>
+              <span className='mt-2 flex gap-1.5'>
+                <span className='rounded-full bg-brand-navy px-2.5 py-1 text-[10px] font-semibold text-white'>اختبار</span>
+                <span className='rounded-full bg-brand-mist px-2.5 py-1 text-[10px] font-medium text-brand-navy/60'>ملزمة</span>
+              </span>
+            </div>
+            <div className='rounded-2xl bg-white p-3.5 shadow-[var(--shadow-card)]'>
+              <span className='block text-[11px] text-brand-navy/45'>اسم المادة</span>
+              <span className='mt-2 block rounded-lg bg-brand-paper px-2.5 py-2 text-[11px] text-brand-navy/60'>نظم التشغيل</span>
+            </div>
+            <span className='mt-auto inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-brand-navy text-[12.5px] font-semibold text-white'>
+              إرسال للمراجعة
+              <IconArrowLeft size={13} className='text-brand-gold' aria-hidden='true' />
             </span>
           </div>
-          <div className='rounded-xl bg-white p-3 shadow-[var(--shadow-card)]'>
-            <span className='block text-[11px] text-brand-navy/45'>اسم المادة</span>
-            <span className='mt-1 block rounded-lg bg-brand-paper px-2.5 py-1.5 text-[11px] text-brand-navy/55'>نظم التشغيل</span>
-          </div>
-          <span className='mt-auto inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] bg-brand-navy text-[12px] font-semibold text-white'>
-            إرسال للمراجعة
-            <IconArrowLeft size={13} aria-hidden='true' />
-          </span>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -185,10 +224,13 @@ export default function SectionsShowcase() {
     if (!wrap || !chip) return;
     const tab = wrap.querySelector<HTMLButtonElement>(`[data-tab="${id}"]`);
     if (!tab) return;
+    const wrapRect = wrap.getBoundingClientRect();
+    const tabRect = tab.getBoundingClientRect();
+    const left = tabRect.left - wrapRect.left;
     if (animate) {
-      gsap.to(chip, {x: tab.offsetLeft, width: tab.offsetWidth, duration: 0.24, ease: 'power3.out'});
+      gsap.to(chip, {x: left, width: tabRect.width, duration: 0.28, ease: 'power3.out'});
     } else {
-      gsap.set(chip, {x: tab.offsetLeft, width: tab.offsetWidth});
+      gsap.set(chip, {x: left, width: tabRect.width});
     }
   };
 
@@ -202,12 +244,15 @@ export default function SectionsShowcase() {
 
   function select(id: TabId) {
     if (id === active) return;
+    const prior = active;
     setActive(id);
     placeChip(id, true);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const panel = panelsRef.current[id];
-    if (panel && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const prevPanel = panelsRef.current[prior];
+    if (panel && !reduce) {
       gsap.fromTo(panel, {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.45, ease: 'power3.out'});
-      const items = panel.querySelectorAll<HTMLElement>('.grid > *');
+      const items = panel.querySelectorAll<HTMLElement>('.sc-card');
       if (items.length) {
         gsap.fromTo(
           items,
@@ -216,13 +261,16 @@ export default function SectionsShowcase() {
         );
       }
     }
+    if (prevPanel) {
+      gsap.set(prevPanel, {clearProps: 'opacity,transform'});
+    }
   }
 
   return (
     <div>
-      <div ref={tabsRef} role='tablist' aria-label='أقسام الموقع' className='tabs work-tabs relative mb-9'>
+      <div ref={tabsRef} role='tablist' aria-label='أقسام الموقع' className='tabs work-tabs relative mb-5'>
         <span ref={chipRef} className='tabs-chip' aria-hidden='true' />
-        {tabs.map(tab => (
+        {tabItems.map(tab => (
           <button
             key={tab.id}
             type='button'
@@ -239,8 +287,8 @@ export default function SectionsShowcase() {
       </div>
 
       <div className='work-frame'>
-        <div className='work-stage h-[360px] sm:h-[460px] lg:h-[581px]'>
-          {tabs.map(tab => (
+        <div className='work-stage h-[400px] sm:h-[480px] lg:h-[581px]'>
+          {tabItems.map(tab => (
             <div
               key={tab.id}
               id={`showcase-${tab.id}`}
@@ -248,7 +296,10 @@ export default function SectionsShowcase() {
               ref={el => {
                 panelsRef.current[tab.id] = el;
               }}
-              className={cn('absolute inset-0 transition-opacity duration-200', active === tab.id ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0')}
+              className={cn(
+                'absolute inset-0 flex flex-col transition-opacity duration-200',
+                active === tab.id ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'
+              )}
             >
               {tab.id === 'tests' && <TestsMock />}
               {tab.id === 'memoirs' && <MemoirsMock />}

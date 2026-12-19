@@ -1,6 +1,6 @@
 'use client';
 
-import {Skeleton} from '@repo/ui/components/ui/skeleton';
+import {PaginationSkeleton, Skeleton} from '@/components/skeleton';
 
 interface FilesListSkeletonProps {
   count?: number;
@@ -8,28 +8,30 @@ interface FilesListSkeletonProps {
 
 function FileCardSkeleton() {
   return (
-    <div className='flex h-full w-full items-center gap-3 sm:gap-4 rounded-2xl border border-[#1C2A39]/5 bg-[#FBFDFF] p-3 sm:p-4'>
-      <Skeleton className='size-12 sm:size-14 shrink-0 rounded-xl brand-skeleton' />
-
-      <div className='flex min-w-0 flex-1 flex-col gap-2.5'>
-        <Skeleton className='h-6 w-4/5 brand-skeleton' />
-        <div className='flex flex-wrap items-center gap-2'>
-          <Skeleton className='h-7 w-24 rounded-lg brand-skeleton' />
-          <Skeleton className='h-7 w-28 rounded-lg brand-skeleton' />
+    <div className='flex h-full w-full flex-col gap-3 rounded-2xl border border-[#1C2A39]/5 bg-white p-3 shadow-[var(--shadow-card)] sm:gap-4 sm:p-4'>
+      <div className='flex w-full items-center gap-3 sm:gap-4'>
+        <Skeleton className='size-12 shrink-0 rounded-xl sm:size-14' />
+        <div className='flex min-w-0 flex-1 flex-col gap-2.5'>
+          <Skeleton className='h-6 w-4/5' />
+          <div className='flex flex-wrap items-center gap-2'>
+            <Skeleton className='h-7 w-24 rounded-lg' />
+            <Skeleton className='h-7 w-28 rounded-lg' />
+          </div>
         </div>
       </div>
+      <Skeleton className='h-10 w-full rounded-xl' />
     </div>
   );
 }
 
-function FilesListSkeleton({count = 9}: FilesListSkeletonProps) {
+function FilesListSkeleton({count = 6}: FilesListSkeletonProps) {
   return (
     <div className='w-full flex-1'>
       <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
-        <Skeleton className='h-6 w-24 brand-skeleton' />
+        <Skeleton className='h-6 w-24' />
         <div className='flex items-center gap-3'>
-          <Skeleton className='h-5 w-14 brand-skeleton' />
-          <Skeleton className='h-10 w-36 rounded-xl brand-skeleton' />
+          <Skeleton className='h-5 w-14' />
+          <Skeleton className='h-10 w-36 rounded-xl' />
         </div>
       </div>
 
@@ -39,13 +41,7 @@ function FilesListSkeleton({count = 9}: FilesListSkeletonProps) {
         ))}
       </div>
 
-      <div className='mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#FBFDFF] px-4 py-4'>
-        <Skeleton className='h-5 w-24 brand-skeleton' />
-        <div className='flex items-center gap-3'>
-          <Skeleton className='h-9 w-28 rounded-xl brand-skeleton' />
-          <Skeleton className='h-9 w-40 rounded-xl brand-skeleton' />
-        </div>
-      </div>
+      <PaginationSkeleton />
     </div>
   );
 }

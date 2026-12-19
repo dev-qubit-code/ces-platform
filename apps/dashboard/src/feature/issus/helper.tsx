@@ -72,7 +72,7 @@ export function GetIssuesColumns({onView}: GetIssuesColumnsProps): ColumnDef<TIs
       accessorKey: 'description',
       header: 'وصف الشكوى',
 
-      cell: ({row}) => <p className='max-w-75 truncate'>{row.original.description}</p>
+      cell: ({row}) => <p className='max-w-75 whitespace-normal break-words leading-relaxed line-clamp-2 text-start'>{row.original.description}</p>
     },
     {
       accessorKey: 'priority',

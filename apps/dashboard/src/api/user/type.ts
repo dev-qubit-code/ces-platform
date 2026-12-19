@@ -45,7 +45,6 @@ export type TUpdateUserBody = {
   email: string;
   password: string;
   role: UserRole;
-  isActive: boolean;
 };
 
 export type TUpdateUserStatusBody = {

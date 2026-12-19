@@ -15,13 +15,15 @@ export type TTestResponse = {
   courseId: string;
   teacherId: string;
   status: TTestStatus;
+  fileUrl?: string;
 };
 
 export type TCreateTestBody = {
   courseId: string;
   teacherId: string;
-  date: string;
+  testDate: string;
   kind: number;
+  file: File;
 };
 
 export type TCreateTestResponse = {
@@ -29,7 +31,12 @@ export type TCreateTestResponse = {
   name?: string;
 };
 
-export type TUpdateTestBody = TCreateTestBody;
+export type TUpdateTestBody = {
+  courseId: string;
+  teacherId: string;
+  testDate: string;
+  kind: number;
+};
 
 export type TTestByIdResponse = {
   id: string;
@@ -40,4 +47,5 @@ export type TTestByIdResponse = {
   status: TTestStatus;
   teacherName: string;
   courseName: string;
+  fileUrl?: string;
 };

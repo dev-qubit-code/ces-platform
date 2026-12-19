@@ -15,6 +15,8 @@ export type TNoteResponse = {
   date: string;
   name: string;
   teacherName: string;
+  fileUrl?: string;
+  status?: number;
 };
 
 export type TCreateNoteBody = {
@@ -22,6 +24,7 @@ export type TCreateNoteBody = {
   courseId: string;
   teacherId: string;
   date: string;
+  file: File;
 };
 
 export type TCreateNoteResponse = TNoteResponse;

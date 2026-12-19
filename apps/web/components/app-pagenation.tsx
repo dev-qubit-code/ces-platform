@@ -16,7 +16,7 @@ export function AppPagination({page, pageSize, total, onPageChange, onPageSizeCh
   const navButtonClass = 'size-9 rounded-xl border-[#1C2A39]/10 bg-white text-[#1C2A39] hover:bg-[#EEF5FA] hover:text-[#0E4E84]';
 
   return (
-    <div dir='rtl' className='flex w-full flex-col items-center justify-between gap-4 rounded-2xl bg-[#FBFDFF] px-4 py-3 shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.06)] sm:flex-row'>
+    <div dir='rtl' className='flex w-full flex-col items-center justify-between gap-4 rounded-2xl bg-[#EDF5FB] px-4 py-3 shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.06)] sm:flex-row'>
       <div className='text-sm text-[#1C2A39]/60'>
         إجمالي <span className='font-bold text-[#1C2A39]'>{total}</span> نتيجة
       </div>

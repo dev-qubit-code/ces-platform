@@ -1,6 +1,6 @@
 'use client';
 import {Button} from '@repo/ui/components/ui/button';
-import {Skeleton} from '@repo/ui/components/ui/skeleton';
+import {Skeleton} from '@/components/skeleton';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {useCallback, useEffect, useState} from 'react';
 import {useDebounce} from '@repo/ui/hooks/use-debounce';
@@ -63,7 +63,7 @@ const Filters = () => {
         الكل
       </Button>
       {isLoading
-        ? Array.from({length: 6}).map((_, index) => <Skeleton key={index} className='h-10 w-28 shrink-0 rounded-xl brand-skeleton' />)
+        ? Array.from({length: 6}).map((_, index) => <Skeleton key={index} className='h-10 w-28 shrink-0 rounded-xl' />)
         : skills.map(skill => (
             <Button key={skill.id} onClick={() => setActiveTechnology(skill.name)} variant={activeTechnology === skill.name ? 'website-purple' : 'website-white'} className='shrink-0'>
               {skill.name}

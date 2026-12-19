@@ -76,7 +76,7 @@ function UploadContent() {
       </BrandBox>
       <div className='grid grid-cols-1 gap-6 md:grid-cols-3'>
         <UploadTypeCard title='اختبار' subtitle='صور ورقة اختبار سابق' icon={<IconCamera size={28} stroke={2} />} isActive={activeType === 'exam'} onClick={() => handleTypeChange('exam')} />
-        <UploadTypeCard title='ملزمة' subtitle='ملخصات ومذكرات دراسية' icon={<IconBook size={28} stroke={2} />} isActive={activeType === 'memoir'} onClick={() => handleTypeChange('memoir')} />
+        <UploadTypeCard title='ملزمة' subtitle='ملخصات ومذكرات وشرائح وأي شي يهم الطالب' icon={<IconBook size={28} stroke={2} />} isActive={activeType === 'memoir'} onClick={() => handleTypeChange('memoir')} />
         <UploadTypeCard title='ملف أعمال' subtitle='أضف بياناتك لدليل الطلاب' icon={<IconBriefcase size={28} stroke={2} />} isActive={activeType === 'portfolio'} onClick={() => handleTypeChange('portfolio')} />
       </div>
       <BrandBox variant='default' className='p-4 sm:p-8 md:p-10'>

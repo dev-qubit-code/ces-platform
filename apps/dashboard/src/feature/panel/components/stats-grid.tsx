@@ -7,8 +7,9 @@ interface StatsGridProps {
   pendingTestsCount: number;
   notesCount: number;
   studentInfoCount: number;
+  issuesCount: number;
 }
-export function StatsGrid({usersCount, teachersCount, approvedTestsCount, pendingTestsCount, notesCount, studentInfoCount}: StatsGridProps) {
+export function StatsGrid({usersCount, teachersCount, approvedTestsCount, pendingTestsCount, notesCount, studentInfoCount, issuesCount}: StatsGridProps) {
   const dashboardStats = [
     {
       title: 'إجمالي المستخدمين',
@@ -48,14 +49,13 @@ export function StatsGrid({usersCount, teachersCount, approvedTestsCount, pendin
     },
     {
       title: 'المشاكل المبلغ عنها',
-      // value: `${issuesCount}`,
-      value: 'test number',
+      value: `${issuesCount}`,
       description: 'تحتاج إلى معالجة وإصلاح',
       icon: AlertTriangle
     }
   ];
   return (
-    <div className='flex flex-wrap gap-4'>
+    <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4'>
       {dashboardStats.map(item => (
         <StatCard key={item.title} {...item} />
       ))}

@@ -33,12 +33,16 @@ const AboutSection = () => {
 
           <div className='relative grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_auto]'>
             <div>
-              <p className='flex items-center gap-2.5 text-[15px] text-white/60'>
+              <p className='flex items-center gap-2.5 text-[15px] text-white/60 font-normal'>
                 <Image src={LogoImage} alt='' width={36} height={36} className='size-9 rounded-[9px] bg-white object-contain p-1 shadow-[0_0_0_1px_rgba(255,255,255,0.12)]' />
                 <span>
                   <b className='font-semibold text-white'>جمعية هندسة الحاسوب</b>
                 </span>
               </p>
+              <span className='hp-kicker hp-kicker-dark mt-6 mb-3'>
+                <span className='hp-kicker-dot' aria-hidden='true' />
+                من نحن
+              </span>
               <h2 id='about-title'>هذه المنصة بناها طلاب من الجمعية</h2>
               <p className='tc-desc'>
                 جمعية طلابية لطلاب قسم هندسة الحاسوب في جامعة حضرموت. فريق متطوع صمّم وبرمج كل صفحة هنا، وينظّم الدورات والفعاليات ويجمع مصادر القسم في مكان واحد.
@@ -125,7 +129,7 @@ const AboutSection = () => {
               <div className='hidden border-s border-white/10 bg-[#0a131c] lg:block'>
                 <div className='flex items-center justify-between border-b border-white/10 px-4 py-3'>
                   <span className='font-mono text-[11px] text-white/45'>home.tsx</span>
-                  <span className='font-mono text-[10px] text-emerald-400/70'>+4 −1</span>
+                  <span className='font-mono text-[10px] text-brand-gold/80'>+4 −1</span>
                 </div>
                 <div className='space-y-1 p-3 font-mono text-[11.5px] leading-6' dir='ltr'>
                   {diffLines.map((line, index) => (
@@ -133,8 +137,8 @@ const AboutSection = () => {
                       key={index}
                       className={
                         line.tone === 'add'
-                          ? 'flex gap-2 rounded-md bg-emerald-400/8 px-2 text-emerald-300/90'
-                          : 'flex gap-2 rounded-md bg-rose-400/8 px-2 text-rose-300/80'
+                          ? 'flex gap-2 rounded-md bg-brand-gold/10 px-2 text-brand-gold'
+                          : 'flex gap-2 rounded-md bg-white/6 px-2 text-white/45'
                       }
                     >
                       <span className='w-3 shrink-0'>{line.sign}</span>

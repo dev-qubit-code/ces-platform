@@ -17,7 +17,7 @@ export default function ExamForm({onPendingChange}: {onPendingChange?: (pending:
   const [error, setError] = useState('');
 
   const {options: courseOptions, isLoading: isCoursesLoading} = useCourseOptions();
-  const {options: teacherOptions, isLoading: isTeachersLoading} = useTeacherOptions();
+  const {options: teacherOptions, isLoading: isTeachersLoading, isError: isTeachersError} = useTeacherOptions();
   const {mutate: uploadTest, isPending} = useUploadTest();
 
   const isLoading = isPending || isCoursesLoading || isTeachersLoading;
@@ -73,7 +73,7 @@ export default function ExamForm({onPendingChange}: {onPendingChange?: (pending:
         <Select
           label='الدكتور'
           options={teacherOptions}
-          placeholder={isTeachersLoading ? 'جاري التحميل...' : 'اختر الدكتور'}
+          placeholder={isTeachersLoading ? 'جاري التحميل...' : isTeachersError ? 'تعذر تحميل قائمة الدكاترة' : 'اختر الدكتور'}
           value={teacherId}
           onValueChange={setTeacherId}
           disabled={isLoading}

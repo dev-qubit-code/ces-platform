@@ -180,10 +180,10 @@ const Users = () => {
   const UsersColumns = GetUsersColumns({onUpdate, onUpdateStatus, onDelete});
 
   return (
-    <div className='flex flex-col gap-4 w-full'>
-      <div className='flex items-start justify-between'>
+    <div className='flex w-full min-w-0 max-w-full flex-col gap-4'>
+      <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
         <div className='flex flex-col gap-2'>
-          <h2 className='text-3xl font-bold tracking-tight'>المستخدمين</h2>
+          <h2 className='text-2xl font-bold tracking-tight sm:text-3xl'>المستخدمين</h2>
           <p className='text-muted-foreground'>إدارة المستخدمين والصلاحيات والأدوار الخاصة بهم.</p>
         </div>
 

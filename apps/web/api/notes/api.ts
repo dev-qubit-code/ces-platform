@@ -9,32 +9,52 @@ import {NotesDtoTransform} from './transform';
 import {VERSION_ONE} from '../base-instance';
 import {serverApi} from '../server-instance';
 import {TMemories} from '@/app/memoirs/_components/file-card';
+import {TEST_STATUS} from '@/enum/test-status.enum';
 
 export const NOTES_KEY = (params?: TNotesParams) => ['NOTES', params] as const;
 
+const APPROVED_NOTE_STATUS = TEST_STATUS.approved;
+const APPROVED_FETCH_SIZE = 200;
+
+// The public notes endpoint returns every status, so approved notes are filtered here.
+function toApprovedPage(base: TPaginationResponse<TNoteResponse>, params: TNotesParams): TPaginationResponse<TMemories> {
+  const approved = base.items.filter(item => item.status === APPROVED_NOTE_STATUS);
+  const pageSize = params.pageSize || 10;
+  const page = params.page || 1;
+  const start = (page - 1) * pageSize;
+  const totalCount = approved.length;
+  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+  return {
+    ...base,
+    items: NotesDtoTransform(approved.slice(start, start + pageSize)),
+    totalCount,
+    currentPage: page,
+    pageSize,
+    totalPages,
+    hasPreviousPage: page > 1,
+    hasNextPage: page < totalPages
+  };
+}
+
 async function getAllNotes(params: TNotesParams) {
-  const response = await clientApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {params});
+  const response = await clientApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {
+    params: {...params, page: 1, pageSize: APPROVED_FETCH_SIZE}
+  });
   return {
     ...response,
-    data: {
-      ...response.data,
-      items: NotesDtoTransform(response.data.items)
-    }
+    data: toApprovedPage(response.data, params)
   };
 }
 export async function getAllNotesByServer(params: TNotesParams, token?: string) {
   const response = await serverApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {
-    params,
+    params: {...params, page: 1, pageSize: APPROVED_FETCH_SIZE},
     headers: {
       Authorization: token ? `Bearer ${token}` : undefined
     }
   });
   return {
     ...response,
-    data: {
-      ...response.data,
-      items: NotesDtoTransform(response.data.items)
-    }
+    data: toApprovedPage(response.data, params)
   };
 }
 
@@ -42,8 +62,17 @@ async function getNoteById(id: string) {
   return clientApi.get<TNoteByIdResponse>(`${VERSION_ONE}/${NOTES}/${id}`);
 }
 
-function createNote(body: TCreateNoteBody) {
-  return clientApi.post<TCreateNoteResponse>(`${VERSION_ONE}/${NOTES}`, body);
+function createNote({name, courseId, teacherId, date, file}: TCreateNoteBody) {
+  const formData = new FormData();
+  formData.append('File', file);
+  return clientApi.post<TCreateNoteResponse>(`${VERSION_ONE}/${NOTES}`, formData, {
+    params: {
+      Name: name,
+      CourseId: courseId,
+      TeacherId: teacherId,
+      Date: date
+    }
+  });
 }
 
 function updateNote({id, data}: {id: string; data: TUpdateNoteBody}) {

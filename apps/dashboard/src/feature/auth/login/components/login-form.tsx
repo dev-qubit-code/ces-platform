@@ -72,7 +72,7 @@ export function LoginForm() {
           }}
         />
 
-        <Button type='submit' disabled={isPending}>
+        <Button type='submit' className='h-10 w-full' disabled={isPending}>
           {isPending ? 'جارٍ تسجيل الدخول...' : 'تسجيل الدخول'}
         </Button>
       </FieldGroup>

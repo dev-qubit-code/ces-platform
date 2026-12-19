@@ -10,7 +10,7 @@ const BannerSection = () => {
       <div className='relative space-y-4 sm:space-y-5 flex-2 w-full'>
         <span className='inline-flex w-fit items-center gap-2 rounded-full border border-[#1C2A39]/10 bg-white/45 px-3 py-1 text-xs sm:text-sm font-bold text-[#1C2A39]/80 backdrop-blur-sm'>الرئيسية / الملازم</span>
         <h1 className='text-3xl sm:text-5xl lg:text-7xl font-bold'>المـــلازم والملخصات</h1>
-        <p className='text-base sm:text-lg lg:text-xl text-[#1C2A39]/75'>ملازم المواد وملخصاتها وشرائح المحاضرات، جاهزة للعرض والتحميل.</p>
+        <p className='text-base sm:text-lg lg:text-xl text-[#1C2A39]/75'>كل ما يهم الطالب في المادة: ملخصات ومذكرات وشرائح وأسئلة مراجعة، جاهزة للعرض.</p>
         <BannerSearch path='memoirs' />
       </div>
       <DocumentStack className='relative me-4 lg:me-8' />

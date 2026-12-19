@@ -40,7 +40,7 @@ const StudentsList = ({searchParams}: StudentsListProps) => {
       <div className='min-h-50 w-full'>
         <span className='font-bold'>{data?.totalCount} طالب</span>
         {listOfStudents.length === 0 ? (
-          <div className='mt-4 flex min-h-50 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-[#1C2A39]/15 bg-[#FBFDFF] p-8 text-center'>
+          <div className='mt-4 flex min-h-50 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-[#1C2A39]/15 bg-[#EDF5FB] p-8 text-center'>
             <p className='text-xl font-bold text-[#1C2A39]'>لا يوجد طلاب مطابقون</p>
             <p className='text-sm text-[#1C2A39]/60'>جرّب تغيير التقنية أو كلمة البحث.</p>
           </div>

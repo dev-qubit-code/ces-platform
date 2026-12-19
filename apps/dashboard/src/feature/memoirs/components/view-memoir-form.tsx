@@ -9,6 +9,7 @@ import SelectField from '@/components/form/select-field';
 import type {TLecturers} from '@/feature/lecturers/type';
 import type {TCourse} from '@/feature/courses/type';
 import {PAGE_SIZE} from '@/lib/constant';
+import {getFileViewUrl} from '@/lib/file-view';
 
 type ViewMemoirFormValues = {
   name: string;
@@ -99,6 +100,14 @@ const ViewMemoirForm = ({id}: {id: string}) => {
           <SelectField label='الدكتور' control={form.control} isLoadingMore={isTeachersLoading} register={{name: 'teacherId'}} options={teacherOptions} onLoadMore={handleLoadMoreTeachers} placeholder={isTeachersLoading ? 'جاري التحميل...' : 'اختر الدكتور'} props={{readOnly: true, disabled: isLoading}} />
 
           <InputField label='التاريخ' control={form.control} register={form.register('date')} props={{readOnly: true, disabled: isLoading, type: 'date'}} />
+
+          {note?.fileUrl ? (
+            <a href={getFileViewUrl(note.fileUrl)} target='_blank' rel='noopener noreferrer' className='inline-flex w-fit items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90'>
+              عرض الملزمة
+            </a>
+          ) : (
+            <p className='text-sm text-muted-foreground'>لا يوجد ملف مرفق لهذه الملزمة.</p>
+          )}
         </FieldGroup>
       </FieldSet>
     </form>

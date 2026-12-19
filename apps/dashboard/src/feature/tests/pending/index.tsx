@@ -122,10 +122,10 @@ const PendingTest = () => {
   });
 
   return (
-    <div className='flex w-full flex-col gap-4'>
-      <div className='flex items-start justify-between'>
+    <div className='flex w-full min-w-0 max-w-full flex-col gap-4'>
+      <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
         <div className='flex flex-col gap-2'>
-          <h2 className='text-3xl font-bold tracking-tight'>الاختبارات المعلقة</h2>
+          <h2 className='text-2xl font-bold tracking-tight sm:text-3xl'>الاختبارات المعلقة</h2>
 
           <p className='text-muted-foreground'>استعرض الاختبارات التي تنتظر المراجعة والاعتماد في النظام.</p>
         </div>

@@ -22,28 +22,38 @@ const SupportSection = () => {
               href='/upload'
               className='inline-flex h-11 items-center gap-2 rounded-[11px] bg-brand-navy px-[18px] text-[15px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-brand-blue active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue'
             >
-              <IconUpload size={17} aria-hidden='true' />
+              <IconUpload size={17} className='text-brand-gold' aria-hidden='true' />
               ارفع اختباراً أو ملزمة
               <IconArrowLeft size={16} aria-hidden='true' />
             </Link>
           </div>
         </div>
 
-        <div className='surface p-[26px_28px_28px]' data-enter data-enter-i='1'>
-          <div className='flex flex-wrap items-baseline justify-between gap-2'>
-            <h3 className='text-[17px] font-semibold text-brand-navy'>
-              روابط سريعة <span className='font-normal text-brand-navy/45'>({links.length})</span>
+        <div className='support-panel relative overflow-hidden rounded-[28px] p-6 sm:p-8' data-enter data-enter-i='1'>
+          <div className='brand-grid pointer-events-none absolute inset-0 opacity-40' aria-hidden='true' />
+          <span className='support-glow pointer-events-none absolute -top-24 -left-10 size-64 rounded-full' aria-hidden='true' />
+          <div className='relative flex flex-wrap items-baseline justify-between gap-2'>
+            <h3 className='text-[18px] font-semibold text-white'>
+              روابط سريعة <span className='font-normal text-white/40'>({links.length})</span>
             </h3>
-            <span className='text-sm text-brand-navy/45'>كل صفحات الموقع</span>
+            <span className='font-mono text-[11px] tracking-[0.12em] text-white/40' dir='ltr'>
+              SITEMAP
+            </span>
           </div>
-          <ul className='mt-5 flex flex-wrap gap-2'>
+          <ul className='relative mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3'>
             {links.map(link => {
               const Icon = link.icon;
               return (
                 <li key={link.href}>
-                  <Link href={link.href} className='wall-chip'>
-                    <Icon size={16} className='text-brand-blue' aria-hidden='true' />
-                    {link.label}
+                  <Link
+                    href={link.href}
+                    className='support-link group flex h-12 items-center gap-2.5 rounded-xl px-3.5 text-[14px] font-medium text-white/80'
+                  >
+                    <span className='grid size-7 place-items-center rounded-lg bg-white/8 text-brand-gold transition-colors duration-300 group-hover:bg-brand-gold group-hover:text-brand-navy'>
+                      <Icon size={15} aria-hidden='true' />
+                    </span>
+                    <span className='min-w-0 flex-1 truncate'>{link.label}</span>
+                    <IconArrowLeft size={14} className='shrink-0 text-white/25 transition-all duration-300 group-hover:-translate-x-0.5 group-hover:text-brand-gold' aria-hidden='true' />
                   </Link>
                 </li>
               );

@@ -79,7 +79,9 @@ const EditTestForm = ({id, onClose}: {id: string; onClose: () => void}) => {
       {
         id,
         data: {
-          ...values,
+          courseId: values.courseId,
+          teacherId: values.teacherId,
+          testDate: values.date,
           kind: Number(values.kind)
         }
       },

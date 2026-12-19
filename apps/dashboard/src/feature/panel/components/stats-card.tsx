@@ -10,14 +10,16 @@ interface StatCardProps {
 export function StatCard({title, value, description, icon}: StatCardProps) {
   const IconComponent = icon;
   return (
-    <Card className='flex-1 min-w-60'>
-      <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-        <CardTitle className='text-sm font-medium'>{title}</CardTitle>
-        <IconComponent className='h-4 w-4 text-muted-foreground' />
+    <Card className='min-w-0 gap-3'>
+      <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-0'>
+        <CardTitle className='text-sm font-semibold text-muted-foreground'>{title}</CardTitle>
+        <span className='flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary'>
+          <IconComponent className='h-5 w-5' />
+        </span>
       </CardHeader>
       <CardContent>
-        <div className='text-2xl font-bold'>{value}</div>
-        <p className='text-xs text-muted-foreground'>{description}</p>
+        <div className='text-3xl font-bold tracking-tight text-foreground'>{value}</div>
+        {description && <p className='mt-1 text-xs text-muted-foreground'>{description}</p>}
       </CardContent>
     </Card>
   );

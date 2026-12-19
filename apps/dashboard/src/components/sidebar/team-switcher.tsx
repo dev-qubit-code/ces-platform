@@ -24,16 +24,16 @@ export function TeamSwitcher({teams}: TeamSwitcherProps) {
                 setOpen(!open);
               }}
               size='lg'
-              className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
+              className='h-auto gap-3 rounded-2xl px-2 py-2 data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground hover:bg-sidebar-accent'
             >
-              <div className='flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground'>
-                <activeTeam.logo className='size-4' />
+              <div className='flex aspect-square size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-[0_10px_22px_-10px_rgba(212,167,44,0.85)] ring-1 ring-sidebar-border/60'>
+                <img src='/ces-logo.png' alt={activeTeam.name} className='size-full object-contain' />
               </div>
 
               <div className='grid min-w-0 flex-1 text-start text-sm leading-tight'>
-                <span className='truncate font-semibold'>{activeTeam.name}</span>
+                <span className='truncate text-[15px] font-bold tracking-wide text-sidebar-foreground'>{activeTeam.name}</span>
 
-                <span className='truncate text-xs'>{activeTeam.plan}</span>
+                <span className='truncate text-xs text-sidebar-foreground/65'>{activeTeam.plan}</span>
               </div>
             </SidebarMenuButton>
           </TooltipTrigger>

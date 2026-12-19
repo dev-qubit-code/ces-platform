@@ -104,7 +104,7 @@ export default function PortfolioForm({onPendingChange}: {onPendingChange?: (pen
         </div>
       </div>
 
-      <div className='flex flex-col gap-4 p-4 sm:p-6 bg-[#FBFDFF] rounded-3xl shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.05)] border border-[#1C2A39]/5'>
+      <div className='flex flex-col gap-4 p-4 sm:p-6 bg-[#EDF5FB] rounded-3xl shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.05)] border border-[#1C2A39]/5'>
         <label className='text-base font-bold text-[#1C2A39]'>التقنيات (Technologies)</label>
         <div className='flex flex-col sm:flex-row sm:items-end gap-3'>
           <div className='flex-1'>
@@ -128,7 +128,7 @@ export default function PortfolioForm({onPendingChange}: {onPendingChange?: (pen
         )}
       </div>
 
-      <div className='flex flex-col gap-4 p-4 sm:p-6 bg-[#FBFDFF] rounded-3xl shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.05)] border border-[#1C2A39]/5'>
+      <div className='flex flex-col gap-4 p-4 sm:p-6 bg-[#EDF5FB] rounded-3xl shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.05)] border border-[#1C2A39]/5'>
         <label className='text-base font-bold text-[#1C2A39]'>الروابط الشخصية</label>
         <div className='flex flex-col sm:flex-row sm:items-end gap-3'>
           <div className='w-full sm:w-1/3'>

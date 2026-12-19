@@ -14,8 +14,8 @@ export const NewsBreadcrumb: TBreadcrumb[] = [
 export function getNewsColumns({onView, onUpdate, onDelete}: {onView: (id: string) => void; onUpdate: (id: string) => void; onDelete: (article: NewsArticle) => void}): ColumnDef<NewsArticle>[] {
   return [
     {accessorKey: 'thumbnailUrl', header: 'الغلاف', cell: ({row}) => (row.original.thumbnailUrl ? <img src={row.original.thumbnailUrl} alt='' className='h-12 w-20 rounded object-cover' /> : <span className='text-muted-foreground'>بدون صورة</span>)},
-    {accessorKey: 'title', header: 'العنوان'},
-    {accessorKey: 'description', header: 'الوصف', cell: ({row}) => <span className='line-clamp-2 max-w-md'>{row.original.description}</span>},
+    {accessorKey: 'title', header: 'العنوان', cell: ({row}) => <span className='block min-w-32 max-w-64 whitespace-normal break-words'>{row.original.title}</span>},
+    {accessorKey: 'description', header: 'الوصف', cell: ({row}) => <span className='line-clamp-2 block max-w-md whitespace-normal break-words text-start leading-relaxed'>{row.original.description}</span>},
     {accessorKey: 'date', header: 'التاريخ', cell: ({row}) => formatDate(row.original.date)},
     {
       id: 'actions',

@@ -19,7 +19,7 @@ const page = () => {
         <ReportForm />
         <BrandBox variant='black' className='relative overflow-hidden p-5 w-full lg:max-w-90 rounded-2xl'>
           <div className='brand-dots pointer-events-none absolute inset-0 opacity-20' />
-          <div className='pointer-events-none absolute -top-16 -left-10 size-40 rounded-full bg-[#8FCDF2]/15 blur-3xl' />
+          <div className='pointer-events-none absolute -top-16 -left-10 size-40 rounded-full bg-[#D4A72C]/15 blur-3xl' />
           <h2 className='relative text-2xl sm:text-3xl'>وش يصير بعد الإرسال؟</h2>
           <ul className='relative space-y-5 mt-5'>
             {listOfStep.map((step, index) => {

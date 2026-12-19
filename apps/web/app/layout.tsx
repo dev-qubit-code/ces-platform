@@ -8,6 +8,7 @@ import Footer from '@/components/footer';
 import {cn} from '@/lib/utils';
 import {Suspense} from 'react';
 import ReactQueryProvider from '@/providers/react-query';
+import {Toaster} from 'sonner';
 
 const sans = Alexandria({
   variable: '--font-sans',
@@ -53,6 +54,7 @@ export default function RootLayout({children}: LayoutProps<'/'>) {
             {children}
           </main>
           <Footer />
+          <Toaster dir='rtl' position='top-center' richColors />
         </ReactQueryProvider>
       </body>
     </html>

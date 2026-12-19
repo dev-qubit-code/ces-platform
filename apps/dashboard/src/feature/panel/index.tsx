@@ -5,22 +5,25 @@ import {Card, CardHeader, CardTitle, CardContent} from '@/components/ui/card';
 import {RecentExams} from './components/recent-exams';
 import {useHeader} from '@/store/header-store';
 import {useDashboard} from '@/api/dashboard/api';
-import type {TDashBoardResponse} from '@/api/dashboard/type';
+import {useReports} from '@/api/issus/api';
 
 const Panel = () => {
   const setBreadcrumb = useHeader(state => state.setBreadcrumb);
   setBreadcrumb(PanelBreadcrumb);
   const {data} = useDashboard({select: data => data.data});
+  const {data: reportsCount = 0} = useReports({page: 1, pageSize: 1}, {select: res => res.data.totalCount});
 
-  const statsGrid: Omit<TDashBoardResponse, 'dashboardLogs'> = {
+  const statsGrid = {
     usersCount: data?.usersCount || 0,
     approvedTestsCount: data?.approvedTestsCount || 0,
     notesCount: data?.notesCount || 0,
     pendingTestsCount: data?.pendingTestsCount || 0,
     studentInfoCount: data?.studentInfoCount || 0,
-    teachersCount: data?.teachersCount || 0
+    teachersCount: data?.teachersCount || 0,
+    issuesCount: reportsCount
   };
   const logs = data?.dashboardLogs || [];
+  const tests = data?.dashboardTests || [];
   return (
     <section>
       <StatsGrid {...statsGrid} />
@@ -30,7 +33,7 @@ const Panel = () => {
             <CardTitle>نظرة عامة على النشاط</CardTitle>
           </CardHeader>
           <CardContent className='ps-2'>
-            <Overview />
+            <Overview tests={tests} />
           </CardContent>
         </Card>
 

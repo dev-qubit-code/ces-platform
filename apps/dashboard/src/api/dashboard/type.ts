@@ -2,6 +2,12 @@ type TDashboardLogs = {
   message: string;
   logDateTime: string;
 };
+
+export type TDashboardTest = {
+  month: number;
+  testsCount: number;
+};
+
 export type TDashBoardResponse = {
   usersCount: number;
   teachersCount: number;
@@ -10,4 +16,5 @@ export type TDashBoardResponse = {
   notesCount: number;
   studentInfoCount: number;
   dashboardLogs: TDashboardLogs[];
+  dashboardTests: TDashboardTest[];
 };

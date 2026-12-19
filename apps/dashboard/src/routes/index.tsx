@@ -2,7 +2,7 @@ import type {UserRole} from '@/enum/user-role.enum';
 import AppLayout from '@/layout/app-layout';
 import AuthMiddleware from '@/middlewares/auth.middleware';
 import PersistUserMiddleware from '@/middlewares/persist-user.middleware';
-import {createBrowserRouter} from 'react-router';
+import {createBrowserRouter, Navigate} from 'react-router';
 export function getRouters(role: UserRole) {
   return createBrowserRouter([
     {
@@ -54,10 +54,26 @@ export function getRouters(role: UserRole) {
             },
             {
               path: '/memoirs',
-              lazy: async () => {
-                const {default: Component} = await import('@/feature/memoirs');
-                return {Component};
-              }
+              children: [
+                {
+                  index: true,
+                  element: <Navigate to='/memoirs/all' replace />
+                },
+                {
+                  path: 'all',
+                  lazy: async () => {
+                    const {default: Component} = await import('@/feature/memoirs/all');
+                    return {Component};
+                  }
+                },
+                {
+                  path: 'pending',
+                  lazy: async () => {
+                    const {default: Component} = await import('@/feature/memoirs/pending');
+                    return {Component};
+                  }
+                }
+              ]
             },
             {
               path: '/student-portfolios',
