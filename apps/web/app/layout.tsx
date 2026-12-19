@@ -1,4 +1,4 @@
-import type {Metadata} from 'next';
+import type {Metadata, Viewport} from 'next';
 import {Alexandria, IBM_Plex_Mono} from 'next/font/google';
 import 'lenis/dist/lenis.css';
 import './globals.css';
@@ -9,6 +9,7 @@ import {cn} from '@/lib/utils';
 import {Suspense} from 'react';
 import ReactQueryProvider from '@/providers/react-query';
 import {Toaster} from 'sonner';
+import {DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_LOCALE, SITE_NAME, SITE_SHORT_NAME, SITE_URL} from '@/lib/site';
 
 const sans = Alexandria({
   variable: '--font-sans',
@@ -22,26 +23,115 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    template: '%s | جمعية هندسة الحاسوب',
-    absolute: 'جمعية هندسة الحاسوب'
+    default: `${SITE_NAME} | اختبارات وملازم هندسة الحاسوب`,
+    template: `%s | ${SITE_NAME}`
   },
-  description:
-    'جمعية هندسة الحاسوب هي منظمة طلابية تهدف إلى تعزيز المعرفة والمهارات في مجال هندسة الحاسوب بين الطلاب. نحن نقدم مجموعة متنوعة من الأنشطة والفعاليات التي تساعد الطلاب على تطوير مهاراتهم التقنية والشخصية.',
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_SHORT_NAME,
+  authors: [{name: SITE_NAME, url: SITE_URL}],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: 'education',
+  alternates: {
+    canonical: '/'
+  },
   openGraph: {
     type: 'website',
-    locale: 'ar_YE',
-    siteName: 'جمعية هندسة الحاسوب',
-    title: 'جمعية هندسة الحاسوب',
-    description:
-      'اختبارات سابقة وملازم وأعمال طلاب قسم هندسة الحاسوب في جامعة حضرموت، يراجعها فريق الجمعية قبل النشر.'
+    locale: SITE_LOCALE,
+    url: '/',
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} | اختبارات وملازم هندسة الحاسوب`,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${SITE_NAME} | اختبارات وملازم هندسة الحاسوب`,
+    description: SITE_DESCRIPTION,
+    images: ['/opengraph-image']
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1
+    }
+  },
+  manifest: '/manifest.webmanifest',
+  icons: {
+    icon: [{url: '/icon.png', type: 'image/png', sizes: '96x96'}],
+    apple: [{url: '/apple-icon.png', type: 'image/png', sizes: '96x96'}],
+    shortcut: ['/icon.png']
+  },
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false
   }
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    {media: '(prefers-color-scheme: light)', color: '#EEF5FA'},
+    {media: '(prefers-color-scheme: dark)', color: '#1C2A39'}
+  ],
+  colorScheme: 'light',
+  width: 'device-width',
+  initialScale: 1
+};
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      alternateName: 'Computer Engineering Society',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/icon.png`,
+        width: 96,
+        height: 96
+      },
+      description: SITE_DESCRIPTION,
+      areaServed: 'YE',
+      knowsLanguage: 'ar'
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      alternateName: SITE_SHORT_NAME,
+      description: SITE_DESCRIPTION,
+      inLanguage: 'ar',
+      publisher: {'@id': `${SITE_URL}/#organization`},
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${SITE_URL}/tests?search={search_term_string}`
+        },
+        'query-input': 'required name=search_term_string'
+      }
+    }
+  ]
 };
 
 export default function RootLayout({children}: LayoutProps<'/'>) {
   return (
     <html lang='ar' dir='rtl' className={cn('h-full', 'antialiased', sans.variable, mono.variable, 'font-sans')}>
       <body className='min-h-full flex flex-col bg-brand-paper'>
+        <script type='application/ld+json' dangerouslySetInnerHTML={{__html: JSON.stringify(organizationJsonLd)}} />
         <a href='#main' className='skip-link'>
           تجاوز إلى المحتوى
         </a>

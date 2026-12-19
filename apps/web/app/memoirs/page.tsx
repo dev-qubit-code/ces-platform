@@ -6,6 +6,21 @@ import {buttonVariants} from '@repo/ui/components/ui/button';
 import {cn} from 'cn';
 import FileList from './_sections/file-list';
 import Link from 'next/link';
+import type {Metadata} from 'next';
+
+export const metadata: Metadata = {
+  title: 'الملازم والملخصات',
+  description: 'ملازم وملخصات وشروحات مواد قسم هندسة الحاسوب بصيغة PDF، مرتبة حسب المادة والدكتور والسنة الدراسية. تصفّح وحمّل مجاناً وبدون تسجيل دخول.',
+  keywords: ['ملازم هندسة الحاسوب', 'ملخصات', 'ملازم PDF', 'مواد هندسة الحاسوب', 'جامعة حضرموت'],
+  alternates: {
+    canonical: '/memoirs'
+  },
+  openGraph: {
+    title: 'الملازم والملخصات | جمعية هندسة الحاسوب',
+    description: 'ملازم وملخصات مواد قسم هندسة الحاسوب بصيغة PDF.',
+    url: '/memoirs'
+  }
+};
 
 interface PageSearchParams {
   page?: number;

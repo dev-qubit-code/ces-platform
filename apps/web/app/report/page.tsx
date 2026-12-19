@@ -2,6 +2,21 @@ import React from 'react';
 import BannerSection from './_sections/banner';
 import BrandBox, { boxVariants } from '@/components/brand-box';
 import ReportForm from './_sections/report-form';
+import type {Metadata} from 'next';
+
+export const metadata: Metadata = {
+  title: 'الإبلاغ عن خطأ',
+  description: 'أبلغ فريق جمعية هندسة الحاسوب عن خطأ في اختبار أو ملزمة أو محتوى غير واضح، والفريق يراجعه ويصلحه في أقرب وقت.',
+  keywords: ['بلاغ', 'الإبلاغ عن خطأ', 'تصحيح محتوى', 'جمعية هندسة الحاسوب'],
+  alternates: {
+    canonical: '/report'
+  },
+  openGraph: {
+    title: 'الإبلاغ عن خطأ | جمعية هندسة الحاسوب',
+    description: 'أبلغ عن خطأ في اختبار أو ملزمة أو محتوى غير واضح.',
+    url: '/report'
+  }
+};
 interface IStep {
     text: string;
     variant: keyof typeof boxVariants;

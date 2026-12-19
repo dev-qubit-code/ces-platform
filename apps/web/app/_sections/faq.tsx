@@ -1,4 +1,4 @@
-const faqs = [
+export const faqs = [
   {
     q: 'هل أحتاج تسجيل دخول؟',
     a: 'لا. تصفح الاختبارات والملازم وأعمال الطلاب وحمّل أي ملف بدون حساب، والرفع أيضاً بدون تسجيل دخول.'
@@ -25,9 +25,20 @@ const faqs = [
   }
 ];
 
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(item => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {'@type': 'Answer', text: item.a}
+  }))
+};
+
 const FaqSection = () => {
   return (
     <section className='hp-section' aria-labelledby='faq-title'>
+      <script type='application/ld+json' dangerouslySetInnerHTML={{__html: JSON.stringify(faqJsonLd)}} />
       <div className='wrap'>
         <div className='section-head' data-enter>
           <h2 id='faq-title'>أسئلة شائعة</h2>

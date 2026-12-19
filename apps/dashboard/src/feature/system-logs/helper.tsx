@@ -1,5 +1,6 @@
 import type {TBreadcrumb} from '@/components/header';
 import type {ColumnDef} from '@tanstack/react-table';
+import {formatDate} from '@/lib/utils';
 
 export const LogsBreadcrumb: TBreadcrumb[] = [
   {
@@ -25,6 +26,6 @@ export const logsColumn: ColumnDef<Log>[] = [
   {
     accessorKey: 'createdAtUtc',
     header: 'تاريخ الإضافة',
-    cell: ({row}) => <span className='whitespace-nowrap text-muted-foreground'>{row.original.createdAtUtc || '-'}</span>
+    cell: ({row}) => <span className='whitespace-nowrap font-mono text-muted-foreground' dir='ltr'>{row.original.createdAtUtc ? formatDate(row.original.createdAtUtc, 'yyyy/MM/dd - hh:mm a') : '-'}</span>
   }
 ];

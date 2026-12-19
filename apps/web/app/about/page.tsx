@@ -7,13 +7,28 @@ import {cn} from 'cn';
 import CodeBox from '@/components/code-box';
 import EditableCode from '../_components/editable-code';
 import Link from 'next/link';
+import type {Metadata} from 'next';
+
+export const metadata: Metadata = {
+  title: 'عن الجمعية',
+  description: 'تعرّف على جمعية هندسة الحاسوب: الرؤية والرسالة والأهداف، الأنشطة والدورات والفعاليات، والمطورين الذين بنوا منصة CES Platform.',
+  keywords: ['عن جمعية هندسة الحاسوب', 'جمعية هندسة الحاسوب', 'أنشطة طلابية', 'جامعة حضرموت'],
+  alternates: {
+    canonical: '/about'
+  },
+  openGraph: {
+    title: 'عن جمعية هندسة الحاسوب',
+    description: 'الرؤية والرسالة والأهداف والأنشطة والفعاليات وفريق تطوير المنصة.',
+    url: '/about'
+  }
+};
 
 const boxes: {title: string; description: string; variant: keyof typeof boxVariants}[] = [
   {title: 'الرؤية', variant: 'ice-cream', description: 'نؤمن بأن التكنولوجيا يمكن أن تُحدث ثورة في كيفية تفاعل الناس مع العالم من حولهم.'},
   {title: 'الرسالة', variant: 'vanilla', description: 'نسعى لتقديم حلول مبتكرة وفعالة تلبي احتياجات الطلاب وتساهم في تحسين تجربتهم الجامعية.'},
   {title: 'الأهداف', variant: 'light-green', description: 'نسعى لتحقيق التميز في كل ما نقوم به، مع التركيز على الابتكار والجودة وخدمة الطلاب.'}
 ];
-const metadata: {icon: React.ReactNode; iconVariant: keyof typeof boxVariants; title: string; description: string}[] = [
+const activities: {icon: React.ReactNode; iconVariant: keyof typeof boxVariants; title: string; description: string}[] = [
   {icon: <IconBook />, iconVariant: 'ice-cream', title: 'دعم أكاديمي', description: 'نجمع الاختبارات والملازم ونسهّل وصولها لكل الطلاب.'},
   {icon: <IconCalendar />, iconVariant: 'vanilla', title: 'دورات وفعاليات', description: 'ورش عمل ومؤتمرات ومعارض تقنية طوال السنة.'},
   {icon: <IconUser />, iconVariant: 'light-green', title: 'مجتمع طلابي', description: 'نربط الطلاب ببعض لتبادل الخبرات والتعاون في المشاريع.'},
@@ -92,7 +107,7 @@ const page = () => {
       <div>
         <h2 className='text-3xl sm:text-5xl font-bold my-8 sm:my-10'>وش نســـوي في الجمعية؟</h2>
         <div className='flex flex-wrap items-center gap-5'>
-          {metadata.map((item, index) => (
+          {activities.map((item, index) => (
             <BrandBox className='w-full sm:flex-1 sm:min-w-80 flex flex-col items-start gap-5 p-5 sm:p-6 rounded-3xl' key={index}>
               <BrandBox variant={item.iconVariant} className='flex justify-center items-center rounded-xl p-3'>
                 {item.icon}

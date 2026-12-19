@@ -10,14 +10,38 @@ import {cn} from 'cn';
 import {getNewsStatus, formatNewsDate} from './_lib/news-utils';
 import {getArticleByIdByServer} from '@/api/articles/api';
 import PaperBg from '@/public/home/paper.png';
+import type {Metadata} from 'next';
+import {SITE_NAME, absoluteUrl} from '@/lib/site';
 
-export async function generateMetadata({params}: {params: Promise<{newsId: string}>}) {
+export async function generateMetadata({params}: {params: Promise<{newsId: string}>}): Promise<Metadata> {
   const {newsId} = await params;
   try {
     const {data: article} = await getArticleByIdByServer(newsId);
+    const description = article.description?.slice(0, 160) || `${article.title} - أخبار ${SITE_NAME}`;
+    const url = `/news/${newsId}`;
+    const images = article.thumbnailUrl ? [{url: article.thumbnailUrl, alt: article.title}] : undefined;
     return {
       title: article.title,
-      description: article.description?.slice(0, 160) || ''
+      description,
+      keywords: [article.title, 'أخبار جمعية هندسة الحاسوب', 'فعاليات', SITE_NAME],
+      alternates: {
+        canonical: url
+      },
+      openGraph: {
+        type: 'article',
+        title: article.title,
+        description,
+        url,
+        siteName: SITE_NAME,
+        publishedTime: article.date || undefined,
+        images
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: article.title,
+        description,
+        images: article.thumbnailUrl ? [article.thumbnailUrl] : undefined
+      }
     };
   } catch {
     return {title: 'الخبر غير موجود'};
@@ -36,9 +60,28 @@ async function NewsDetails({newsId}: {newsId: string}) {
   const date = article.date?.slice(0, 10) || '';
   const status = getNewsStatus(date);
   const formattedDate = formatNewsDate(date);
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: article.title,
+    description: article.description || article.title,
+    image: [article.thumbnailUrl ? absoluteUrl(article.thumbnailUrl) : absoluteUrl('/opengraph-image')],
+    datePublished: article.date || undefined,
+    inLanguage: 'ar',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': absoluteUrl(`/news/${newsId}`)
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      logo: {'@type': 'ImageObject', url: absoluteUrl('/icon.png')}
+    }
+  };
 
   return (
     <div className='custom-container mx-auto py-6 sm:py-10' dir='rtl'>
+      <script type='application/ld+json' dangerouslySetInnerHTML={{__html: JSON.stringify(articleJsonLd)}} />
       <div className='mb-6'>
         <Link href='/news' className={cn(buttonVariants({variant: 'website-white'}), 'flex w-fit items-center gap-2 font-bold')}>
           <ArrowRight size={18} />

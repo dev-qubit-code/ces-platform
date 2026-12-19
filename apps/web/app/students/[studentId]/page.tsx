@@ -1,6 +1,8 @@
 import {notFound} from 'next/navigation';
 import {StudentHero, StudentBio, StudentAvatar, StudentTech, StudentLinkCard} from './_sections';
 import {getStudentInfoById} from '@/api/student-infos/api';
+import type {Metadata} from 'next';
+import {SITE_NAME, absoluteUrl} from '@/lib/site';
 
 interface PageProps {
   params: Promise<{studentId: string}>;
@@ -15,13 +17,31 @@ async function getStudent(studentId: string) {
   }
 }
 
-export async function generateMetadata({params}: PageProps) {
+export async function generateMetadata({params}: PageProps): Promise<Metadata> {
   const {studentId} = await params;
   const student = await getStudent(studentId);
   if (!student) return {title: 'الطالب غير موجود'};
+  const description = student.bio?.slice(0, 160) || `ملف أعمال الطالب ${student.name} في ${SITE_NAME}${student.major ? ` - ${student.major}` : ''}`;
+  const url = `/students/${studentId}`;
   return {
     title: student.name,
-    description: student.bio
+    description,
+    keywords: [student.name, student.major, 'أعمال الطلاب', 'مشاريع طلابية', SITE_NAME].filter((value): value is string => Boolean(value)),
+    alternates: {
+      canonical: url
+    },
+    openGraph: {
+      type: 'profile',
+      title: student.name,
+      description,
+      url,
+      siteName: SITE_NAME
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: student.name,
+      description
+    }
   };
 }
 
@@ -33,8 +53,23 @@ export default async function StudentProfilePage({params}: PageProps) {
     notFound();
   }
 
+  const profileJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: student.name,
+      description: student.bio || undefined,
+      jobTitle: student.major || undefined,
+      knowsAbout: student.technology,
+      url: absoluteUrl(`/students/${studentId}`),
+      sameAs: student.links.map(link => (/^https?:\/\//i.test(link.name) ? link.name : `https://${link.name}`)).filter(Boolean)
+    }
+  };
+
   return (
     <div className='custom-container mx-auto min-h-screen py-4 md:py-8 selection:bg-black selection:text-white' dir='rtl'>
+      <script type='application/ld+json' dangerouslySetInnerHTML={{__html: JSON.stringify(profileJsonLd)}} />
       <div className='grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-auto'>
         <StudentHero name={student.name} major={student.major} />
 
