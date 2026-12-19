@@ -35,20 +35,6 @@ export async function getArticleByIdByServer(id: string): Promise<AxiosResponse<
   return {...response, data: articleApiToClient(response.data)};
 }
 
-// async function createArticle(input: CreateNewsInput): Promise<AxiosResponse<NewsArticle>> {
-//   const response = await api.post<ArticleApiResponse>(`${VERSION_ONE}/${ARTICLES}`, createNewsInputToApi(input));
-//   return {...response, data: articleApiToClient(response.data)};
-// }
-
-// async function updateArticle({id, data}: {id: string; data: UpdateNewsInput}): Promise<AxiosResponse<NewsArticle>> {
-//   const response = await api.put<ArticleApiResponse>(`${VERSION_ONE}/${ARTICLES}/${id}`, updateNewsInputToApi(data));
-//   return {...response, data: articleApiToClient(response.data)};
-// }
-
-// function deleteArticle(id: string) {
-//   return api.delete(`${VERSION_ONE}/${ARTICLES}/${id}`);
-// }
-
 export function useArticles<TData = AxiosResponse<TPaginationResponse<INews>>>(params: TArticlesParams, options?: Omit<UseQueryOptions<AxiosResponse<TPaginationResponse<INews>>, Error, TData, ReturnType<typeof ARTICLES_KEY>>, 'queryKey' | 'queryFn'>) {
   return useQuery<AxiosResponse<TPaginationResponse<INews>>, Error, TData, ReturnType<typeof ARTICLES_KEY>>({
     ...options,
@@ -64,42 +50,3 @@ export function useArticleById<TData = AxiosResponse<INews>>(id: string, options
     queryFn: () => getArticleById(id)
   });
 }
-
-// export function useCreateArticle(options?: Omit<UseMutationOptions<AxiosResponse<NewsArticle>, Error, CreateNewsInput>, 'mutationFn' | 'mutationKey'>) {
-//   return useMutation<AxiosResponse<NewsArticle>, Error, CreateNewsInput>({
-//     ...options,
-//     mutationKey: [...ARTICLES_KEY(), 'create'],
-//     mutationFn: createArticle,
-//     onSuccess: (...args) => {
-//       queryClient.invalidateQueries({queryKey: [ARTICLES_KEY()[0]], exact: false});
-//       toast.success('تم إنشاء الخبر', {description: 'تم إنشاء الخبر بنجاح.'});
-//       options?.onSuccess?.(...args);
-//     }
-//   });
-// }
-
-// export function useUpdateArticle(options?: Omit<UseMutationOptions<AxiosResponse<NewsArticle>, Error, {id: string; data: UpdateNewsInput}>, 'mutationFn' | 'mutationKey'>) {
-//   return useMutation<AxiosResponse<NewsArticle>, Error, {id: string; data: UpdateNewsInput}>({
-//     ...options,
-//     mutationKey: [...ARTICLES_KEY(), 'update'],
-//     mutationFn: updateArticle,
-//     onSuccess: (...args) => {
-//       queryClient.invalidateQueries({queryKey: [ARTICLES_KEY()[0]], exact: false});
-//       toast.success('تم تعديل الخبر', {description: 'تم تعديل بيانات الخبر بنجاح.'});
-//       options?.onSuccess?.(...args);
-//     }
-//   });
-// }
-
-// export function useDeleteArticle(options?: Omit<UseMutationOptions<AxiosResponse, Error, {id: string}>, 'mutationFn' | 'mutationKey'>) {
-//   return useMutation<AxiosResponse, Error, {id: string}>({
-//     ...options,
-//     mutationKey: [...ARTICLES_KEY(), 'delete'],
-//     mutationFn: ({id}) => deleteArticle(id),
-//     onSuccess: (...args) => {
-//       queryClient.invalidateQueries({queryKey: [ARTICLES_KEY()[0]], exact: false});
-//       toast.success('تم حذف الخبر', {description: 'تم حذف الخبر بنجاح.'});
-//       options?.onSuccess?.(...args);
-//     }
-//   });
-// }

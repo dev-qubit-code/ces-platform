@@ -1,7 +1,8 @@
 'use client';
 import {TOKEN_KEY} from '@/lib/constant';
 import {BACKEND_URL} from '@/lib/env';
-import {QueryClient} from '@tanstack/react-query';
+import {getApiErrorMessage} from '@/lib/api-error';
+import {QueryClient} from '@tanstack/query-core';
 import {toast} from 'sonner';
 import Cookies from 'universal-cookie';
 import {baseApi} from './base-instance';
@@ -26,8 +27,13 @@ clientApi.interceptors.request.use(config => {
 clientApi.interceptors.response.use(
   response => response,
   error => {
-    console.error(`API Error [${error.response?.status ?? 'Network'}]`, error.response?.data ?? error.message);
-    toast.error(`API Error [${error.response?.status ?? 'Network'}]`, error.response?.data ?? error.message);
+    const status = error.response?.status as number | undefined;
+    console.error(`API Error [${status ?? 'Network'}]`, error.response?.data ?? error.message);
+    if (typeof window !== 'undefined') {
+      toast.error(status ? `تعذّر إتمام العملية (${status})` : 'تعذّر الاتصال بالخادم', {
+        description: getApiErrorMessage(error)
+      });
+    }
     return Promise.reject(error);
   }
 );

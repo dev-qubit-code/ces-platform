@@ -60,7 +60,7 @@ export function getSidebarData(role: UserRole): SidebarData {
             ]
           },
           {
-            title: 'الاخبار',
+            title: 'الأخبار',
             url: '/news',
             icon: ListTodo
           }
@@ -94,7 +94,7 @@ export function getSidebarData(role: UserRole): SidebarData {
             url: '/logs'
           },
           {
-            title: 'نبدة المطورين',
+            title: 'نبذة المطورين',
             badge: 'v1.0.0',
             url: '/about',
             icon: InfoIcon

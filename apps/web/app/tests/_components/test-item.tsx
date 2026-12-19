@@ -1,10 +1,13 @@
+'use client';
+
+import {useState} from 'react';
 import BrandBox from '@/components/brand-box';
 import Image from 'next/image';
 import PaperBg from '@/public/home/paper.png';
 import {Badge} from '@repo/ui/components/ui/badge';
 import {IconEye} from '@tabler/icons-react';
 import {Button} from '@repo/ui/components/ui/button';
-import {getFileViewUrl} from '@/lib/file-view';
+import {getFileThumbUrl, getFileViewUrl} from '@/lib/file-view';
 
 export type TestType = 'monthly' | 'midterm' | 'final';
 
@@ -26,11 +29,27 @@ export interface TTest {
 
 function TestItem({lecturer, course, type, date, fileUrl}: TTest) {
   const viewUrl = getFileViewUrl(fileUrl);
+  const thumbUrl = getFileThumbUrl(fileUrl);
+  const [imageFailed, setImageFailed] = useState(false);
+  const showThumb = Boolean(thumbUrl) && !imageFailed;
+
   return (
     <BrandBox className='flex h-full w-full flex-col rounded-3xl p-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md'>
       <div className='relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-[#EDF5FB] via-[#EEF5FA] to-[#DCEAF5] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'>
         <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />
-        <Image src={PaperBg} alt='Paper bg' className='relative h-full w-full object-contain p-2 drop-shadow-md' />
+        {showThumb ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={thumbUrl}
+            alt={course}
+            loading='lazy'
+            referrerPolicy='no-referrer'
+            onError={() => setImageFailed(true)}
+            className='relative h-full w-full object-cover'
+          />
+        ) : (
+          <Image src={PaperBg} alt='Paper bg' className='relative h-full w-full object-contain p-2 drop-shadow-md' />
+        )}
       </div>
       <div className='flex flex-1 flex-col p-3'>
         <h4 className='line-clamp-2 text-lg sm:text-xl font-bold leading-8 text-[#1C2A39]'>{course}</h4>

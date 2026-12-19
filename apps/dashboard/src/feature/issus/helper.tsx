@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import type {ColumnDef} from '@tanstack/react-table';
 
 import type {TBreadcrumb} from '@/components/header';
@@ -19,7 +20,7 @@ export const IssuesBreadcrumb: TBreadcrumb[] = [
   },
   {
     title: 'الشكاوى',
-    url: '/issues'
+    url: '/issus'
   }
 ];
 

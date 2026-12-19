@@ -1,6 +1,7 @@
 import type {UserRole} from '@/enum/user-role.enum';
 import AppLayout from '@/layout/app-layout';
 import AuthMiddleware from '@/middlewares/auth.middleware';
+import RouteError from '@/components/route-error';
 import PersistUserMiddleware from '@/middlewares/persist-user.middleware';
 import {createBrowserRouter, Navigate} from 'react-router';
 export function getRouters(role: UserRole) {
@@ -8,6 +9,7 @@ export function getRouters(role: UserRole) {
     {
       path: '/',
       Component: () => <AuthMiddleware />,
+      errorElement: <RouteError />,
       children: [
         {
           Component: () => <AppLayout />,
@@ -22,6 +24,10 @@ export function getRouters(role: UserRole) {
             {
               path: '/tests',
               children: [
+                {
+                  index: true,
+                  element: <Navigate to='/tests/all' replace />
+                },
                 {
                   path: 'all',
                   lazy: async () => {
@@ -118,6 +124,13 @@ export function getRouters(role: UserRole) {
               path: '/news',
               lazy: async () => {
                 const {default: Component} = await import('@/feature/news');
+                return {Component};
+              }
+            },
+            {
+              path: '*',
+              lazy: async () => {
+                const {default: Component} = await import('@/components/not-found');
                 return {Component};
               }
             }

@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import type {TBreadcrumb} from '@/components/header';
 
 import type {ColumnDef} from '@tanstack/react-table';
@@ -11,7 +12,6 @@ import {Edit, Eye, MoreHorizontal, Trash} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import TechnologyList from '@/components/shared/technology-list';
 import LinksList from '@/components/shared/links-list';
-import {formatDate} from '@/lib/utils';
 import {Tooltip, TooltipContent, TooltipTrigger} from '@/components/ui/tooltip';
 
 export const StudentPortfoliosBreadcrumb: TBreadcrumb[] = [
@@ -65,15 +65,6 @@ export function StudentPortfoliosColumns({onView, onEdit, onDelete}: StudentPort
       header: 'الروابط',
 
       cell: ({row}) => <LinksList links={row.original.links} />
-    },
-
-    {
-      accessorKey: 'createdAt',
-      header: 'تاريخ الإضافة',
-      cell: ({row}) => {
-        const createdAt = row.original.createdAt;
-        return formatDate(createdAt);
-      }
     },
 
     {

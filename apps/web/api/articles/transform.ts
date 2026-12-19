@@ -18,25 +18,3 @@ export function articlesPageApiToClient(page: ArticlesApiPageResponse): TPaginat
     items: page.items.map(articleApiToClient)
   };
 }
-
-// export function createNewsInputToApi(input: CreateNewsInput): CreateArticleApiRequest {
-//   return {title: input.title, date: input.date, description: input.description, thumbnail: input.thumbnailFile};
-// }
-
-// export function updateNewsInputToApi(input: UpdateNewsInput): UpdateArticleApiRequest {
-//   return {
-//     title: input.title,
-//     date: input.date,
-//     description: input.description,
-//     ...(input.thumbnailFile ? {thumbnail: input.thumbnailFile} : {})
-//   };
-// }
-
-// export function articleRequestToFormData(request: CreateArticleApiRequest | UpdateArticleApiRequest): FormData {
-//   const formData = new FormData();
-//   formData.append('title', request.title);
-//   formData.append('description', request.description);
-//   formData.append('date', request.date);
-//   if (request.thumbnail) formData.append('thumbnail', request.thumbnail);
-//   return formData;
-// }

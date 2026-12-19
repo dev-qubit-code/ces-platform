@@ -4,7 +4,7 @@ import {toast} from 'sonner';
 import {clientApi, queryClient} from '../client-instance';
 import {NOTES} from '../api-endpoint';
 import type {TPaginationResponse} from '../type';
-import type {TCreateNoteBody, TCreateNoteResponse, TNoteByIdResponse, TNoteResponse, TNotesParams, TUpdateNoteBody} from './type';
+import type {TCreateNoteBody, TCreateNoteResponse, TNoteByIdResponse, TNoteResponse, TNotesParams} from './type';
 import {NotesDtoTransform} from './transform';
 import {VERSION_ONE} from '../base-instance';
 import {serverApi} from '../server-instance';
@@ -13,20 +13,36 @@ import {TEST_STATUS} from '@/enum/test-status.enum';
 
 export const NOTES_KEY = (params?: TNotesParams) => ['NOTES', params] as const;
 
-const APPROVED_NOTE_STATUS = TEST_STATUS.approved;
-const APPROVED_FETCH_SIZE = 200;
+// The public notes endpoint has no status filter, so every page is fetched and approved notes are filtered here.
+const NOTE_STATUS_APPROVED = TEST_STATUS.approved;
+const NOTES_FETCH_SIZE = 100;
 
-// The public notes endpoint returns every status, so approved notes are filtered here.
-function toApprovedPage(base: TPaginationResponse<TNoteResponse>, params: TNotesParams): TPaginationResponse<TMemories> {
-  const approved = base.items.filter(item => item.status === APPROVED_NOTE_STATUS);
+type NotesFetcher = (page: number, pageSize: number) => Promise<AxiosResponse<TPaginationResponse<TNoteResponse>>>;
+
+async function fetchApprovedNotes(fetcher: NotesFetcher, search?: string): Promise<TNoteResponse[]> {
+  const approved: TNoteResponse[] = [];
+  let page = 1;
+  let totalPages = 1;
+
+  do {
+    const response = await fetcher(page, NOTES_FETCH_SIZE);
+    approved.push(...response.data.items.filter(item => item.status === NOTE_STATUS_APPROVED));
+    totalPages = response.data.totalPages;
+    page += 1;
+  } while (page <= totalPages);
+
+  return approved;
+}
+
+function toApprovedPage(items: TNoteResponse[], params: TNotesParams): TPaginationResponse<TMemories> {
   const pageSize = params.pageSize || 10;
-  const page = params.page || 1;
-  const start = (page - 1) * pageSize;
-  const totalCount = approved.length;
+  const totalCount = items.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+  const page = Math.min(Math.max(1, params.page || 1), totalPages);
+  const start = (page - 1) * pageSize;
+
   return {
-    ...base,
-    items: NotesDtoTransform(approved.slice(start, start + pageSize)),
+    items: NotesDtoTransform(items.slice(start, start + pageSize)),
     totalCount,
     currentPage: page,
     pageSize,
@@ -37,25 +53,24 @@ function toApprovedPage(base: TPaginationResponse<TNoteResponse>, params: TNotes
 }
 
 async function getAllNotes(params: TNotesParams) {
-  const response = await clientApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {
-    params: {...params, page: 1, pageSize: APPROVED_FETCH_SIZE}
-  });
+  const items = await fetchApprovedNotes((page, pageSize) => clientApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {params: {page, pageSize, search: params.search}}), params.search);
   return {
-    ...response,
-    data: toApprovedPage(response.data, params)
-  };
+    data: toApprovedPage(items, params)
+  } as AxiosResponse<TPaginationResponse<TMemories>>;
 }
+
 export async function getAllNotesByServer(params: TNotesParams, token?: string) {
-  const response = await serverApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {
-    params: {...params, page: 1, pageSize: APPROVED_FETCH_SIZE},
-    headers: {
-      Authorization: token ? `Bearer ${token}` : undefined
-    }
-  });
+  const items = await fetchApprovedNotes(
+    (page, pageSize) =>
+      serverApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {
+        params: {page, pageSize, search: params.search},
+        headers: {Authorization: token ? `Bearer ${token}` : undefined}
+      }),
+    params.search
+  );
   return {
-    ...response,
-    data: toApprovedPage(response.data, params)
-  };
+    data: toApprovedPage(items, params)
+  } as AxiosResponse<TPaginationResponse<TMemories>>;
 }
 
 async function getNoteById(id: string) {
@@ -73,14 +88,6 @@ function createNote({name, courseId, teacherId, date, file}: TCreateNoteBody) {
       Date: date
     }
   });
-}
-
-function updateNote({id, data}: {id: string; data: TUpdateNoteBody}) {
-  return clientApi.put<TNoteResponse>(`${VERSION_ONE}/${NOTES}/${id}`, data);
-}
-
-function deleteNote(id: string) {
-  return clientApi.delete<TNoteResponse>(`${VERSION_ONE}/${NOTES}/${id}`);
 }
 
 /* Hooks */
@@ -114,58 +121,6 @@ export function useCreateNote(option?: Omit<UseMutationOptions<AxiosResponse<TCr
 
       toast.success('تم رفع الملزمة', {
         description: 'تم استلام الملزمة وسيتم مراجعتها قبل نشرها.'
-      });
-
-      option?.onSuccess?.(...args);
-    }
-  });
-}
-
-export function useUpdateNote(
-  option?: Omit<
-    UseMutationOptions<
-      AxiosResponse<TNoteResponse>,
-      Error,
-      {
-        id: string;
-        data: TUpdateNoteBody;
-      }
-    >,
-    'mutationFn' | 'mutationKey'
-  >
-) {
-  return useMutation<AxiosResponse<TNoteResponse>, Error, {id: string; data: TUpdateNoteBody}>({
-    ...option,
-    mutationKey: [...NOTES_KEY(), 'update'],
-    mutationFn: ({id, data}) => updateNote({id, data}),
-    onSuccess: (...args) => {
-      queryClient.invalidateQueries({
-        queryKey: [NOTES_KEY()[0]],
-        exact: false
-      });
-
-      toast.success('تم تعديل المذكرة', {
-        description: 'تم تعديل بيانات المذكرة بنجاح.'
-      });
-
-      option?.onSuccess?.(...args);
-    }
-  });
-}
-
-export function useDeleteNote(option?: Omit<UseMutationOptions<AxiosResponse<TNoteResponse>, Error, {id: string}>, 'mutationFn' | 'mutationKey'>) {
-  return useMutation<AxiosResponse<TNoteResponse>, Error, {id: string}>({
-    ...option,
-    mutationKey: [...NOTES_KEY(), 'delete'],
-    mutationFn: ({id}) => deleteNote(id),
-    onSuccess: (...args) => {
-      queryClient.invalidateQueries({
-        queryKey: [NOTES_KEY()[0]],
-        exact: false
-      });
-
-      toast.success('تم حذف المذكرة', {
-        description: 'تم حذف المذكرة بنجاح.'
       });
 
       option?.onSuccess?.(...args);
