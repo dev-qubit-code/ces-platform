@@ -19,7 +19,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'عن جمعية هندسة الحاسوب',
     description: 'الرؤية والرسالة والأهداف والأنشطة والفعاليات وفريق تطوير المنصة.',
-    url: '/about'
+    url: '/about',
+    images: ['/opengraph-image']
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'عن جمعية هندسة الحاسوب',
+    description: 'الرؤية والرسالة والأهداف والأنشطة والفعاليات وفريق تطوير المنصة.',
+    images: ['/opengraph-image']
   }
 };
 

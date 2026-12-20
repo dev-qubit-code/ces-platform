@@ -14,7 +14,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'أخبار الجمعية | جمعية هندسة الحاسوب',
     description: 'فعاليات وورش ودورات وإعلانات جمعية هندسة الحاسوب.',
-    url: '/news'
+    url: '/news',
+    images: ['/opengraph-image']
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'أخبار الجمعية | جمعية هندسة الحاسوب',
+    description: 'فعاليات وورش ودورات وإعلانات جمعية هندسة الحاسوب.',
+    images: ['/opengraph-image']
   }
 };
 

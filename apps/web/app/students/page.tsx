@@ -14,7 +14,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'دليل الطلاب وأعمالهم | جمعية هندسة الحاسوب',
     description: 'مشاريع وأعمال طلاب قسم هندسة الحاسوب والتقنيات المستخدمة فيها.',
-    url: '/students'
+    url: '/students',
+    images: ['/opengraph-image']
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'دليل الطلاب وأعمالهم | جمعية هندسة الحاسوب',
+    description: 'مشاريع وأعمال طلاب قسم هندسة الحاسوب والتقنيات المستخدمة فيها.',
+    images: ['/opengraph-image']
   }
 };
 

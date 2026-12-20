@@ -10,7 +10,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'ارفع اختباراً أو ملزمة | جمعية هندسة الحاسوب',
     description: 'شارك اختباراً أو ملزمة أو مشروع طالب مع زملائك في قسم هندسة الحاسوب.',
-    url: '/upload'
+    url: '/upload',
+    images: ['/opengraph-image']
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ارفع اختباراً أو ملزمة | جمعية هندسة الحاسوب',
+    description: 'شارك اختباراً أو ملزمة أو مشروع طالب مع زملائك في قسم هندسة الحاسوب.',
+    images: ['/opengraph-image']
   }
 };
 

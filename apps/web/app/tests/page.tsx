@@ -14,7 +14,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'الاختبارات السابقة | جمعية هندسة الحاسوب',
     description: 'اختبارات سابقة لقسم هندسة الحاسوب مرتبة حسب المادة والسنة والنوع.',
-    url: '/tests'
+    url: '/tests',
+    images: ['/opengraph-image']
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'الاختبارات السابقة | جمعية هندسة الحاسوب',
+    description: 'اختبارات سابقة لقسم هندسة الحاسوب مرتبة حسب المادة والسنة والنوع.',
+    images: ['/opengraph-image']
   }
 };
 const page = () => {

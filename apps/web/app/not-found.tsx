@@ -1,4 +1,13 @@
 import Link from 'next/link';
+import type {Metadata} from 'next';
+
+export const metadata: Metadata = {
+  title: 'الصفحة غير موجودة',
+  robots: {
+    index: false,
+    follow: false
+  }
+};
 import BrandBox from '@/components/brand-box';
 import {Button} from '@repo/ui/components/ui/button';
 import {IconHome} from '@tabler/icons-react';

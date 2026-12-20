@@ -14,7 +14,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'الإبلاغ عن خطأ | جمعية هندسة الحاسوب',
     description: 'أبلغ عن خطأ في اختبار أو ملزمة أو محتوى غير واضح.',
-    url: '/report'
+    url: '/report',
+    images: ['/opengraph-image']
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'الإبلاغ عن خطأ | جمعية هندسة الحاسوب',
+    description: 'أبلغ عن خطأ في اختبار أو ملزمة أو محتوى غير واضح.',
+    images: ['/opengraph-image']
   }
 };
 interface IStep {

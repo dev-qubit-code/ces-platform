@@ -1,4 +1,25 @@
 import {Suspense} from 'react';
+import type {Metadata} from 'next';
+
+export const metadata: Metadata = {
+  title: 'الرئيسية',
+  description: 'منصة جمعية هندسة الحاسوب: اختبارات سابقة وملازم وملخصات وأعمال طلاب قسم هندسة الحاسوب، مع أخبار الجمعية والفعاليات. حمّل الملفات وتصفّحها مجاناً وبدون تسجيل دخول.',
+  alternates: {
+    canonical: '/'
+  },
+  openGraph: {
+    title: 'جمعية هندسة الحاسوب | اختبارات وملازم وملخصات',
+    description: 'اختبارات سابقة وملازم وملخصات وأعمال طلاب قسم هندسة الحاسوب.',
+    url: '/',
+    images: ['/opengraph-image']
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'جمعية هندسة الحاسوب | اختبارات وملازم وملخصات',
+    description: 'اختبارات سابقة وملازم وملخصات وأعمال طلاب قسم هندسة الحاسوب.',
+    images: ['/opengraph-image']
+  }
+};
 
 import HeroSection from './_sections/hero';
 import Marquee from './_sections/marquee';

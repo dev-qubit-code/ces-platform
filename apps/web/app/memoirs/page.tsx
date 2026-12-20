@@ -18,7 +18,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'الملازم والملخصات | جمعية هندسة الحاسوب',
     description: 'ملازم وملخصات مواد قسم هندسة الحاسوب بصيغة PDF.',
-    url: '/memoirs'
+    url: '/memoirs',
+    images: ['/opengraph-image']
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'الملازم والملخصات | جمعية هندسة الحاسوب',
+    description: 'ملازم وملخصات مواد قسم هندسة الحاسوب بصيغة PDF.',
+    images: ['/opengraph-image']
   }
 };
 

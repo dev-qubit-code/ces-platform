@@ -19,7 +19,7 @@ export async function generateMetadata({params}: {params: Promise<{newsId: strin
     const {data: article} = await getArticleByIdByServer(newsId);
     const description = article.description?.slice(0, 160) || `${article.title} - أخبار ${SITE_NAME}`;
     const url = `/news/${newsId}`;
-    const images = article.thumbnailUrl ? [{url: article.thumbnailUrl, alt: article.title}] : undefined;
+    const images = article.thumbnailUrl ? [{url: article.thumbnailUrl, alt: article.title}] : [{url: '/opengraph-image', alt: article.title}];
     return {
       title: article.title,
       description,
@@ -40,7 +40,7 @@ export async function generateMetadata({params}: {params: Promise<{newsId: strin
         card: 'summary_large_image',
         title: article.title,
         description,
-        images: article.thumbnailUrl ? [article.thumbnailUrl] : undefined
+        images: article.thumbnailUrl ? [article.thumbnailUrl] : ['/opengraph-image']
       }
     };
   } catch {
