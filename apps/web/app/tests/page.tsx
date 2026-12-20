@@ -1,7 +1,5 @@
 import BannerSection from './_sections/banner';
-import Filters from './_sections/filters';
-import {Suspense} from 'react';
-import TestList from './_sections/test-list';
+import TestsClient from './_components/tests-client';
 import type {Metadata} from 'next';
 
 export const metadata: Metadata = {
@@ -28,16 +26,7 @@ const page = () => {
   return (
     <div className='custom-container'>
       <BannerSection />
-      <div className='flex flex-col lg:flex-row items-start gap-10 mt-10'>
-        {/* filters */}
-        <Suspense>
-          <Filters />
-        </Suspense>
-        {/* items */}
-        <Suspense>
-          <TestList />
-        </Suspense>
-      </div>
+      <TestsClient />
     </div>
   );
 };

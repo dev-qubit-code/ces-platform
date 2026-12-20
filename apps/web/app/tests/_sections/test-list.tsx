@@ -6,18 +6,12 @@ import TestsListSkeleton from '../_components/test-list-skelton';
 import {AppPagination} from '@/components/app-pagenation';
 import {usePagination} from '@/hooks/use-pagination';
 import {useEffect, useState} from 'react';
-import {useSearchParams} from 'next/navigation';
 import {TEST_KIND} from '@/lib/api/tests/transform';
 import {TEST_STATUS} from '@/enum/test-status.enum';
-interface SearchParams {
-  page?: number;
-  pageSize?: number;
-  search?: string;
-  testType?: string;
-  year?: number;
-}
+
 interface TestListProps {
-  searchParams: SearchParams;
+  params: {page?: number; pageSize?: number; search?: string; testType?: string; year?: number};
+  updateParams: (patch: Partial<{page?: number; pageSize?: number}>) => void;
 }
 
 const sortOptions = [
@@ -28,19 +22,10 @@ const SORT_DIRECTION: Record<string, 'asc' | 'desc'> = {
   latest: 'desc',
   oldest: 'asc'
 };
-function TestList() {
-  const sp = useSearchParams();
-  const searchParams: SearchParams = {
-    page: sp.get('page') ? Number(sp.get('page')) : undefined,
-    pageSize: sp.get('pageSize') ? Number(sp.get('pageSize')) : undefined,
-    search: sp.get('search') ?? undefined,
-    testType: sp.get('testType') ?? undefined,
-    year: sp.get('year') ? Number(sp.get('year')) : undefined
-  };
-  const [page, setPage] = useState(Number(searchParams.page) || 1);
-  const [pageSize, setPageSize] = useState(Number(searchParams.pageSize) || 10);
+function TestList({params, updateParams}: TestListProps) {
+  const [page, setPage] = useState(Number(params.page) || 1);
+  const [pageSize, setPageSize] = useState(Number(params.pageSize) || 10);
   const [order, setOrder] = useState('latest');
-  const params = searchParams;
   const testKind = params.testType && params.testType !== 'all' ? TEST_KIND[params.testType as keyof typeof TEST_KIND] : undefined;
   const SortDirection = SORT_DIRECTION[order];
   const {data, isLoading, isFetching} = useTests(
@@ -57,17 +42,25 @@ function TestList() {
     {select: response => response.data, placeholderData: prev => prev}
   );
   const tests = data?.items || [];
-  const paginationProps = usePagination({
-    pagination: data,
-    setPage,
-    setPageSize
-  });
+  const paginationProps = usePagination({pagination: data, setPage, setPageSize});
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPage(Number(params.page) || 1);
   }, [params.page]);
 
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPageSize(Number(params.pageSize) || 10);
+  }, [params.pageSize]);
+
+  // keep URL in sync when pagination changes
+  useEffect(() => {
+    if (page !== (Number(params.page) || 1)) {
+      updateParams({page, pageSize});
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, pageSize]);
 
   if (isLoading) {
     return <TestsListSkeleton />;
@@ -76,7 +69,6 @@ function TestList() {
   return (
     <div className='flex-1 flex items-center flex-col gap-4'>
       <div className='min-h-50 w-full'>
-        {/* item number and Sort */}
         <div className='flex flex-wrap items-center justify-between gap-3 mb-4'>
           <span className='font-bold'>
             {data?.totalCount ?? 0} اختبار {isFetching && <span className='text-sm font-normal text-muted-foreground'>- جارٍ التحديث...</span>}
@@ -96,7 +88,6 @@ function TestList() {
           </div>
         )}
       </div>
-      {/* Pagination */}
       {paginationProps && <AppPagination {...paginationProps} />}
     </div>
   );

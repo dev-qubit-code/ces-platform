@@ -6,7 +6,7 @@ import Header from '@/components/header';
 import SmoothScroll from './_components/smooth-scroll';
 import Footer from '@/components/footer';
 import {cn} from '@/lib/utils';
-import {Suspense} from 'react';
+
 import ReactQueryProvider from '@/providers/react-query';
 import {Toaster} from 'sonner';
 import {DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_LOCALE, SITE_NAME, SITE_SHORT_NAME, SITE_URL} from '@/lib/site';
@@ -137,9 +137,7 @@ export default function RootLayout({children}: LayoutProps<'/'>) {
         </a>
         <SmoothScroll />
         <ReactQueryProvider>
-          <Suspense fallback={<div className='h-20' />}>
-            <Header />
-          </Suspense>
+          <Header />
           <main id='main' className='flex-1'>
             {children}
           </main>

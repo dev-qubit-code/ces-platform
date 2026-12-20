@@ -4,7 +4,7 @@ import Input from '@/components/input';
 import Select from '@/components/select';
 import {Button} from '@repo/ui/components/ui/button';
 import {Skeleton} from '@/components/skeleton';
-import {usePathname, useRouter, useSearchParams} from 'next/navigation';
+import {useRouter, usePathname} from 'next/navigation';
 import {useCallback, useEffect, useState} from 'react';
 import {useDebounce} from '@repo/ui/hooks/use-debounce';
 import {useTestYears} from '@/lib/api/tests/api';
@@ -16,11 +16,15 @@ const testTypes = [
   {label: 'نهائي', value: 'final'}
 ];
 
-const Filters = () => {
-  const searchParams = useSearchParams();
-  const [searchFilter, setSearchFilter] = useState<string>(searchParams.get('search') || '');
-  const [testFilter, setTestFilter] = useState(searchParams.get('testType') || 'all');
-  const [yearFilter, setYearFilter] = useState(searchParams.get('year') || 'all');
+interface FiltersProps {
+  params: {search?: string; testType?: string; year?: number; page?: number; pageSize?: number};
+  updateParams: (patch: Partial<{search?: string; testType?: string; year?: number; page?: number; pageSize?: number}>) => void;
+}
+
+const Filters = ({params, updateParams}: FiltersProps) => {
+  const [searchFilter, setSearchFilter] = useState<string>(params.search || '');
+  const [testFilter, setTestFilter] = useState(params.testType || 'all');
+  const [yearFilter, setYearFilter] = useState(params.year ? String(params.year) : 'all');
   const [isMounted, setIsMounted] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
@@ -32,44 +36,28 @@ const Filters = () => {
     setIsMounted(true);
   }, []);
 
+  // sync local state when params change (e.g., clear filters / back navigation)
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSearchFilter(searchParams.get('search') || '');
-    setTestFilter(searchParams.get('testType') || 'all');
-    setYearFilter(searchParams.get('year') || 'all');
-  }, [searchParams]);
-
-  const createQueryString = useCallback(
-    (name: string, value: string) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (value.trim() === '' || value === 'all') {
-        params.delete(name);
-      } else {
-        params.set(name, value);
-      }
-      params.delete('page');
-      return params.toString();
-    },
-    [searchParams]
-  );
-
-  function FilterChange(type: 'search' | 'testType' | 'year', value: string) {
-    const queryString = createQueryString(type, value);
-    router.push(queryString ? `${pathname}?${queryString}` : pathname);
-  }
+    setSearchFilter(params.search || '');
+    setTestFilter(params.testType || 'all');
+    setYearFilter(params.year ? String(params.year) : 'all');
+  }, [params.search, params.testType, params.year]);
 
   function handleClearFilters() {
     setSearchFilter('');
     setTestFilter('all');
     setYearFilter('all');
-    router.push(pathname);
+    updateParams({search: undefined, testType: 'all', year: undefined, page: 1});
   }
 
   const searchDebounced = useDebounce(searchFilter);
 
   useEffect(() => {
-    const current = searchParams.get('search') || '';
-    if (searchDebounced !== current) FilterChange('search', searchDebounced);
+    const current = params.search || '';
+    if (searchDebounced !== current) {
+      updateParams({search: searchDebounced || undefined, page: 1});
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchDebounced]);
 
@@ -94,7 +82,7 @@ const Filters = () => {
                 key={testType.value}
                 onClick={() => {
                   setTestFilter(testType.value);
-                  FilterChange('testType', testType.value);
+                  updateParams({testType: testType.value, page: 1});
                 }}
                 variant={testFilter === testType.value ? 'website-primary' : 'website-white'}
                 className='mr-2 mb-2 rounded-xl'
@@ -119,7 +107,7 @@ const Filters = () => {
             value={yearFilter}
             onValueChange={value => {
               setYearFilter(value);
-              FilterChange('year', value);
+              updateParams({year: value === 'all' ? undefined : Number(value), page: 1});
             }}
           />
         )}
