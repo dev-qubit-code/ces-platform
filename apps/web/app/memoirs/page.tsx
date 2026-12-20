@@ -22,20 +22,7 @@ export const metadata: Metadata = {
   }
 };
 
-interface PageSearchParams {
-  page?: number;
-  pageSize?: number;
-  search?: string;
-  course?: string;
-  lecturer?: string;
-  year?: string;
-}
-interface PageProps {
-  searchParams: Promise<PageSearchParams>;
-}
-
-const page = async (props: PageProps) => {
-  const searchParams = await props.searchParams;
+const page = () => {
   return (
     <div className='custom-container'>
       <BannerSection />
@@ -45,7 +32,9 @@ const page = async (props: PageProps) => {
           <Filters />
         </Suspense>
         {/* items */}
-        <FileList searchParams={searchParams} />
+        <Suspense>
+          <FileList />
+        </Suspense>
       </div>
       <BrandBox variant='black' className='relative overflow-hidden p-6 sm:p-8 flex flex-col md:flex-row gap-5 items-start md:items-center justify-between rounded-3xl'>
         <div className='pointer-events-none absolute -top-16 -left-10 size-48 rounded-full bg-[#D4A72C]/20 blur-3xl' />

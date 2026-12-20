@@ -6,6 +6,7 @@ import TestsListSkeleton from '../_components/test-list-skelton';
 import {AppPagination} from '@/components/app-pagenation';
 import {usePagination} from '@/hooks/use-pagination';
 import {useEffect, useState} from 'react';
+import {useSearchParams} from 'next/navigation';
 import {TEST_KIND} from '@/api/tests/transform';
 import {TEST_STATUS} from '@/enum/test-status.enum';
 interface SearchParams {
@@ -27,7 +28,15 @@ const SORT_DIRECTION: Record<string, 'asc' | 'desc'> = {
   latest: 'desc',
   oldest: 'asc'
 };
-function TestList({searchParams}: TestListProps) {
+function TestList() {
+  const sp = useSearchParams();
+  const searchParams: SearchParams = {
+    page: sp.get('page') ? Number(sp.get('page')) : undefined,
+    pageSize: sp.get('pageSize') ? Number(sp.get('pageSize')) : undefined,
+    search: sp.get('search') ?? undefined,
+    testType: sp.get('testType') ?? undefined,
+    year: sp.get('year') ? Number(sp.get('year')) : undefined
+  };
   const [page, setPage] = useState(Number(searchParams.page) || 1);
   const [pageSize, setPageSize] = useState(Number(searchParams.pageSize) || 10);
   const [order, setOrder] = useState('latest');

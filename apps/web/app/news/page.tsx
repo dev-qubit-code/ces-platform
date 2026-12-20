@@ -18,18 +18,12 @@ export const metadata: Metadata = {
   }
 };
 
-interface PageSearchParams {
-  page?: number;
-  pageSize?: number;
-}
-
-const page = async ({searchParams}: {searchParams: Promise<PageSearchParams>}) => {
-  const params = await searchParams;
+const page = () => {
   return (
     <div className='custom-container'>
       <BannerSection />
       <Suspense fallback={<NewsListSkeleton />}>
-        <NewsList searchParams={params} />
+        <NewsList />
       </Suspense>
     </div>
   );

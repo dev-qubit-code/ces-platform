@@ -18,17 +18,7 @@ export const metadata: Metadata = {
   }
 };
 
-interface searchParams {
-  page?: number;
-  pageSize?: number;
-  search?: string;
-  filter?: string;
-}
-interface PageProps {
-  searchParams: Promise<searchParams>;
-}
-const page = async ({searchParams}: PageProps) => {
-  const params = await searchParams;
+const page = () => {
   return (
     <div className='custom-container'>
       <BannerSection />
@@ -37,7 +27,9 @@ const page = async ({searchParams}: PageProps) => {
         <Suspense>
           <Filters />
         </Suspense>
-        <StudentsList searchParams={params} />
+        <Suspense>
+          <StudentsList />
+        </Suspense>
       </div>
     </div>
   );

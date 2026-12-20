@@ -1,5 +1,6 @@
 'use client';
 import React, {useEffect, useState} from 'react';
+import {useSearchParams} from 'next/navigation';
 import NewsItem from '../components/news-item';
 import {useArticles} from '@/api/articles/api';
 import NewsListSkeleton from '../components/news-list-skeleton';
@@ -10,7 +11,9 @@ interface NewsListProps {
   searchParams?: {page?: number; pageSize?: number};
 }
 
-const NewsList = ({searchParams}: NewsListProps) => {
+const NewsList = () => {
+  const sp = useSearchParams();
+  const searchParams = {page: sp.get('page') ? Number(sp.get('page')) : undefined, pageSize: sp.get('pageSize') ? Number(sp.get('pageSize')) : undefined};
   const [page, setPage] = useState(Number(searchParams?.page) || 1);
   const [pageSize, setPageSize] = useState(Number(searchParams?.pageSize) || 9);
   const {data, isLoading, isError} = useArticles({page, pageSize}, {select: data => data.data, placeholderData: prev => prev});
