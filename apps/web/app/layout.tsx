@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${SITE_NAME} | اختبارات وملازم هندسة الحاسوب`,
     description: SITE_DESCRIPTION,
-    images: ['/opengraph-image']
+    images: ['/ces-logo.png']
   },
   robots: {
     index: true,
