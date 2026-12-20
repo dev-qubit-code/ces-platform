@@ -1,4 +1,6 @@
 import {Suspense} from 'react';
+
+export const dynamic = 'force-dynamic';
 import HeroSection from './_sections/hero';
 import Marquee from './_sections/marquee';
 import HomeMotion from './_components/home-motion';
