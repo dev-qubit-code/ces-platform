@@ -4,7 +4,7 @@ import Select from '@/components/select';
 import Input, {InputClassName} from '@/components/input';
 import {cn} from 'cn';
 import {examTypeOptions} from '../_constants/upload';
-import {useUploadTest} from '@/api/tests/api';
+import {useUploadTest} from '@/lib/api/tests/api';
 import {useCourseOptions, useTeacherOptions} from '@/hooks/use-catalog-options';
 
 export default function ExamForm({onPendingChange}: {onPendingChange?: (pending: boolean) => void}) {

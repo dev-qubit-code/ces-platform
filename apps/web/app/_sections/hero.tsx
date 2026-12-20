@@ -5,8 +5,8 @@ import Link from 'next/link';
 import LogoImage from '@/public/ces-logo.png';
 import {redirect} from 'next/navigation';
 import SectionsShowcase from '../_components/sections-showcase';
-import {getAllTestsByServer} from '@/api/tests/api';
-import {getAllNotesByServer} from '@/api/notes/api';
+import {getAllTestsByServer} from '@/lib/api/tests/api';
+import {getAllNotesByServer} from '@/lib/api/notes/api';
 import {TEST_STATUS} from '@/enum/test-status.enum';
 
 const sheets = [

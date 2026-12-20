@@ -1,7 +1,7 @@
 'use client';
 import Select from '@/components/select';
 import FileCard from '../_components/file-card';
-import {useNotes} from '@/api/notes/api';
+import {useNotes} from '@/lib/api/notes/api';
 import FilesListSkeleton from '../_components/file-list-skelton';
 import {usePagination} from '@/hooks/use-pagination';
 import {useEffect, useState} from 'react';

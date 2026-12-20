@@ -1,5 +1,5 @@
 'use client'
-import { queryClient } from '@/api/client-instance';
+import { queryClient } from '@/lib/api/client-instance';
 import {QueryClientProvider} from '@tanstack/react-query';
 import React from 'react';
 

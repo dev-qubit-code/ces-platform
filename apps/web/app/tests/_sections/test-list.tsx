@@ -1,5 +1,5 @@
 'use client';
-import {useTests} from '@/api/tests/api';
+import {useTests} from '@/lib/api/tests/api';
 import Select from '@/components/select';
 import TestItem from '../_components/test-item';
 import TestsListSkeleton from '../_components/test-list-skelton';
@@ -7,7 +7,7 @@ import {AppPagination} from '@/components/app-pagenation';
 import {usePagination} from '@/hooks/use-pagination';
 import {useEffect, useState} from 'react';
 import {useSearchParams} from 'next/navigation';
-import {TEST_KIND} from '@/api/tests/transform';
+import {TEST_KIND} from '@/lib/api/tests/transform';
 import {TEST_STATUS} from '@/enum/test-status.enum';
 interface SearchParams {
   page?: number;

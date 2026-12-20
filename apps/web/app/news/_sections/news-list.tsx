@@ -2,7 +2,7 @@
 import React, {useEffect, useState} from 'react';
 import {useSearchParams} from 'next/navigation';
 import NewsItem from '../components/news-item';
-import {useArticles} from '@/api/articles/api';
+import {useArticles} from '@/lib/api/articles/api';
 import NewsListSkeleton from '../components/news-list-skeleton';
 import {AppPagination} from '@/components/app-pagenation';
 import {usePagination} from '@/hooks/use-pagination';

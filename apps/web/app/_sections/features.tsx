@@ -1,8 +1,8 @@
 import {IconArrowUpRight, IconBook2, IconCamera, IconCheck, IconEye, IconFileText, IconUsersGroup} from '@tabler/icons-react';
 import Link from 'next/link';
-import {getAllTestsByServer} from '@/api/tests/api';
+import {getAllTestsByServer} from '@/lib/api/tests/api';
 import {TestType} from '../tests/_components/test-item';
-import {getAllNotesByServer} from '@/api/notes/api';
+import {getAllNotesByServer} from '@/lib/api/notes/api';
 import {TEST_STATUS} from '@/enum/test-status.enum';
 
 interface Test {

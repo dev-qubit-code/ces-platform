@@ -7,7 +7,7 @@ import {Button} from '@repo/ui/components/ui/button';
 import {IconPlus, IconX} from '@tabler/icons-react';
 import {linkTypeOptions} from './../_constants/upload';
 import {StudentLink} from './../_types/upload';
-import {useCreateStudentInfo} from '@/api/student-infos';
+import {useCreateStudentInfo} from '@/lib/api/student-infos';
 
 export default function PortfolioForm({onPendingChange}: {onPendingChange?: (pending: boolean) => void}) {
   const [name, setName] = useState('');

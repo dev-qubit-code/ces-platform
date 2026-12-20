@@ -3,7 +3,7 @@ import {useEffect, useState} from 'react';
 import Select from '@/components/select';
 import Input, {InputClassName} from '@/components/input';
 import {cn} from 'cn';
-import {useCreateNote} from '@/api/notes/api';
+import {useCreateNote} from '@/lib/api/notes/api';
 import {useCourseOptions, useTeacherOptions} from '@/hooks/use-catalog-options';
 
 export default function MemoirForm({onPendingChange}: {onPendingChange?: (pending: boolean) => void}) {

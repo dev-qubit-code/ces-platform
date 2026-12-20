@@ -7,7 +7,7 @@ import {Skeleton} from '@/components/skeleton';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {useCallback, useEffect, useState} from 'react';
 import {useDebounce} from '@repo/ui/hooks/use-debounce';
-import {useTestYears} from '@/api/tests/api';
+import {useTestYears} from '@/lib/api/tests/api';
 
 const testTypes = [
   {label: 'الكل', value: 'all'},

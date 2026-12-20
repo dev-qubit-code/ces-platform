@@ -1,5 +1,5 @@
 'use client';
-import type {TPaginationResponse} from '@/api/type';
+import type {TPaginationResponse} from '@/lib/api/type';
 import {useDebounce} from '@repo/ui/hooks/use-debounce';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {useEffect, type Dispatch, type SetStateAction} from 'react';

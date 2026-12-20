@@ -1,11 +1,11 @@
 'use client';
 import {useQuery} from '@tanstack/react-query';
-import {useCourses} from '@/api/course/api';
-import {useTeachers} from '@/api/teacher/api';
-import {clientApi} from '@/api/client-instance';
-import {VERSION_ONE} from '@/api/base-instance';
-import {TESTS} from '@/api/api-endpoint';
-import type {TPaginationResponse} from '@/api/type';
+import {useCourses} from '@/lib/api/course/api';
+import {useTeachers} from '@/lib/api/teacher/api';
+import {clientApi} from '@/lib/api/client-instance';
+import {VERSION_ONE} from '@/lib/api/base-instance';
+import {TESTS} from '@/lib/api/api-endpoint';
+import type {TPaginationResponse} from '@/lib/api/type';
 
 type TTeacherLite = {id: string; name: string};
 type TTestTeacherRow = {teacherId: string; teacherName: string};

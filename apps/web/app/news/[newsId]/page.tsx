@@ -8,7 +8,7 @@ import {NewsActions} from './_sections/news-actions';
 import {buttonVariants} from '@repo/ui/components/ui/button';
 import {cn} from 'cn';
 import {getNewsStatus, formatNewsDate} from './_lib/news-utils';
-import {getArticleByIdByServer} from '@/api/articles/api';
+import {getArticleByIdByServer} from '@/lib/api/articles/api';
 import PaperBg from '@/public/home/paper.png';
 import type {Metadata} from 'next';
 import {SITE_NAME, absoluteUrl} from '@/lib/site';

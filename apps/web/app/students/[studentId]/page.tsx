@@ -1,6 +1,6 @@
 import {notFound} from 'next/navigation';
 import {StudentHero, StudentBio, StudentAvatar, StudentTech, StudentLinkCard} from './_sections';
-import {getStudentInfoById} from '@/api/student-infos/api';
+import {getStudentInfoById} from '@/lib/api/student-infos/api';
 import type {Metadata} from 'next';
 import {SITE_NAME, absoluteUrl} from '@/lib/site';
 

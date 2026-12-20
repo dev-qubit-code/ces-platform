@@ -4,7 +4,7 @@ import {Skeleton} from '@/components/skeleton';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {useCallback, useEffect, useState} from 'react';
 import {useDebounce} from '@repo/ui/hooks/use-debounce';
-import {useSkills} from '@/api/student-infos';
+import {useSkills} from '@/lib/api/student-infos';
 
 const Filters = () => {
   const searchParams = useSearchParams();

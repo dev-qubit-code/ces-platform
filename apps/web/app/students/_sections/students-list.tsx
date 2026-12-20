@@ -2,7 +2,7 @@
 import React, {useEffect, useState} from 'react';
 import {useSearchParams} from 'next/navigation';
 import StudentItem from '../components/student-item';
-import {useStudentInfos} from '@/api/student-infos';
+import {useStudentInfos} from '@/lib/api/student-infos';
 import {AppPagination} from '@/components/app-pagenation';
 import StudentsListSkeleton from '../components/students-list-skeleton';
 import {usePagination} from '@/hooks/use-pagination';
