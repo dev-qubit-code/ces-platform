@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ces-platform-dev.vercel.app/sitemap.xml
