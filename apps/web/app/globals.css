@@ -2224,3 +2224,168 @@ summary:focus-visible {
   background-size: 400% 100%;
   animation: skeleton-shimmer 1.6s ease infinite;
 }
+
+/* ---------- seasonal themes ---------- */
+html[data-theme='ramadan'] {
+  --color-brand-navy: #1a1f3d;
+  --color-brand-blue: #3b2f6b;
+  --color-brand-gold: #e8b93a;
+  --color-brand-paper: #f4f0e6;
+  --color-brand-mist: #efe9da;
+}
+
+html[data-theme='eid-fitr'] {
+  --color-brand-navy: #0f3d2e;
+  --color-brand-blue: #1f6b4a;
+  --color-brand-gold: #d4a72c;
+  --color-brand-paper: #f0f7f2;
+  --color-brand-mist: #e6f1ea;
+}
+
+html[data-theme='eid-adha'] {
+  --color-brand-navy: #1c3a32;
+  --color-brand-blue: #2a6b5a;
+  --color-brand-gold: #c9a227;
+  --color-brand-paper: #f1f6f4;
+  --color-brand-mist: #e7f0ec;
+}
+
+html[data-theme='exams'] {
+  --color-brand-navy: #1c2a39;
+  --color-brand-blue: #b45309;
+  --color-brand-gold: #f59e0b;
+  --color-brand-paper: #fff7ed;
+  --color-brand-mist: #ffedd5;
+}
+
+html[data-theme='new-year'] {
+  --color-brand-navy: #1c1c2e;
+  --color-brand-blue: #7f1d1d;
+  --color-brand-gold: #facc15;
+  --color-brand-paper: #fef2f2;
+  --color-brand-mist: #fee2e2;
+}
+
+/* body background follows theme paper */
+html[data-theme] body {
+  background-color: var(--color-brand-paper);
+}
+
+/* ---------- seasonal theme: hero & page hero ---------- */
+html[data-theme='ramadan'] .hero-bg {
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(232, 185, 58, 0.28), transparent 70%),
+    linear-gradient(180deg, #0f1230 0%, #1a1f3d 22%, #2a2550 40%, #3b2f6b 58%, #5a4a8a 74%, #8a7ab0 88%, #c9bfe0 96%, #f4f0e6 100%);
+}
+html[data-theme='ramadan'] .page-hero {
+  background:
+    radial-gradient(60% 80% at 85% 20%, rgba(59, 47, 107, 0.85), transparent 70%),
+    linear-gradient(180deg, #0f1230 0%, #1a1f3d 48%, #3b2f6b 128%);
+}
+
+html[data-theme='eid-fitr'] .hero-bg {
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(212, 167, 44, 0.32), transparent 70%),
+    linear-gradient(180deg, #0a2e1f 0%, #0f3d2e 22%, #1f6b4a 40%, #2d8a60 58%, #5fb58a 74%, #9dd4b5 88%, #d6efe2 96%, #f0f7f2 100%);
+}
+html[data-theme='eid-fitr'] .page-hero {
+  background:
+    radial-gradient(60% 80% at 85% 20%, rgba(31, 107, 74, 0.85), transparent 70%),
+    linear-gradient(180deg, #0a2e1f 0%, #0f3d2e 48%, #1f6b4a 128%);
+}
+
+html[data-theme='eid-adha'] .hero-bg {
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(201, 162, 39, 0.30), transparent 70%),
+    linear-gradient(180deg, #0e2420 0%, #1c3a32 22%, #2a6b5a 40%, #3d8a74 58%, #6fb09a 74%, #a8d4c4 88%, #ddf0e8 96%, #f1f6f4 100%);
+}
+html[data-theme='eid-adha'] .page-hero {
+  background:
+    radial-gradient(60% 80% at 85% 20%, rgba(42, 107, 90, 0.85), transparent 70%),
+    linear-gradient(180deg, #0e2420 0%, #1c3a32 48%, #2a6b5a 128%);
+}
+
+html[data-theme='exams'] .hero-bg {
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(245, 158, 11, 0.26), transparent 70%),
+    linear-gradient(180deg, #1c1a14 0%, #1c2a39 22%, #3a2f1f 40%, #7c4a12 58%, #b45309 74%, #d97706 88%, #fbbf24 96%, #fff7ed 100%);
+}
+html[data-theme='exams'] .page-hero {
+  background:
+    radial-gradient(60% 80% at 85% 20%, rgba(180, 83, 9, 0.85), transparent 70%),
+    linear-gradient(180deg, #1c1a14 0%, #1c2a39 48%, #b45309 128%);
+}
+
+html[data-theme='new-year'] .hero-bg {
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(250, 204, 21, 0.30), transparent 70%),
+    linear-gradient(180deg, #0a0a18 0%, #1c1c2e 22%, #3a1f2e 40%, #7f1d1d 58%, #a32626 74%, #c94a4a 88%, #f0a0a0 96%, #fef2f2 100%);
+}
+html[data-theme='new-year'] .page-hero {
+  background:
+    radial-gradient(60% 80% at 85% 20%, rgba(127, 29, 29, 0.85), transparent 70%),
+    linear-gradient(180deg, #0a0a18 0%, #1c1c2e 48%, #7f1d1d 128%);
+}
+
+/* ---------- seasonal: hero accent word ---------- */
+html[data-theme='ramadan'] .hero-word-gold { color: #e8b93a; }
+html[data-theme='eid-fitr'] .hero-word-gold { color: #facc15; }
+html[data-theme='eid-adha'] .hero-word-gold { color: #facc15; }
+html[data-theme='exams'] .hero-word-gold { color: #fbbf24; }
+html[data-theme='new-year'] .hero-word-gold { color: #facc15; }
+
+/* ---------- seasonal: intro curtain ---------- */
+html[data-theme='ramadan'] .intro-panel {
+  background:
+    radial-gradient(60% 70% at 70% 30%, rgba(59, 47, 107, 0.55), transparent 70%),
+    linear-gradient(180deg, #0f1230 0%, #1a1f3d 100%);
+}
+html[data-theme='ramadan'] .intro-panel-bottom {
+  background:
+    radial-gradient(60% 70% at 30% 70%, rgba(232, 185, 58, 0.18), transparent 70%),
+    linear-gradient(180deg, #1a1f3d 0%, #0f1230 100%);
+}
+
+html[data-theme='eid-fitr'] .intro-panel {
+  background:
+    radial-gradient(60% 70% at 70% 30%, rgba(31, 107, 74, 0.55), transparent 70%),
+    linear-gradient(180deg, #0a2e1f 0%, #0f3d2e 100%);
+}
+html[data-theme='eid-fitr'] .intro-panel-bottom {
+  background:
+    radial-gradient(60% 70% at 30% 70%, rgba(212, 167, 44, 0.18), transparent 70%),
+    linear-gradient(180deg, #0f3d2e 0%, #0a2e1f 100%);
+}
+
+html[data-theme='eid-adha'] .intro-panel {
+  background:
+    radial-gradient(60% 70% at 70% 30%, rgba(42, 107, 90, 0.55), transparent 70%),
+    linear-gradient(180deg, #0e2420 0%, #1c3a32 100%);
+}
+html[data-theme='eid-adha'] .intro-panel-bottom {
+  background:
+    radial-gradient(60% 70% at 30% 70%, rgba(201, 162, 39, 0.18), transparent 70%),
+    linear-gradient(180deg, #1c3a32 0%, #0e2420 100%);
+}
+
+html[data-theme='exams'] .intro-panel {
+  background:
+    radial-gradient(60% 70% at 70% 30%, rgba(180, 83, 9, 0.55), transparent 70%),
+    linear-gradient(180deg, #1c1a14 0%, #1c2a39 100%);
+}
+html[data-theme='exams'] .intro-panel-bottom {
+  background:
+    radial-gradient(60% 70% at 30% 70%, rgba(245, 158, 11, 0.18), transparent 70%),
+    linear-gradient(180deg, #1c2a39 0%, #1c1a14 100%);
+}
+
+html[data-theme='new-year'] .intro-panel {
+  background:
+    radial-gradient(60% 70% at 70% 30%, rgba(127, 29, 29, 0.55), transparent 70%),
+    linear-gradient(180deg, #0a0a18 0%, #1c1c2e 100%);
+}
+html[data-theme='new-year'] .intro-panel-bottom {
+  background:
+    radial-gradient(60% 70% at 30% 70%, rgba(250, 204, 21, 0.18), transparent 70%),
+    linear-gradient(180deg, #1c1c2e 0%, #0a0a18 100%);
+}

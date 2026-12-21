@@ -6,6 +6,8 @@ import {redirect} from 'next/navigation';
 import SectionsShowcase from '../_components/sections-showcase';
 import {getAllTestsByServer} from '@/lib/api/tests/api';
 import {getAllNotesByServer} from '@/lib/api/notes/api';
+import SeasonalHeroDecor from '../_components/seasonal-hero-decor';
+import SeasonalGreeting from '../_components/seasonal-greeting';
 import {TEST_STATUS} from '@/enum/test-status.enum';
 
 const sheets = [
@@ -70,6 +72,7 @@ const HeroSection = () => {
       <section className='hero-bg relative overflow-hidden' aria-labelledby='hero-title'>
         <div className='hero-grain pointer-events-none absolute inset-0' aria-hidden='true' />
         <div className='hero-spot pointer-events-none' data-hero-spot aria-hidden='true' />
+        <SeasonalHeroDecor />
 
         <div className='hero-sheets' aria-hidden='true'>
           {sheets.map((sheet, index) => (
@@ -100,6 +103,7 @@ const HeroSection = () => {
 
         <div className='relative px-4 pb-[210px] pt-[108px] md:pb-[300px] md:pt-[176px]' data-hero>
           <div className='mx-auto flex w-full max-w-[1377px] flex-col items-center text-center'>
+            <SeasonalGreeting />
             <Link
               href='/about'
               data-hero-fade

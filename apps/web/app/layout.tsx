@@ -3,6 +3,8 @@ import {Alexandria, IBM_Plex_Mono} from 'next/font/google';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import Header from '@/components/header';
+import SeasonalThemeProvider from '@/components/seasonal-theme-provider';
+import SeasonalOverlay from '@/components/seasonal-overlay';
 import SmoothScroll from './_components/smooth-scroll';
 import Footer from '@/components/footer';
 import {cn} from '@/lib/utils';
@@ -136,8 +138,10 @@ export default function RootLayout({children}: LayoutProps<'/'>) {
           تجاوز إلى المحتوى
         </a>
         <SmoothScroll />
+        <SeasonalThemeProvider />
         <ReactQueryProvider>
           <Header />
+          <SeasonalOverlay />
           <main id='main' className='flex-1'>
             {children}
           </main>
