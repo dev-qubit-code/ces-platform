@@ -20,7 +20,7 @@ const navItems = [
   {href: '/report', title: 'بلاغ'}
 ];
 
-const desktopNav = navItems.slice(0, 5);
+const desktopNav = navItems.slice(0, 6);
 
 const Header = () => {
   const path = usePathname() || '/';
@@ -42,8 +42,8 @@ const Header = () => {
   }, [menuOpen]);
 
   return (
-    <header data-site-header className='fixed inset-x-0 top-[18px] z-50 px-4'>
-      <div className='relative mx-auto w-full max-w-[720px]'>
+    <header data-site-header className='fixed inset-x-0 top-4.5 z-50 px-4'>
+      <div className='relative mx-auto w-full max-w-192.5'>
         <div className='flex h-[50px] items-center justify-between gap-2 rounded-2xl border border-white/10 bg-brand-navy/80 px-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_-24px_rgba(14,78,132,0.65)] backdrop-blur-xl backdrop-saturate-150'>
           <Link href='/' className='flex shrink-0 items-center gap-2 ps-1' onClick={() => setMenuOpen(false)}>
             <span className='grid size-8 place-items-center overflow-hidden rounded-full bg-white'>
@@ -122,7 +122,7 @@ function HeaderItem({title, href, path}: {title: string; href: string; path: str
         href={href}
         aria-current={isActive ? 'page' : undefined}
         className={cn(
-          'inline-flex h-8 items-center justify-center whitespace-nowrap rounded-lg px-2.5 text-[13.5px] transition-colors duration-150',
+          'inline-flex h-7 items-center justify-center whitespace-nowrap rounded-lg px-2 text-[12.5px] transition-colors duration-150',
           isActive ? 'bg-white/10 font-semibold text-white' : 'text-white/70 hover:text-white'
         )}
       >
