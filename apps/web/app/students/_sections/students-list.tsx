@@ -1,6 +1,5 @@
 'use client';
 import React, {useEffect, useState} from 'react';
-import {useSearchParams} from 'next/navigation';
 import StudentItem from '../components/student-item';
 import {useStudentInfos} from '@/lib/api/student-infos';
 import {AppPagination} from '@/components/app-pagenation';
@@ -15,14 +14,15 @@ interface searchParams {
 }
 
 interface StudentsListProps {
-  searchParams: searchParams;
+  searchParams: URLSearchParams;
 }
 
-const StudentsList = () => {
-  const sp = useSearchParams();
+const StudentsList = ({searchParams: sp}: StudentsListProps) => {
+  const pageParam = sp.get('page');
+  const pageSizeParam = sp.get('pageSize');
   const searchParams: searchParams = {
-    page: sp.get('page') ? Number(sp.get('page')) : undefined,
-    pageSize: sp.get('pageSize') ? Number(sp.get('pageSize')) : undefined,
+    page: pageParam && Number.isFinite(Number(pageParam)) ? Number(pageParam) : undefined,
+    pageSize: pageSizeParam && Number.isFinite(Number(pageSizeParam)) ? Number(pageSizeParam) : undefined,
     search: sp.get('search') ?? undefined,
     filter: sp.get('filter') ?? undefined
   };

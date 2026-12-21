@@ -41,7 +41,7 @@ const FaqSection = () => {
       <script type='application/ld+json' dangerouslySetInnerHTML={{__html: JSON.stringify(faqJsonLd)}} />
       <div className='wrap'>
         <div className='section-head' data-enter>
-          <h2 id='faq-title'>أسئلة شائعة</h2>
+          <h2 id='faq-title' dangerouslySetInnerHTML={{__html: 'أسئلة شائعة'}} />
           <p>أجوبة سريعة لأكثر الأسئلة تكراراً عن المنصة والمحتوى والرفع.</p>
         </div>
 

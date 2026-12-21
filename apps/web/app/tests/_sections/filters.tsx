@@ -1,13 +1,12 @@
 'use client';
 import BrandBox from '@/components/brand-box';
-import Input from '@/components/input';
 import Select from '@/components/select';
 import {Button} from '@repo/ui/components/ui/button';
 import {Skeleton} from '@/components/skeleton';
-import {useRouter, usePathname} from 'next/navigation';
-import {useCallback, useEffect, useState} from 'react';
-import {useDebounce} from '@repo/ui/hooks/use-debounce';
+import {useEffect, useState} from 'react';
 import {useTestYears} from '@/lib/api/tests/api';
+import {useCourseOptions} from '@/hooks/use-catalog-options';
+import {IconX} from '@tabler/icons-react';
 
 const testTypes = [
   {label: 'الكل', value: 'all'},
@@ -22,14 +21,16 @@ interface FiltersProps {
 }
 
 const Filters = ({params, updateParams}: FiltersProps) => {
-  const [searchFilter, setSearchFilter] = useState<string>(params.search || '');
+  const [courseFilter, setCourseFilter] = useState<string>(params.search || 'all');
   const [testFilter, setTestFilter] = useState(params.testType || 'all');
   const [yearFilter, setYearFilter] = useState(params.year ? String(params.year) : 'all');
   const [isMounted, setIsMounted] = useState(false);
-  const router = useRouter();
-  const pathname = usePathname();
   const {data, isLoading} = useTestYears({select: res => res.data});
+  const {nameOptions: courseOptions, isLoading: isCoursesLoading} = useCourseOptions();
   const yearOptions = [{label: 'الكل', value: 'all'}, ...(data ?? []).sort((a, b) => b - a).map(year => ({label: String(year), value: String(year)}))];
+
+  const courseNames = courseOptions.map(option => option.value);
+  const isKnownCourse = courseFilter === 'all' || courseNames.includes(courseFilter);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -39,27 +40,17 @@ const Filters = ({params, updateParams}: FiltersProps) => {
   // sync local state when params change (e.g., clear filters / back navigation)
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSearchFilter(params.search || '');
+    setCourseFilter(params.search || 'all');
     setTestFilter(params.testType || 'all');
     setYearFilter(params.year ? String(params.year) : 'all');
   }, [params.search, params.testType, params.year]);
 
   function handleClearFilters() {
-    setSearchFilter('');
+    setCourseFilter('all');
     setTestFilter('all');
     setYearFilter('all');
     updateParams({search: undefined, testType: 'all', year: undefined, page: 1});
   }
-
-  const searchDebounced = useDebounce(searchFilter);
-
-  useEffect(() => {
-    const current = params.search || '';
-    if (searchDebounced !== current) {
-      updateParams({search: searchDebounced || undefined, page: 1});
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchDebounced]);
 
   if (!isMounted) return null;
   return (
@@ -70,8 +61,44 @@ const Filters = ({params, updateParams}: FiltersProps) => {
           مسح الكل
         </Button>
       </div>
-      {/* Search Filter */}
-      <Input label='اسم المادة' placeholder='مثلاً: هياكل البيانات' value={searchFilter} onChange={e => setSearchFilter(e.target.value)} />
+      {/* Course Filter */}
+      {isCoursesLoading ? (
+        <div className='space-y-2'>
+          <Skeleton className='h-5 w-16' />
+          <Skeleton className='h-11 w-full rounded-xl' />
+        </div>
+      ) : (
+        <div className='space-y-2'>
+          <Select
+            label='المادة'
+            options={[{label: 'الكل', value: 'all'}, ...courseOptions]}
+            placeholder='اختر المادة'
+            value={isKnownCourse ? courseFilter : 'all'}
+            onValueChange={value => {
+              setCourseFilter(value);
+              updateParams({search: value === 'all' ? undefined : value, page: 1});
+            }}
+          />
+          {!isKnownCourse && (
+            <div className='flex items-center justify-between gap-2 rounded-xl bg-[#EEF5FA] px-3 py-2 text-sm text-[#1C2A39]'>
+              <span className='min-w-0 truncate'>
+                بحث: <span className='font-bold'>{courseFilter}</span>
+              </span>
+              <button
+                type='button'
+                aria-label='مسح البحث'
+                onClick={() => {
+                  setCourseFilter('all');
+                  updateParams({search: undefined, page: 1});
+                }}
+                className='shrink-0 cursor-pointer text-[#1C2A39]/50 hover:text-[#1C2A39]'
+              >
+                <IconX size={15} />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
       {/* Level test type */}
       <div className='flex flex-col gap-2'>
         <label className='text-base leading-4.75 font-bold text-[#1C2A39]'>نوع الاختبار</label>

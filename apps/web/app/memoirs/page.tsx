@@ -1,10 +1,8 @@
-import {Suspense} from 'react';
 import BannerSection from './_sections/banner';
-import Filters from './_sections/filters';
+import MemoirsClient from './_components/memoirs-client';
 import BrandBox from '@/components/brand-box';
 import {buttonVariants} from '@repo/ui/components/ui/button';
 import {cn} from 'cn';
-import FileList from './_sections/file-list';
 import Link from 'next/link';
 import type {Metadata} from 'next';
 
@@ -33,16 +31,7 @@ const page = () => {
   return (
     <div className='custom-container'>
       <BannerSection />
-      <div className='flex flex-col lg:flex-row items-start gap-10 my-10'>
-        {/* filters */}
-        <Suspense>
-          <Filters />
-        </Suspense>
-        {/* items */}
-        <Suspense>
-          <FileList />
-        </Suspense>
-      </div>
+      <MemoirsClient />
       <BrandBox variant='black' className='relative overflow-hidden p-6 sm:p-8 flex flex-col md:flex-row gap-5 items-start md:items-center justify-between rounded-3xl'>
         <div className='pointer-events-none absolute -top-16 -left-10 size-48 rounded-full bg-[#D4A72C]/20 blur-3xl' />
         <div className='relative space-y-3'>

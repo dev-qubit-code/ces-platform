@@ -15,7 +15,7 @@ const SupportSection = () => {
     <section className='hp-section' aria-labelledby='support-title'>
       <div className='wrap'>
         <div className='section-head' data-enter>
-          <h2 id='support-title'>ساهم مع الجمعية</h2>
+          <h2 id='support-title' dangerouslySetInnerHTML={{__html: 'ساهم مع الجمعية'}} />
           <p>عندك اختبار قديم أو ملزمة أو ملاحظة؟ شاركها مع طلاب القسم.</p>
           <div className='mt-6 flex justify-center'>
             <Link

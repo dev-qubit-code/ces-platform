@@ -1,4 +1,3 @@
-import {Suspense} from 'react';
 import {IconArrowLeft, IconSearch} from '@tabler/icons-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -165,9 +164,7 @@ const HeroSection = () => {
               </Link>
             </div>
 
-            <Suspense fallback={null}>
-              <HeroStats />
-            </Suspense>
+            <HeroStats />
 
             <div className='hero-links' data-hero-fade>
               <Link href='/memoirs'>الملازم</Link>

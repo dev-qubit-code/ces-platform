@@ -12,7 +12,7 @@ const UploadCtaSection = () => {
     <section className='hp-section' aria-labelledby='upload-title'>
       <div className='wrap'>
         <div className='section-head' data-enter>
-          <h2 id='upload-title'>ارفع اختباراً أو ملزمة</h2>
+          <h2 id='upload-title' dangerouslySetInnerHTML={{__html: 'ارفع اختباراً أو ملزمة'}} />
           <p>بدون تسجيل دخول. اختر النوع، ارفع الملف، وفريق الجمعية يراجعه قبل النشر.</p>
         </div>
 

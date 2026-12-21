@@ -4,10 +4,12 @@ import BrandBox from '@/components/brand-box';
 import {cn} from 'cn';
 import Image from 'next/image';
 import PdfIcon from '@/public/pdf-icon.png';
+import PaperBg from '@/public/home/paper.png';
 import {Badge} from '@repo/ui/components/ui/badge';
 import {IconEye} from '@tabler/icons-react';
 import {Button} from '@repo/ui/components/ui/button';
-import {getFileViewUrl} from '@/lib/file-view';
+import {getFileThumbUrl, getFileViewUrl} from '@/lib/file-view';
+import {useState} from 'react';
 
 export type TMemories = {
   id: string;
@@ -25,8 +27,29 @@ interface FileCardProps {
 const FileCard = ({memory, className}: FileCardProps) => {
   const {name, lectureName, courseName, date, fileUrl} = memory;
   const viewUrl = getFileViewUrl(fileUrl);
+  const thumbUrl = getFileThumbUrl(fileUrl);
+  const [imageFailed, setImageFailed] = useState(false);
+  const showThumb = Boolean(thumbUrl) && !imageFailed;
   return (
     <BrandBox variant='default' className={cn('flex h-full w-full flex-col gap-3 sm:gap-4 rounded-2xl p-3 sm:p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md', className)}>
+      {/* preview of the memoir file itself */}
+      <div className='relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-[#EDF5FB] via-[#EEF5FA] to-[#DCEAF5] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'>
+        <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />
+        {showThumb ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={thumbUrl}
+            alt={name}
+            loading='lazy'
+            referrerPolicy='no-referrer'
+            onError={() => setImageFailed(true)}
+            className='relative h-full w-full object-cover'
+          />
+        ) : (
+          <Image src={PaperBg} alt='' className='relative h-full w-full object-contain p-2 drop-shadow-md' />
+        )}
+      </div>
+
       <div className='flex w-full items-center gap-3 sm:gap-4'>
         {/* PDF icon */}
         <div className='flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-[#EEF5FA]'>

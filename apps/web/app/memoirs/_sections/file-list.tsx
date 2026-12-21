@@ -5,7 +5,6 @@ import {useNotes} from '@/lib/api/notes/api';
 import FilesListSkeleton from '../_components/file-list-skelton';
 import {usePagination} from '@/hooks/use-pagination';
 import {useEffect, useState} from 'react';
-import {useSearchParams} from 'next/navigation';
 import {AppPagination} from '@/components/app-pagenation';
 
 interface PageSearchParams {
@@ -21,9 +20,12 @@ const sortOptions = [
   {label: 'الأقدم', value: 'oldest'}
 ];
 
-function FileList() {
-  const sp = useSearchParams();
-  const searchParams: PageSearchParams = {
+interface FileListProps {
+  searchParams: URLSearchParams;
+}
+
+function toPageParams(sp: URLSearchParams): PageSearchParams {
+  return {
     page: sp.get('page') ? Number(sp.get('page')) : undefined,
     pageSize: sp.get('pageSize') ? Number(sp.get('pageSize')) : undefined,
     search: sp.get('search') ?? undefined,
@@ -31,6 +33,10 @@ function FileList() {
     lecturer: sp.get('lecturer') ?? undefined,
     year: sp.get('year') ?? undefined
   };
+}
+
+function FileList({searchParams: sp}: FileListProps) {
+  const searchParams = toPageParams(sp);
   const [page, setPage] = useState(Number(searchParams.page) || 1);
   const [pageSize, setPageSize] = useState(Number(searchParams.pageSize) || 10);
   const [order, setOrder] = useState('latest');

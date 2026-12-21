@@ -1,6 +1,7 @@
 'use client';
-import {Select as ShadcnSelect, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@repo/ui/components/ui/select';
+import {useEffect, useRef, useState} from 'react';
 import {cn} from 'cn';
+import {IconCheck, IconChevronDown, IconSearch, IconX} from '@tabler/icons-react';
 
 type SelectOption = {
   label: string;
@@ -21,35 +22,112 @@ type SelectProps = {
 
 const Select = ({label, placeholder = 'اختر', options, value, defaultValue, onValueChange, className, outerClassName, disabled}: SelectProps) => {
   const id = `select-${label}`;
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const isControlled = value !== undefined;
+  const [internalValue, setInternalValue] = useState<string | undefined>(defaultValue);
+  const currentValue = isControlled ? value : internalValue;
+
+  const selectedLabel = options.find(option => option.value === currentValue)?.label;
+
+  const filtered = query.trim() ? options.filter(option => option.label.toLowerCase().includes(query.trim().toLowerCase())) : options;
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+        setQuery('');
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        setQuery('');
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  function handleSelect(next: string) {
+    if (!isControlled) setInternalValue(next);
+    onValueChange?.(next);
+    setOpen(false);
+    setQuery('');
+  }
 
   return (
-    <div className={cn('flex w-full flex-col gap-2', outerClassName)}>
+    <div ref={containerRef} className={cn('relative flex w-full flex-col gap-2', outerClassName)}>
       <label htmlFor={id} className="text-right font-['Tajawal'] text-base leading-[19px] font-bold text-[#1C2A39]">
         {label}
       </label>
 
-      <ShadcnSelect
-        value={value}
-        defaultValue={defaultValue}
-        onValueChange={value => {
-          if (value !== null) {
-            onValueChange?.(value);
-          }
-        }}
+      <button
+        id={id}
+        type='button'
         disabled={disabled}
+        aria-haspopup='listbox'
+        aria-expanded={open}
+        onClick={() => !disabled && setOpen(prev => !prev)}
+        className={cn(
+          'flex min-h-10 w-full items-center justify-between gap-2 rounded-2xl border-0 bg-[#EEF5FA] px-4 text-[#1C2A39] shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.14)] transition-colors focus:outline-none focus:ring-2 focus:ring-[#D4A72C]/50 disabled:cursor-not-allowed disabled:opacity-60',
+          className
+        )}
       >
-        <SelectTrigger id={id} className={cn('min-h-10 w-full rounded-2xl border-0 bg-[#EEF5FA] px-4 text-[#1C2A39] shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.14)] focus:ring-2 focus:ring-[#D4A72C]/50 focus:ring-offset-0', className)}>
-          <SelectValue>{options.find(option => option.value === (value ?? defaultValue))?.label ?? placeholder}</SelectValue>{' '}
-        </SelectTrigger>
+        <span className={cn('truncate', !selectedLabel && 'text-[#1C2A39]/45')}>{selectedLabel ?? placeholder}</span>
+        <IconChevronDown size={16} className={cn('shrink-0 text-[#1C2A39]/55 transition-transform', open && 'rotate-180')} aria-hidden='true' />
+      </button>
 
-        <SelectContent>
-          {options.map(option => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </ShadcnSelect>
+      {open && (
+        <div className='absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-2xl border border-[#1C2A39]/10 bg-white shadow-[0_18px_40px_-24px_rgba(14,78,132,0.45)]'>
+          <div className='border-b border-[#1C2A39]/8 p-2'>
+            <div className='flex items-center gap-2 rounded-xl bg-[#EEF5FA] px-3 py-2'>
+              <IconSearch size={15} className='shrink-0 text-[#1C2A39]/45' aria-hidden='true' />
+              <input
+                type='search'
+                value={query}
+                onChange={event => setQuery(event.target.value)}
+                placeholder='بحث...'
+                aria-label={`بحث في ${label}`}
+                className='h-7 w-full bg-transparent text-sm text-[#1C2A39] outline-none placeholder:text-[#1C2A39]/40'
+                autoFocus
+              />
+              {query && (
+                <button type='button' onClick={() => setQuery('')} aria-label='مسح البحث' className='shrink-0 cursor-pointer text-[#1C2A39]/45 hover:text-[#1C2A39]'>
+                  <IconX size={14} />
+                </button>
+              )}
+            </div>
+          </div>
+          <div className='max-h-60 overflow-y-auto p-1'>
+            {filtered.length === 0 ? (
+              <div className='px-3 py-4 text-center text-sm text-[#1C2A39]/55'>لا توجد نتائج</div>
+            ) : (
+              filtered.map(option => (
+                <button
+                  key={option.value}
+                  type='button'
+                  onClick={() => handleSelect(option.value)}
+                  className={cn(
+                    'flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-right text-sm transition-colors',
+                    option.value === currentValue ? 'bg-[#EDF5FB] font-bold text-[#0E4E84]' : 'text-[#1C2A39] hover:bg-[#EEF5FA]'
+                  )}
+                >
+                  <span className='truncate'>{option.label}</span>
+                  {option.value === currentValue && <IconCheck size={15} className='shrink-0 text-[#0E4E84]' aria-hidden='true' />}
+                </button>
+              ))
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

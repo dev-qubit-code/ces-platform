@@ -1,7 +1,5 @@
 import BannerSection from './_sections/banner';
-import Filters from './_sections/filters';
-import StudentsList from './_sections/students-list';
-import {Suspense} from 'react';
+import StudentsClient from './_components/students-client';
 import type {Metadata} from 'next';
 
 export const metadata: Metadata = {
@@ -29,15 +27,7 @@ const page = () => {
   return (
     <div className='custom-container'>
       <BannerSection />
-      <div>
-        {/* Filter */}
-        <Suspense>
-          <Filters />
-        </Suspense>
-        <Suspense>
-          <StudentsList />
-        </Suspense>
-      </div>
+      <StudentsClient />
     </div>
   );
 };

@@ -3,23 +3,24 @@ import BrandBox from '@/components/brand-box';
 import Input from '@/components/input';
 import Select from '@/components/select';
 import {Button} from '@repo/ui/components/ui/button';
-import {usePathname, useRouter, useSearchParams} from 'next/navigation';
-import {useCallback, useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useDebounce} from '@repo/ui/hooks/use-debounce';
 import {useCourseOptions, useTeacherOptions} from '@/hooks/use-catalog-options';
 
 const currentYear = new Date().getFullYear();
 const years = [{label: 'الكل', value: 'all'}, ...Array.from({length: 7}, (_, index) => String(currentYear + 1 - index)).map(year => ({label: year, value: year}))];
 
-const Filters = () => {
-  const searchParams = useSearchParams();
+interface FiltersProps {
+  searchParams: URLSearchParams;
+  update: (mutate: (params: URLSearchParams) => void) => void;
+}
+
+const Filters = ({searchParams, update}: FiltersProps) => {
   const [searchFilter, setSearchFilter] = useState<string>(searchParams.get('search') || '');
   const [courseFilter, setCourseFilter] = useState<string>(searchParams.get('course') || 'all');
   const [lectureFilter, setLectureFilter] = useState(searchParams.get('lecturer') || 'all');
   const [yearFilter, setYearFilter] = useState(searchParams.get('year') || 'all');
   const [isMounted, setIsMounted] = useState(false);
-  const router = useRouter();
-  const pathname = usePathname();
 
   const {nameOptions: courseOptions, isLoading: isCoursesLoading} = useCourseOptions();
   const {nameOptions: teacherOptions, isLoading: isTeachersLoading, isError: isTeachersError} = useTeacherOptions();
@@ -37,23 +38,15 @@ const Filters = () => {
     setYearFilter(searchParams.get('year') || 'all');
   }, [searchParams]);
 
-  const createQueryString = useCallback(
-    (name: string, value: string) => {
-      const params = new URLSearchParams(searchParams.toString());
+  function FilterChange(type: 'search' | 'course' | 'lecturer' | 'year', value: string) {
+    update(params => {
       if (value.trim() === '' || value === 'all') {
-        params.delete(name);
+        params.delete(type);
       } else {
-        params.set(name, value);
+        params.set(type, value);
       }
       params.delete('page');
-      return params.toString();
-    },
-    [searchParams]
-  );
-
-  function FilterChange(type: 'search' | 'course' | 'lecturer' | 'year', value: string) {
-    const queryString = createQueryString(type, value);
-    router.push(queryString ? `${pathname}?${queryString}` : pathname);
+    });
   }
 
   function handleClearFilters() {
@@ -61,7 +54,13 @@ const Filters = () => {
     setCourseFilter('all');
     setLectureFilter('all');
     setYearFilter('all');
-    router.push(pathname);
+    update(params => {
+      params.delete('search');
+      params.delete('course');
+      params.delete('lecturer');
+      params.delete('year');
+      params.delete('page');
+    });
   }
 
   const searchDebounced = useDebounce(searchFilter);
@@ -82,7 +81,7 @@ const Filters = () => {
         </Button>
       </div>
       {/* Search Filter */}
-      <Input label='اسم الملزمة' placeholder='مثلاً: هياكل البيانات' value={searchFilter} onChange={e => setSearchFilter(e.target.value)} />
+      <Input label='اسم الملزمة' placeholder='مثلاً: ملخص الشابتر الأول' value={searchFilter} onChange={e => setSearchFilter(e.target.value)} />
       {/* Course Filter */}
       <Select
         label='المادة'

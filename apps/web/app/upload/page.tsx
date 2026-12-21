@@ -1,7 +1,7 @@
 'use client';
 
-import React, {JSX, useState, Suspense, useEffect} from 'react';
-import {useRouter, useSearchParams} from 'next/navigation';
+import React, {JSX, useState, useEffect} from 'react';
+import {useRouter} from 'next/navigation';
 import BrandBox from '@/components/brand-box';
 import {Button, buttonVariants} from '@repo/ui/components/ui/button';
 import {IconCamera, IconBook, IconBriefcase, IconUpload} from '@tabler/icons-react';
@@ -27,22 +27,30 @@ const loaderLabels: Record<UploadType, {label: string; description: string}> = {
   portfolio: {label: 'جارٍ حفظ ملف الأعمال...', description: 'لا تغلق الصفحة حتى ينتهي الحفظ'}
 };
 
+function readFilter() {
+  if (typeof window === 'undefined') return null;
+  return new URLSearchParams(window.location.search).get('filter');
+}
+
 function UploadContent() {
-  const searchParams = useSearchParams();
   const router = useRouter();
-  const filterParam = searchParams.get('filter');
-  const [activeType, setActiveType] = useState<UploadType>(() => getType(filterParam));
+  const [filterParam, setFilterParam] = useState<string | null>(null);
+  const [activeType, setActiveType] = useState<UploadType>('exam');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  // Sync selected type when navigating to /upload with a different filter.
+  // Read the filter on the client only so the page never waits for a deferred render.
   useEffect(() => {
+    const filter = readFilter();
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setActiveType(getType(filterParam));
-  }, [filterParam]);
+    setFilterParam(filter);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setActiveType(getType(filter));
+  }, []);
   function handleTypeChange(type: UploadType) {
     // Avoid unnecessary navigation when selecting the current type.
     if (type === activeType && filterParam === type) return;
     setActiveType(type);
-    const params = new URLSearchParams(searchParams.toString());
+    setFilterParam(type);
+    const params = new URLSearchParams(window.location.search);
     params.set('filter', type);
     router.replace(`/upload?${params.toString()}`, {scroll: false});
   }
@@ -101,21 +109,5 @@ function UploadContent() {
 }
 
 export default function UploadPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className='custom-container space-y-10 py-10'>
-          <div className='h-75 w-full animate-pulse rounded-3xl brand-skeleton' />
-          <div className='grid grid-cols-1 gap-6 md:grid-cols-3'>
-            {Array.from({length: 3}).map((_, index) => (
-              <div key={index} className='h-28 animate-pulse rounded-3xl brand-skeleton' />
-            ))}
-          </div>
-          <div className='h-80 w-full animate-pulse rounded-3xl brand-skeleton' />
-        </div>
-      }
-    >
-      <UploadContent />
-    </Suspense>
-  );
+  return <UploadContent />;
 }

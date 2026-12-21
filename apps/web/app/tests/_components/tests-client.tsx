@@ -37,7 +37,8 @@ export default function TestsClient() {
       if (next.testType && next.testType !== 'all') sp.set('testType', next.testType);
       if (next.year) sp.set('year', String(next.year));
       const qs = sp.toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, {scroll: false});
+      // Update the URL after state is computed, not inside the updater.
+      queueMicrotask(() => router.replace(qs ? `${pathname}?${qs}` : pathname, {scroll: false}));
       return next;
     });
   }, [router, pathname]);

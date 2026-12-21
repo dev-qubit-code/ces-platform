@@ -1,6 +1,5 @@
 'use client';
 import React, {useEffect, useState} from 'react';
-import {useSearchParams} from 'next/navigation';
 import NewsItem from '../components/news-item';
 import {useArticles} from '@/lib/api/articles/api';
 import NewsListSkeleton from '../components/news-list-skeleton';
@@ -8,22 +7,24 @@ import {AppPagination} from '@/components/app-pagenation';
 import {usePagination} from '@/hooks/use-pagination';
 
 interface NewsListProps {
-  searchParams?: {page?: number; pageSize?: number};
+  searchParams: URLSearchParams;
 }
 
-const NewsList = () => {
-  const sp = useSearchParams();
-  const searchParams = {page: sp.get('page') ? Number(sp.get('page')) : undefined, pageSize: sp.get('pageSize') ? Number(sp.get('pageSize')) : undefined};
-  const [page, setPage] = useState(Number(searchParams?.page) || 1);
-  const [pageSize, setPageSize] = useState(Number(searchParams?.pageSize) || 9);
-  const {data, isLoading, isError} = useArticles({page, pageSize}, {select: data => data.data, placeholderData: prev => prev});
+const NewsList = ({searchParams: sp}: NewsListProps) => {
+  const pageParam = sp.get('page');
+  const pageSizeParam = sp.get('pageSize');
+  const page = Number(pageParam && Number.isFinite(Number(pageParam)) ? pageParam : 1) || 1;
+  const pageSize = Number(pageSizeParam && Number.isFinite(Number(pageSizeParam)) ? pageSizeParam : 9) || 9;
+  const [currentPage, setCurrentPage] = useState(page);
+  const [currentPageSize, setCurrentPageSize] = useState(pageSize);
+  const {data, isLoading, isError} = useArticles({page: currentPage, pageSize: currentPageSize}, {select: data => data.data, placeholderData: prev => prev});
   const listOfNews = data?.items || [];
-  const pagination = usePagination({pagination: data, setPage, setPageSize});
+  const pagination = usePagination({pagination: data, setPage: setCurrentPage, setPageSize: setCurrentPageSize});
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPage(Number(searchParams?.page) || 1);
-  }, [searchParams?.page]);
+    setCurrentPage(page);
+  }, [page]);
 
   if (isLoading) return <NewsListSkeleton />;
 

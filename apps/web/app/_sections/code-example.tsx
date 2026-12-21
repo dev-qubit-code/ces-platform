@@ -18,7 +18,7 @@ const CodeExampleSection = () => {
     <section className='hp-section' aria-labelledby='example-title'>
       <div className='wrap'>
         <div className='section-head mb-[30px]!' data-enter>
-          <h2 id='example-title'>مثال</h2>
+          <h2 id='example-title' dangerouslySetInnerHTML={{__html: 'مثال'}} />
           <p>باستخدام محرر الكود التفاعلي</p>
         </div>
 

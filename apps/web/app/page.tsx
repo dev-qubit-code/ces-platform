@@ -1,4 +1,3 @@
-import {Suspense} from 'react';
 import type {Metadata} from 'next';
 
 export const metadata: Metadata = {
@@ -32,7 +31,6 @@ import AboutSection from './_sections/about';
 import FaqSection from './_sections/faq';
 import SupportSection from './_sections/support';
 import TryBriefSection from './_sections/try-brief';
-import MemorizeAndTestSkeleton from './_sections/memorize-and-test-skeleton';
 
 export default function Home() {
   return (
@@ -41,9 +39,10 @@ export default function Home() {
       <HeroSection />
       <Marquee />
       <Board />
-      <Suspense fallback={<MemorizeAndTestSkeleton />}>
+      {/* wrapper keeps React's parent stable: the pinned section gets a GSAP pin-spacer around it on scroll */}
+      <div>
         <FeaturesSection />
-      </Suspense>
+      </div>
       <CodeExampleSection />
       <UploadCtaSection />
       <AboutSection />

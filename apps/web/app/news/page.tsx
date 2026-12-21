@@ -1,7 +1,5 @@
-import {Suspense} from 'react';
 import BannerSection from './_sections/banner';
-import NewsList from './_sections/news-list';
-import NewsListSkeleton from './components/news-list-skeleton';
+import NewsClient from './_components/news-client';
 import type {Metadata} from 'next';
 
 export const metadata: Metadata = {
@@ -29,9 +27,7 @@ const page = () => {
   return (
     <div className='custom-container'>
       <BannerSection />
-      <Suspense fallback={<NewsListSkeleton />}>
-        <NewsList />
-      </Suspense>
+      <NewsClient />
     </div>
   );
 };

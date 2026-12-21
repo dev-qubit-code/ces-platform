@@ -2,26 +2,25 @@
 import Input, {InputClassName} from '@/components/input';
 import {Button} from '@repo/ui/components/ui/button';
 import {cn} from 'cn';
-import {useRouter, useSearchParams} from 'next/navigation';
+import {useRouter} from 'next/navigation';
 import React, {useEffect, useState} from 'react';
 
 interface BannerSearchProps {
   path: string;
 }
 const BannerSearch = ({path}: BannerSearchProps) => {
-  const searchParams = useSearchParams();
-  const [search, setSearch] = useState(searchParams.get('search') || '');
+  const [search, setSearch] = useState('');
   const router = useRouter();
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSearch(searchParams.get('search') || '');
-  }, [searchParams]);
+    setSearch(new URLSearchParams(window.location.search).get('search') || '');
+  }, []);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!path) return;
-    const url = new URLSearchParams(searchParams.toString());
+    const url = new URLSearchParams(window.location.search);
     const value = search.trim();
     if (value) {
       url.set('search', value);

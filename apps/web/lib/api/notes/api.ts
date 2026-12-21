@@ -54,8 +54,17 @@ function toApprovedPage(items: TNoteResponse[], params: TNotesParams): TPaginati
 
 async function getAllNotes(params: TNotesParams) {
   const items = await fetchApprovedNotes((page, pageSize) => clientApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {params: {page, pageSize, search: params.search}}), params.search);
+  const filtered = items.filter(item => {
+    if (params.CourseName && params.CourseName !== 'all' && item.courseName !== params.CourseName) return false;
+    if (params.TeacherName && params.TeacherName !== 'all' && item.teacherName !== params.TeacherName) return false;
+    if (params.Year !== undefined && params.Year !== null && !Number.isNaN(params.Year)) {
+      const itemYear = new Date(item.date).getFullYear();
+      if (Number.isNaN(itemYear) || itemYear !== params.Year) return false;
+    }
+    return true;
+  });
   return {
-    data: toApprovedPage(items, params)
+    data: toApprovedPage(filtered, params)
   } as AxiosResponse<TPaginationResponse<TMemories>>;
 }
 
@@ -68,8 +77,17 @@ export async function getAllNotesByServer(params: TNotesParams, token?: string) 
       }),
     params.search
   );
+  const filtered = items.filter(item => {
+    if (params.CourseName && params.CourseName !== 'all' && item.courseName !== params.CourseName) return false;
+    if (params.TeacherName && params.TeacherName !== 'all' && item.teacherName !== params.TeacherName) return false;
+    if (params.Year !== undefined && params.Year !== null && !Number.isNaN(params.Year)) {
+      const itemYear = new Date(item.date).getFullYear();
+      if (Number.isNaN(itemYear) || itemYear !== params.Year) return false;
+    }
+    return true;
+  });
   return {
-    data: toApprovedPage(items, params)
+    data: toApprovedPage(filtered, params)
   } as AxiosResponse<TPaginationResponse<TMemories>>;
 }
 

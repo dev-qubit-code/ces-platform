@@ -60,7 +60,7 @@ const FeaturesSection = async () => {
     <section className='hp-section features-pin' aria-labelledby='features-title'>
       <div className='wrap-wide'>
         <div className='section-head' data-enter>
-          <h2 id='features-title'>كل ما تحتاجه للمراجعة في مكان واحد</h2>
+          <h2 id='features-title' dangerouslySetInnerHTML={{__html: 'كل ما تحتاجه للمراجعة في مكان واحد'}} />
           <p>اختبارات وملازم وأعمال طلاب، يرفعها طلاب القسم ويراجعها فريق الجمعية قبل النشر.</p>
         </div>
 
