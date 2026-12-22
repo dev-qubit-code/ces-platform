@@ -13,7 +13,7 @@ function Stars({count, seed = 7}: {count: number; seed?: number}) {
       {Array.from({length: count}, (_, i) => (
         <span
           key={i}
-          className='season-twinkle absolute rounded-full bg-brand-gold'
+          className='animate-twinkle absolute rounded-full bg-brand-gold will-change-[transform,opacity] motion-reduce:animate-none'
           style={{
             width: 2 + (i % 3),
             height: 2 + (i % 3),
@@ -31,7 +31,7 @@ function Stars({count, seed = 7}: {count: number; seed?: number}) {
 
 function Lantern({className, scale = 1, delay = 0}: {className: string; scale?: number; delay?: number}) {
   return (
-    <svg className={`season-sway absolute text-brand-gold ${className}`} style={{animationDelay: `${delay}s`}} viewBox='0 0 40 96' fill='none' aria-hidden='true'>
+    <svg className={`origin-top animate-sway absolute text-brand-gold will-change-transform motion-reduce:animate-none ${className}`} style={{animationDelay: `${delay}s`}} viewBox='0 0 40 96' fill='none' aria-hidden='true'>
       <path d='M20 0v26' stroke='currentColor' strokeWidth='1.5' strokeOpacity='0.55' />
       <rect x='12' y='26' width='16' height='6' rx='2' fill='currentColor' opacity='0.85' />
       <path d='M8 38c0-4 4-6 12-6s12 2 12 6v22c0 4-4 6-12 6S8 64 8 60V38z' fill='currentColor' fillOpacity={0.16 * scale} stroke='currentColor' strokeWidth='1.5' />
@@ -53,7 +53,7 @@ function Crescent({className}: {className: string}) {
 
 function Firework({className, delay = 0}: {className: string; delay?: number}) {
   return (
-    <svg className={`season-pulse absolute ${className}`} style={{animationDelay: `${delay}s`}} viewBox='0 0 120 120' fill='none' aria-hidden='true'>
+    <svg className={`animate-soft-pulse absolute will-change-[transform,opacity] motion-reduce:animate-none ${className}`} style={{animationDelay: `${delay}s`}} viewBox='0 0 120 120' fill='none' aria-hidden='true'>
       {Array.from({length: 12}, (_, i) => {
         const a = (i * Math.PI) / 6;
         const x1 = 60 + Math.cos(a) * 16;
@@ -73,7 +73,7 @@ export default function SeasonalOverlay() {
 
   if (theme === 'ramadan') {
     return (
-      <div className='season-layer pointer-events-none fixed inset-0 z-0 overflow-hidden' aria-hidden='true'>
+      <div className='pointer-events-none fixed inset-0 z-0 overflow-hidden [contain:layout_paint_style]' aria-hidden='true'>
         <Glow className='-top-44 left-1/2 h-[560px] w-[920px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(232,185,58,0.22),transparent_75%)]' />
         <Glow className='bottom-[-180px] right-[-120px] size-[420px] bg-[radial-gradient(closest-side,rgba(90,74,138,0.35),transparent_75%)]' />
         <Stars count={12} seed={7} />
@@ -88,14 +88,14 @@ export default function SeasonalOverlay() {
 
   if (theme === 'eid-fitr' || theme === 'eid-adha') {
     return (
-      <div className='season-layer pointer-events-none fixed inset-0 z-0 overflow-hidden' aria-hidden='true'>
+      <div className='pointer-events-none fixed inset-0 z-0 overflow-hidden [contain:layout_paint_style]' aria-hidden='true'>
         <Glow className='-top-44 left-1/2 h-[560px] w-[920px] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-brand-gold)_26%,transparent),transparent_75%)]' />
         <Glow className='bottom-[-180px] left-[-120px] size-[420px] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-brand-blue)_26%,transparent),transparent_75%)]' />
         <Stars count={10} seed={5} />
         {Array.from({length: 10}, (_, i) => (
           <span
             key={i}
-            className='season-float absolute rounded-[3px]'
+            className='animate-float absolute rounded-[3px] will-change-transform motion-reduce:animate-none'
             style={{
               width: 6 + (i % 3) * 3,
               height: 10 + (i % 4) * 4,
@@ -115,22 +115,22 @@ export default function SeasonalOverlay() {
 
   if (theme === 'exams') {
     return (
-      <div className='season-layer pointer-events-none fixed inset-0 z-0 overflow-hidden' aria-hidden='true'>
+      <div className='pointer-events-none fixed inset-0 z-0 overflow-hidden [contain:layout_paint_style]' aria-hidden='true'>
         <Glow className='-top-44 left-1/2 h-[520px] w-[900px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(245,158,11,0.22),transparent_75%)]' />
         <Glow className='bottom-[-180px] right-[-120px] size-[420px] bg-[radial-gradient(closest-side,rgba(180,83,9,0.24),transparent_75%)]' />
         {Array.from({length: 8}, (_, i) => (
           <span
             key={i}
-            className='season-twinkle absolute rounded-full bg-brand-gold'
+            className='animate-twinkle absolute rounded-full bg-brand-gold will-change-[transform,opacity] motion-reduce:animate-none'
             style={{width: 3, height: 3, top: `${((i * 19) % 90) + 5}%`, left: `${((i * 29) % 94) + 3}%`, opacity: 0.3 + (i % 4) * 0.1, animationDelay: `${(i % 5) * 0.7}s`}}
           />
         ))}
-        <svg className='season-float absolute bottom-16 left-[5%] w-20 text-brand-gold opacity-40 sm:w-24' viewBox='0 0 90 110' fill='none' aria-hidden='true'>
+        <svg className='animate-float absolute bottom-16 left-[5%] w-20 text-brand-gold opacity-40 will-change-transform motion-reduce:animate-none sm:w-24' viewBox='0 0 90 110' fill='none' aria-hidden='true'>
           <rect x='14' y='10' width='62' height='84' rx='6' stroke='currentColor' strokeWidth='2.5' />
           <path d='M26 32h38M26 46h38M26 60h28M26 74h34' stroke='currentColor' strokeWidth='2' strokeLinecap='round' />
           <path d='M14 26c-6 2-6 10 0 12M76 26c6 2 6 10 0 12' stroke='currentColor' strokeWidth='2' strokeLinecap='round' />
         </svg>
-        <svg className='season-sway absolute top-24 right-[6%] w-14 text-brand-gold opacity-35 sm:w-20' viewBox='0 0 60 90' fill='none' aria-hidden='true'>
+        <svg className='origin-top animate-sway absolute top-24 right-[6%] w-14 text-brand-gold opacity-35 will-change-transform motion-reduce:animate-none sm:w-20' viewBox='0 0 60 90' fill='none' aria-hidden='true'>
           <path d='M44 8L18 58l10 6L54 14z' stroke='currentColor' strokeWidth='2.5' strokeLinejoin='round' />
           <path d='M18 58l-6 14 16-8M46 72l8 6' stroke='currentColor' strokeWidth='2.5' strokeLinecap='round' />
         </svg>
@@ -140,7 +140,7 @@ export default function SeasonalOverlay() {
 
   // new-year
   return (
-    <div className='season-layer pointer-events-none fixed inset-0 z-0 overflow-hidden' aria-hidden='true'>
+    <div className='pointer-events-none fixed inset-0 z-0 overflow-hidden [contain:layout_paint_style]' aria-hidden='true'>
       <Glow className='-top-44 left-1/2 h-[560px] w-[920px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(250,204,21,0.22),transparent_75%)]' />
       <Glow className='bottom-[-180px] left-[-120px] size-[420px] bg-[radial-gradient(closest-side,rgba(127,29,29,0.28),transparent_75%)]' />
       <Stars count={12} seed={11} />

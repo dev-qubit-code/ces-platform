@@ -70,7 +70,7 @@ export default async function StudentProfilePage({params}: PageProps) {
   };
 
   return (
-    <div className='custom-container mx-auto min-h-screen py-4 md:py-8 selection:bg-black selection:text-white' dir='rtl'>
+    <div className='xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-24 mx-auto min-h-screen py-4 md:py-8 selection:bg-black selection:text-white' dir='rtl'>
       <script type='application/ld+json' dangerouslySetInnerHTML={{__html: JSON.stringify(profileJsonLd)}} />
       <div className='grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-auto'>
         <StudentHero name={student.name} major={student.major} />

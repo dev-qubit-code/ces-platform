@@ -113,20 +113,34 @@ enum/test-status.enum.ts
 
 ### التغيير الجذري في الموقع (كل ما يتغير)
 
-`app/seasonal-themes.css` يحوي tokens لكل ثيم: `--color-brand-*` الخمسة + `--season-deep/bright/glow/border/surface/shadow/body-wash/
-body-wash-2/pattern/pattern-size`. القواعد (غير موزعة في layers فتغلب utilities) تغيّر:
-1. خلفية الصفحة (لون + توهجات + نمط SVG مثبت).
-2. Header (`site-header-shell`) وقائمة الجوال (`site-mobile-menu`).
-3. Footer (`site-footer`) + تدرج `.foot-word` + عنوان/كلمة المناسبة.
-4. `.hero-bg` + زخارفه، `.page-hero`، `.intro-panel`، `.route-veil`.
-5. `.hx-marquee`، `.board-lead`، `.support-panel`، `.upload-cta`، `.tc`، `.dark-cta`.
-6. كل `[data-brand-box]` variants.
-7. `.surface`, `.ex-prompt`, `.faq-card`, `.upload-type`, `.sc-card`, `.feature-card`, `.board-cell`, `.filter-panel`,
-   `.empty-state`, `.item-art`, `.feature-art.*`, `.tabs`, `.tab`, `.chip-gold`, `.meta-tag*`, `.brand-dots`, `.brand-skeleton`.
-8. أزرار `website-primary/purple/vanilla`.
-9. محوّلات الألوان الثابتة: `[class~='text-[#1C2A39]']`, `[class~='bg-[#EDF5FB]']`, ... (لا تحذفها؛ هي ما يجعل الألوان
-   المكتوبة hex تتبع الثيم). إن أضفت hex جديدًا مؤثرًا في الواجهة أضف له محوّلًا.
-10. animate helpers: `.season-twinkle`, `.season-float`, `.season-sway`, `.season-pulse`.
+المبدأ: **Tailwind أولًا، وCSS قليل فقط لما لا تستطيعه utilities**.
+- `app/globals.css` (~233 سطر) للأساسيات فقط: imports، `@theme` (ألوان العلامة + `--shadow-card/lift` + `--ease-out-quart` +
+  `--animate-*`)، tokens الخاصة بـ shadcn، `@layer base`، `::selection`/focus، keyframes `skeleton-shimmer`/`intro-failsafe`،
+  وثلاث utilities مشتركة لخلفيات زخرفية (`brand-grid`, `brand-dots`, `hero-grain`)، وكلاسات runtime التي يولّدها
+  `home-motion.tsx` (`word-mask`, `word-inner`, `cursor-dot`, `cursor-ring`) وقاعدة `prefers-reduced-motion`.
+- **لا تضف قواعد مكوّنات إلى `globals.css`**: انسخ التنسيق utilities داخل TSX. استخدم `shadow-card`, `shadow-lift`,
+  `ease-out-quart`, `font-display` بدل `shadow-[var(--shadow-card)]` أو `font-mono` للعناوين.
+- احتفظ بأسماء الكلاسات التي يبحث عنها `home-motion.tsx` أو `seasonal-themes.css`: `hero-bg`, `hero-word-gold`, `intro-panel`,
+  `intro-mark`, `intro-line`, `hero-frame-scroll`, `section-head`, `features-pin`, `feature-card`, `hx-marquee-track`, `tabs-chip`,
+  `sc-card`, `foot-word`, `seasonal-foot-word`, `lf-scene`, `lf-line`, `lf-lead`, `lf-key`, `lf-halo`, `lf-ground-night`, `lf-night-fill`.
+- `app/seasonal-themes.css` (~208 سطر) يحوي فقط:
+  - خلفية الصفحة والهيدر والفوتر وتدرجات hero/intro ومشهد الخاتمة + `@keyframes season-*`.
+1. Tokens لكل ثيم: `--color-brand-navy/blue/gold/paper/mist` + `--season-deep`, `--season-bright`, `--season-glow`,
+   `--season-border`, `--season-body-wash`, `--season-body-wash-2`, `--season-pattern`, `--season-pattern-size`.
+  - خلفية الصفحة (توهجات + نمط SVG)، هيدر `site-header-shell`، فوتر `site-footer`، و`.hero-word-gold`.
+  - تدرجات كبيرة فقط: `.hero-bg` + `::before` (النمط) و`.intro-panel`.
+  - مشهد الخاتمة (`.lf-ground-night`, `.lf-night-fill`, `.lf-halo`, `.lf-key`).
+  - `@keyframes` للزخارف فقط: `season-twinkle/float/sway/pulse` (تُستخدم عبر utilities `animate-twinkle`, `animate-float`,
+    `animate-sway`, `animate-soft-pulse` المعرّفة في `@theme` داخل `globals.css`).
+
+كل شيء آخر يتبع الثيم تلقائيًا بدون قواعد موسمية:
+- استخدم utilities الألوان `*-brand-navy/blue/gold/paper/mist` (لا hex مثل `text-[#1C2A39]` — أزلنا المحوّلات).
+- اللوحات الداكنة (بطاقة board، لوحة support، upload-cta، بطاقة «من نحن») تُنسّق utilities داخل TSX عبر
+  `var(--color-brand-*)` و`var(--season-deep/glow, fallback)`.
+- `brand-dots`/`brand-grid`/`hero-grain` utilities في `globals.css` تستخدم متغيرات العلامة.
+- `BrandBox` variants وأزرار `website-*` في `packages/ui` تستخدم utilities العلامة (`from-brand-blue`, `to-brand-gold`, ...).
+- الزخارف المتحركة تستخدم `animate-*` + `motion-reduce:animate-none` (لا helper classes).
+- البطاقات البيضاء تبقى بيضاء في الثيمات (لا نلوّنها بقواعد).
 
 مكونات الزخرفة والرسائل:
 - `components/seasonal-overlay.tsx`: طبقة `fixed z-0` خلف المحتوى (`<main>` و`<footer>` بـ `relative z-10`) مع زخارف كل ثيم:
@@ -147,7 +161,7 @@ body-wash-2/pattern/pattern-size`. القواعد (غير موزعة في layers
 - **قالب الرسائل الرسمية**: «رمضان مبارك — تقبل الله صيامكم وقيامكم.» / «نسأل الله لكم التوفيق والنجاح في اختباراتكم.» /
   «عيد فطر مبارك — تقبل الله طاعتكم وصيامكم.» — جملة قصيرة، دعاء أو تهنئة رسمية، بلا نكات.
 - إضافة ثيم/مناسبة جديدة: `SeasonalTheme` + `resolveSeasonalTheme` + `themeLabel` → `SeasonalOccasion` والعناصر والدوال →
-  tokens/قواعد في `seasonal-themes.css` → فرع في `SeasonalOverlay` و`SeasonalHeroDecor` و`ICONS` في `SeasonalGreeting`.
+  block tokens في `seasonal-themes.css` → فرع في `SeasonalOverlay` و`SeasonalHeroDecor` و`ICONS` في `SeasonalGreeting`.
 - `docs/seasonal-marketing-copy.md` مكتبة عبارات تسويقية رسمية (غير مربوطة بالكود حاليًا).
 
 ## 8. حالة الميزات

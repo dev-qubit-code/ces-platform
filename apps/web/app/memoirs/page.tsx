@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 const page = () => {
   return (
-    <div className='custom-container'>
+    <div className='xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-24'>
       <BannerSection />
       <MemoirsClient />
       <BrandBox variant='black' className='relative overflow-hidden p-6 sm:p-8 flex flex-col md:flex-row gap-5 items-start md:items-center justify-between rounded-3xl'>

@@ -23,7 +23,7 @@ const Footer = () => {
   return (
     <footer className='site-footer relative z-10 flex min-h-[100svh] flex-col overflow-hidden bg-brand-navy text-white/70'>
       <div className='hero-grain pointer-events-none absolute inset-0 opacity-10' aria-hidden='true' />
-      <div className='wrap-wide relative flex flex-1 flex-col pt-[clamp(64px,7vw,112px)]'>
+      <div className='relative mx-auto flex w-[min(1080px,100%-30px)] flex-1 flex-col pt-[clamp(64px,7vw,112px)]'>
         <div className='grid gap-x-[clamp(48px,7.5vw,112px)] gap-y-10 md:grid-cols-[minmax(0,1fr)_max-content_max-content]'>
           <div>
             <Image src={CESLogo} alt='شعار جمعية هندسة الحاسوب' width={40} height={40} className='size-10 rounded-xl bg-white object-contain p-1' />
@@ -33,7 +33,10 @@ const Footer = () => {
             <p className='mb-[22px] mt-3 max-w-md text-base leading-[1.5] text-white/55'>
               اختبارات وملازم يرفعها طلاب قسم هندسة الحاسوب في جامعة حضرموت، ويراجعها فريق الجمعية قبل النشر.
             </p>
-            <Link href='/tests' className='install-box max-w-sm border-transparent! bg-brand-paper! text-brand-navy!'>
+            <Link
+              href='/tests'
+              className='flex min-h-[52px] w-full max-w-sm items-center justify-between gap-3.5 rounded-[11px] border border-transparent bg-brand-paper py-2 pe-1.5 ps-[18px] text-white transition-[border-color,transform] duration-[120ms] ease-out-quart hover:border-white/25 active:translate-y-px active:scale-[0.985]'
+            >
               <span dir='ltr' className='truncate font-mono text-sm text-brand-navy'>
                 <span className='text-brand-gold'>$</span> ces exams --search
               </span>

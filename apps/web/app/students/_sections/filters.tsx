@@ -67,7 +67,7 @@ const Filters = ({searchParams, update}: FiltersProps) => {
   if (!isMounted) return null;
 
   return (
-    <section aria-label='تصفية حسب التقنية' className='my-6 rounded-2xl border border-brand-navy/10 bg-white/70 p-3 shadow-[var(--shadow-card)] backdrop-blur-sm sm:p-4'>
+    <section aria-label='تصفية حسب التقنية' className='my-6 rounded-2xl border border-brand-navy/10 bg-white/70 p-3 shadow-card backdrop-blur-sm sm:p-4'>
       <div className='mb-3 flex flex-wrap items-center justify-between gap-2'>
         <div className='flex items-center gap-2 text-brand-navy'>
           <span className='grid size-8 place-items-center rounded-lg bg-brand-paper text-brand-blue'>

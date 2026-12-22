@@ -37,19 +37,25 @@ const faqJsonLd = {
 
 const FaqSection = () => {
   return (
-    <section className='hp-section' aria-labelledby='faq-title'>
+    <section className='relative pt-[104px] sm:pt-[144px]' aria-labelledby='faq-title'>
       <script type='application/ld+json' dangerouslySetInnerHTML={{__html: JSON.stringify(faqJsonLd)}} />
-      <div className='wrap'>
-        <div className='section-head' data-enter>
-          <h2 id='faq-title' dangerouslySetInnerHTML={{__html: 'أسئلة شائعة'}} />
-          <p>أجوبة سريعة لأكثر الأسئلة تكراراً عن المنصة والمحتوى والرفع.</p>
+      <div className='mx-auto w-[min(880px,100%-32px)]'>
+        <div className='section-head mx-auto mb-10 max-w-[720px] text-center' data-enter>
+          <h2
+            id='faq-title'
+            className='font-display text-[clamp(30px,3.8vw,44px)] font-semibold leading-[1.2] tracking-[-0.02em] text-balance text-brand-navy'
+            dangerouslySetInnerHTML={{__html: 'أسئلة شائعة'}}
+          />
+          <p className='mx-auto mt-4 max-w-[34rem] text-[17px] leading-[1.55] text-pretty text-brand-navy/62'>
+            أجوبة سريعة لأكثر الأسئلة تكراراً عن المنصة والمحتوى والرفع.
+          </p>
         </div>
 
         <div className='grid grid-cols-1 gap-3 md:grid-cols-2' data-enter data-enter-i='1'>
           {faqs.map((item, index) => (
             <article
               key={item.q}
-              className='faq-card group relative flex flex-col overflow-hidden rounded-[22px] bg-white p-6'
+              className='group relative flex flex-col overflow-hidden rounded-[22px] bg-white p-6 shadow-card transition-[transform,box-shadow] duration-[350ms] ease-out-quart hover:-translate-y-0.5 hover:shadow-lift'
               data-enter
               data-enter-i={Math.min(index + 2, 6)}
             >

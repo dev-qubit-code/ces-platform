@@ -80,7 +80,7 @@ async function NewsDetails({newsId}: {newsId: string}) {
   };
 
   return (
-    <div className='custom-container mx-auto py-6 sm:py-10' dir='rtl'>
+    <div className='xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-24 mx-auto py-6 sm:py-10' dir='rtl'>
       <script type='application/ld+json' dangerouslySetInnerHTML={{__html: JSON.stringify(articleJsonLd)}} />
       <div className='mb-6'>
         <Link href='/news' className={cn(buttonVariants({variant: 'website-white'}), 'flex w-fit items-center gap-2 font-bold')}>
@@ -108,7 +108,7 @@ export default async function NewsDetailsPage({params}: {params: Promise<{newsId
   const {newsId} = await params;
 
   return (
-    <Suspense fallback={<div className='custom-container py-10 text-center'>جاري تحميل الخبر...</div>}>
+    <Suspense fallback={<div className='xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-24 py-10 text-center'>جاري تحميل الخبر...</div>}>
       <NewsDetails newsId={newsId} />
     </Suspense>
   );

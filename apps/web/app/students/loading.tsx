@@ -3,7 +3,7 @@ import {BannerSkeleton, Skeleton} from '@/components/skeleton';
 
 export default function Loading() {
   return (
-    <div className='custom-container' aria-busy='true'>
+    <div className='xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-24' aria-busy='true'>
       <BannerSkeleton />
       <div className='-mx-3 my-5 flex flex-nowrap gap-2 overflow-hidden px-3 pb-2 md:mx-0 md:flex-wrap md:px-0 md:pb-0'>
         {Array.from({length: 6}).map((_, index) => (

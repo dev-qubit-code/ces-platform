@@ -65,7 +65,7 @@ function UploadContent() {
   };
 
   return (
-    <div className='custom-container space-y-6 sm:space-y-10 py-6 sm:py-10'>
+    <div className='xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-24 space-y-6 sm:space-y-10 py-6 sm:py-10'>
       <BrandBox variant='light-green' className='relative flex min-h-75 w-full flex-col lg:flex-row gap-6 items-start lg:items-center justify-between overflow-hidden p-6 sm:p-8 lg:p-12'>
         <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />
         <div className='pointer-events-none absolute -top-20 -left-16 size-56 rounded-full bg-white/40 blur-3xl' />

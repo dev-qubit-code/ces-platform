@@ -107,18 +107,6 @@ html[data-theme]:not([data-theme='default']) .site-footer {
 }
 
 /* ---------- accent wordmarks ---------- */
-html[data-theme] .foot-word {
-  background-image: linear-gradient(180deg, #ffffff 22%, var(--color-brand-gold) 100%);
-}
-
-html[data-theme]:not([data-theme='default']) .foot-word.seasonal-foot-word {
-  height: 1.2em;
-  padding-bottom: 0.05em;
-  font-size: clamp(64px, 20vw, 300px);
-  line-height: 1.1;
-  letter-spacing: 0;
-}
-
 html[data-theme] .hero-word-gold {
   background: linear-gradient(180deg, color-mix(in srgb, var(--color-brand-gold) 62%, white) 10%, var(--color-brand-gold) 92%);
   -webkit-background-clip: text;
@@ -150,13 +138,6 @@ html[data-theme]:not([data-theme='default']) .hero-bg::before {
   background-size: var(--season-pattern-size);
   -webkit-mask-image: linear-gradient(180deg, black 0%, black 40%, transparent 72%);
   mask-image: linear-gradient(180deg, black 0%, black 40%, transparent 72%);
-}
-
-html[data-theme]:not([data-theme='default']) .page-hero {
-  background:
-    var(--season-pattern) 0 0 / var(--season-pattern-size),
-    radial-gradient(60% 80% at 85% 20%, var(--season-glow), transparent 70%),
-    linear-gradient(180deg, var(--season-deep) 0%, var(--color-brand-navy) 48%, var(--color-brand-blue) 128%);
 }
 
 html[data-theme]:not([data-theme='default']) .intro-panel {

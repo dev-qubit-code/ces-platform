@@ -38,7 +38,7 @@
 apps/web/
 ├── app/
 │   ├── layout.tsx                 # RTL + الخطوط + SEO + Header/Footer + SeasonalThemeProvider + SeasonalOverlay
-│   ├── globals.css                # Tailwind + متغيرات عامة + أنماط الصفحات
+│   ├── globals.css                # Tailwind + tokens + أساسيات فقط (~233 سطر)
 │   ├── seasonal-themes.css        # نظام الثيمات الموسمية (جديد)
 │   ├── page.tsx                   # الرئيسية
 │   ├── _sections/                 # أقسام الرئيسية (hero, marquee, board, features, ...)
@@ -241,26 +241,30 @@ type TPaginationResponse<T> = {
 Tokens على `html[data-theme='<theme>']` في `app/seasonal-themes.css`:
 
 - ألوان العلامة: `--color-brand-navy/blue/gold/paper/mist` (تتغير كلها، فتتبعها كل utilities وشارات Tailwind).
-- متغيرات الموسم: `--season-deep`, `--season-bright`, `--season-glow`, `--season-border`, `--season-surface`,
-  `--season-shadow`, `--season-body-wash`, `--season-body-wash-2`, `--season-pattern` (نمط SVG)، `--season-pattern-size`.
+- متغيرات الموسم: `--season-deep`, `--season-bright`, `--season-glow`, `--season-border`, `--season-body-wash`,
+  `--season-body-wash-2`, `--season-pattern` (نمط SVG)، `--season-pattern-size`.
 
-تغييرات جذرية يطبقها `seasonal-themes.css` على كل الثيمات غير `default`:
+مبدأ التصميم: **Tailwind أولًا**. `globals.css` (~233 سطر) للأساسيات فقط (imports، `@theme`، tokens، base، keyframes،
+كلاسات runtime، و utilities خلفيات `brand-grid`/`brand-dots`/`hero-grain`)، وكل تنسيق المكونات utilities في TSX.
+`seasonal-themes.css` (~208 سطر) قصير ومقصود ولا يحوي إلا:
 
-1. **خلفية الصفحة**: لون الورق + توهجات علوية/سفلية + نمط هندسي/نجوم/سطور مثبت (fixed) خلف كل الصفحات.
-2. **Header**: تدرج داكن بلون الموسم + إطار ذهبي + ظل متوهج + خلفية قائمة الجوال.
-3. **Footer**: تدرج ونمط الموسم + عنوان رئيسي رسمي (`SeasonalFooterHeadline`) + كلمة زخرفية للمناسبة (`SeasonalFooterWord`:
-   رمضان / العيد / الأضحى / اختبارات / عام، والافتراضي CES) + تدرج ذهبي للكلمة.
-4. **Hero الرئيسية**: تدرج عميق بلون الموسم + نمط علوي + زخارف (هلال وفوانيس ونجوم/قصاصات/ألعاب نارية/كتب).
-5. **Page hero** و**ستارة الدخول (intro-curtain)** و**route veil**: تدرجات بلون الموسم مع النمط.
-6. **الشريط المتحرك (marquee)** واللوحات الداكنة (`board-lead`, `support-panel`, `upload-cta`, `tc`, `dark-cta`):
-   تدرج الموسم + النمط + توهج.
-7. **BrandBox**: كل الأنواع (default/light/dark/vanilla/ice-cream/...) تتلون بألوان الموسم.
-8. **البطاقات والأسطح**: `.surface`, `.ex-prompt`, `.faq-card`, `.upload-type`, `.sc-card`, `.feature-card`,
-   `.board-cell`, `.filter-panel`, `.empty-state` وخلفيات `.item-art` و`.feature-art` و`.tabs`.
-9. **الأزرار والرقائق**: أزرار `website-primary/purple/vanilla`، `chip-gold`، `meta-tag`، `brand-dots`، `brand-skeleton`.
-10. **محوّلات الألوان الثابتة**: قواعد بـ `[class~='text-[#1C2A39]']` ونظيراتها تحوّل الألوان المكتوبة مباشرة
-    في Tailwind إلى متغيرات الثيم.
-11. **التحريك الزخرفي**: `season-twinkle`, `season-float`, `season-sway`, `season-pulse` (تحترم تقليل الحركة).
+1. **خلفية الصفحة**: لون الورق + توهجات علوية/سفلية + نمط هندسي/نجوم/سطور خلف كل الصفحات.
+2. **Header** (`site-header-shell`) و**Footer** (`site-footer`) + عنوان رئيسي رسمي (`SeasonalFooterHeadline`) + كلمة زخرفية
+   (`SeasonalFooterWord`: رمضان / العيد / الأضحى / اختبارات / عام، والافتراضي CES) + تدرج ذهبي للكلمة.
+3. **Hero الرئيسية** و**ستارة الدخول**: تدرجات كبيرة بلون الموسم + النمط + زخارف
+   (هلال وفوانيس ونجوم/قصاصات/ألعاب نارية/كتب).
+4. **مشهد الخاتمة «جرّب البحث الآن»**: أرضية الليل والهالة ولون النص تتبع الثيم.
+5. **Keyframes** فقط: `season-twinkle/float/sway/pulse` تُستخدم عبر utilities `animate-twinkle`, `animate-float`, `animate-sway`,
+   `animate-soft-pulse` (معرّفة في `@theme` داخل `globals.css`) مع `motion-reduce:animate-none`.
+
+أشياء تتبع الثيم تلقائيًا بدون قواعد موسمية:
+
+- كل utilities الألوان `*-brand-*` (الأزرار، الرقائق، الحدود، الخلفيات).
+- اللوحات الداكنة (بطاقة board، لوحة support، upload-cta، بطاقة «من نحن») والشريط المتحرك (bg=`brand-navy`)
+  عبر utilities في TSX تستخدم `var(--color-brand-*)` و`var(--season-deep/glow, fallback)`.
+- `brand-dots`, `brand-grid`, `hero-grain` عبر utilities في `globals.css` تستخدم متغيرات العلامة.
+- `BrandBox` variants وأزرار `website-*` في `packages/ui` عبر utilities العلامة (`from-brand-blue`, `to-brand-gold`, ...).
+- البطاقات البيضاء تبقى بيضاء (بدون تلوين موسمي).
 
 مكونات العرض:
 
@@ -294,7 +298,7 @@ Tokens على `html[data-theme='<theme>']` في `app/seasonal-themes.css`:
 
 - نص جديد: أضف عنصرًا في مصفوفة المناسبة بالسياقات المناسبة، بنبرة رسمية.
 - ثيم/مناسبة جديدة: أضف القيمة في `SeasonalTheme` و`resolveSeasonalTheme` و`themeLabel`، ثم أضف
-  `SeasonalOccasion` والعناصر والدوال في `seasonal-content.ts`، ثم block tokens + قواعد في `seasonal-themes.css`،
+  `SeasonalOccasion` والعناصر والدوال في `seasonal-content.ts`، ثم block tokens في `seasonal-themes.css`،
   ثم فرعًا في `SeasonalOverlay` و`SeasonalHeroDecor` و`ICONS` في `SeasonalGreeting`.
 - لا تعدّل `lib/seasonal-theme.ts` بدون تحديث هذا الملف و`AGENTS.md`.
 

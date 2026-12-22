@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 const page = () => {
   return (
-    <div className='custom-container'>
+    <div className='xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-24'>
       <BannerSection />
       <TestsClient />
     </div>

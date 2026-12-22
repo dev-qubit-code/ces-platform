@@ -101,7 +101,7 @@ const listOfDevelopers: IDeveloper[] = [
 ];
 const page = () => {
   return (
-    <div className='custom-container'>
+    <div className='xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-24'>
       <BannerSection />
       <div className='flex flex-wrap items-center gap-5 mt-10'>
         {boxes.map((box, index) => (

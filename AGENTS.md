@@ -38,8 +38,11 @@ Monorepo (pnpm + Turborepo) لمنصة جمعية هندسة الحاسوب — 
   - الحركة: GSAP + Lenis فقط؛ **ممنوع Framer Motion** و**ممنوع تعديل `apps/web/app/_components/home-motion.tsx`**.
   - `components/select.tsx` قائمة قابلة للبحث تُستخدم في كل الويب؛ `BrandBox` له variants و`data-brand-box`.
   - الثيم الموسمي: كشف هجري (أم القرى) + نوافذ ميلادية في `lib/seasonal-theme.ts`، يُفعّل على `html[data-theme]`
-    من العميل (`SeasonalThemeProvider`)، وتُطبّق التغييرات في `app/seasonal-themes.css` (ألوان، خلفيات، header/footer،
-    hero/بنرات، بطاقات، أزرار، أنماط) مع `SeasonalOverlay` و`SeasonalHeroDecor` و`SeasonalGreeting` و`SeasonalFooter*`.
+    من العميل (`SeasonalThemeProvider`). **Tailwind أولًا**: `app/globals.css` للأساسيات فقط (~230 سطر: imports، `@theme`، tokens، base، keyframes،
+    وكلاسات runtime التي يولّدها GSAP)، و`app/seasonal-themes.css` قصير (~208 سطر: tokens لكل ثيم + خلفية الصفحة والهيدر
+    والفوتر وتدرجات hero/intro ومشهد الخاتمة + keyframes فقط). كل تنسيق المكونات والأقسام utilities داخل TSX، والثيم يتبع
+    تلقائيًا عبر `*-brand-*` و`var(--season-*)` في utility classes.
+    مع `SeasonalOverlay` و`SeasonalHeroDecor` و`SeasonalGreeting` و`SeasonalFooter*` (زخارفها بـ `animate-twinkle/float/sway/soft-pulse`).
   - الرسائل الموسمية في `lib/seasonal-content.ts`: **نبرة رسمية بالفصحى فقط** (لا كلام فكاهي/ساخر)، اختيار حتمي
     حسب التاريخ/السياق. المكتبة التسويقية في `docs/seasonal-marketing-copy.md` (رسمية، غير مربوطة بالكود).
   - الملازم: فلترة `Status=3` + مادة/دكتور/سنة/ترتيب وباجينيشن من الخادم (في `lib/api/notes/api.ts`).

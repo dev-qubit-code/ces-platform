@@ -43,7 +43,7 @@ export default function SeasonalBanner() {
       className='relative z-40 w-full mt-16 border-b-2 border-brand-gold/40 text-white shadow-lg'
       style={{background: info.gradient}}
     >
-      <div className='custom-container flex items-center justify-center gap-3 py-3 text-base font-bold'>
+      <div className='xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-24 flex items-center justify-center gap-3 py-3 text-base font-bold'>
         <span className='inline-flex items-center gap-2 text-brand-gold'>
           {info.icon}
         </span>

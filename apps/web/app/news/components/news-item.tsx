@@ -44,7 +44,7 @@ function NewsItem({id, title, thumbnailUrl, description, date}: INews) {
       href={`/news/${id}`}
       className='group block h-full rounded-[24px] outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2'
     >
-      <article className='surface flex h-full w-full flex-col p-2.5 transition-shadow duration-200 group-hover:shadow-[var(--shadow-lift)]'>
+      <article className='rounded-3xl bg-white shadow-card flex h-full w-full flex-col p-2.5 transition-shadow duration-200 group-hover:shadow-lift'>
         <div className='relative flex h-44 items-center justify-center overflow-hidden rounded-[18px] bg-brand-paper'>
           <Image
             src={thumbnailUrl || PaperBg}

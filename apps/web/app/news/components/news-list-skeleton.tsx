@@ -6,7 +6,7 @@ interface NewsSkeletonProps {
 
 function NewsItemSkeleton() {
   return (
-    <div className='flex h-full w-full flex-col rounded-3xl border border-brand-navy/5 bg-white p-3 shadow-[var(--shadow-card)]'>
+    <div className='flex h-full w-full flex-col rounded-3xl border border-brand-navy/5 bg-white p-3 shadow-card'>
       <Skeleton className='h-40 w-full rounded-xl' />
       <div className='flex flex-1 flex-col p-3'>
         <Skeleton className='mb-2 h-6 w-4/5' />

@@ -5,8 +5,21 @@ type SkeletonProps = React.ComponentProps<'div'> & {
   tone?: 'light' | 'dark';
 };
 
+const skeletonTone = {
+  light:
+    'bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-brand-navy)_8%,transparent)_25%,color-mix(in_srgb,var(--color-brand-blue)_16%,transparent)_37%,color-mix(in_srgb,var(--color-brand-navy)_8%,transparent)_63%)]',
+  dark: 'bg-[linear-gradient(90deg,rgba(255,255,255,0.07)_25%,rgba(255,255,255,0.17)_37%,rgba(255,255,255,0.07)_63%)]'
+};
+
 export function Skeleton({className, tone = 'light', ...props}: SkeletonProps) {
-  return <div data-slot='skeleton' aria-hidden='true' className={cn(tone === 'dark' ? 'brand-skeleton-dark' : 'brand-skeleton', 'rounded-md', className)} {...props} />;
+  return (
+    <div
+      data-slot='skeleton'
+      aria-hidden='true'
+      className={cn(skeletonTone[tone], 'animate-[skeleton-shimmer_1.6s_ease_infinite] rounded-md bg-[size:400%_100%]', className)}
+      {...props}
+    />
+  );
 }
 
 export function BannerSkeleton({className, search = false}: {className?: string; search?: boolean}) {
@@ -26,7 +39,7 @@ export function BannerSkeleton({className, search = false}: {className?: string;
 
 export function FilterPanelSkeleton({rows = 3}: {rows?: number}) {
   return (
-    <div className='w-full space-y-4 rounded-2xl border border-brand-navy/5 bg-white p-5 shadow-[var(--shadow-card)] lg:max-w-80'>
+    <div className='w-full space-y-4 rounded-2xl border border-brand-navy/5 bg-white p-5 shadow-card lg:max-w-80'>
       <div className='mb-4 flex items-center justify-between'>
         <Skeleton className='h-7 w-20' />
         <Skeleton className='h-5 w-14' />
@@ -47,7 +60,7 @@ export function FilterPanelSkeleton({rows = 3}: {rows?: number}) {
 
 export function PaginationSkeleton() {
   return (
-    <div className='mt-6 flex w-full flex-wrap items-center justify-between gap-4 rounded-2xl bg-white px-4 py-4 shadow-[var(--shadow-card)]'>
+    <div className='mt-6 flex w-full flex-wrap items-center justify-between gap-4 rounded-2xl bg-white px-4 py-4 shadow-card'>
       <Skeleton className='h-5 w-24' />
       <div className='flex items-center gap-3'>
         <Skeleton className='h-9 w-24 rounded-xl' />

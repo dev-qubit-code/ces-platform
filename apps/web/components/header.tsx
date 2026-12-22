@@ -83,7 +83,7 @@ const Header = () => {
         {menuOpen && (
           <nav
             aria-label='قائمة الجوال'
-            className='site-mobile-menu absolute inset-x-0 top-full mt-2 rounded-2xl border border-brand-navy/10 bg-white p-2 shadow-[var(--shadow-lift)] lg:hidden'
+            className='site-mobile-menu absolute inset-x-0 top-full mt-2 rounded-2xl border border-brand-navy/10 bg-white p-2 shadow-lift lg:hidden'
           >
             <ul className='flex flex-col'>
               {navItems.map(item => {

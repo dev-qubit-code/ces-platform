@@ -2,12 +2,12 @@ import {BannerSkeleton, Skeleton} from '@/components/skeleton';
 
 export default function Loading() {
   return (
-    <div className='custom-container' aria-busy='true'>
+    <div className='xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-24' aria-busy='true'>
       <BannerSkeleton />
 
       <div className='mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
         {Array.from({length: 3}).map((_, index) => (
-          <div key={index} className='space-y-3 rounded-2xl border border-brand-navy/5 bg-white p-6 shadow-[var(--shadow-card)]'>
+          <div key={index} className='space-y-3 rounded-2xl border border-brand-navy/5 bg-white p-6 shadow-card'>
             <Skeleton className='h-7 w-24' />
             <Skeleton className='h-4 w-full' />
             <Skeleton className='h-4 w-4/5' />
@@ -19,7 +19,7 @@ export default function Loading() {
         <Skeleton className='my-8 h-9 w-64 max-w-full rounded-xl sm:my-10' />
         <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4'>
           {Array.from({length: 4}).map((_, index) => (
-            <div key={index} className='space-y-4 rounded-3xl border border-brand-navy/5 bg-white p-6 shadow-[var(--shadow-card)]'>
+            <div key={index} className='space-y-4 rounded-3xl border border-brand-navy/5 bg-white p-6 shadow-card'>
               <Skeleton className='size-12 rounded-xl' />
               <Skeleton className='h-6 w-32' />
               <Skeleton className='h-4 w-full' />

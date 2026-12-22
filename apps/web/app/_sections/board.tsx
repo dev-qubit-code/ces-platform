@@ -44,11 +44,11 @@ const cells = [
 const Board = () => {
   const LeadIcon = lead.icon;
   return (
-    <section className='hp-section pt-14 sm:pt-16' aria-labelledby='board-label'>
-      <div className='wrap-board'>
+    <section className='relative pt-14 sm:pt-16' aria-labelledby='board-label'>
+      <div className='mx-auto w-[min(1200px,100%-32px)]'>
         <div className='flex items-center justify-center gap-3' data-enter>
-          <span className='hp-kicker'>
-            <span className='hp-kicker-dot' aria-hidden='true' />
+          <span className='inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-brand-navy/55'>
+            <span className='size-1.5 flex-none rotate-45 bg-brand-gold' aria-hidden='true' />
             ابدأ من هنا
           </span>
         </div>
@@ -56,10 +56,16 @@ const Board = () => {
         <div className='mt-5 grid gap-3' data-enter data-enter-i='1'>
           <Link
             href={lead.href}
-            className='board-lead group relative flex flex-col gap-6 overflow-hidden rounded-[28px] p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8 lg:p-10'
+            className='group relative flex flex-col gap-6 overflow-hidden rounded-[28px] bg-[radial-gradient(70%_90%_at_100%_0%,var(--season-glow,rgba(14,78,132,0.55)),transparent_70%),linear-gradient(135deg,var(--season-deep,#16222f)_0%,var(--color-brand-navy)_55%,var(--color-brand-blue)_125%)] p-6 shadow-[0_30px_70px_-34px_rgba(14,78,132,0.65),inset_0_1px_0_rgba(255,255,255,0.1)] sm:flex-row sm:items-end sm:justify-between sm:p-8 lg:p-10'
           >
-            <div className='board-lead-grid pointer-events-none absolute inset-0' aria-hidden='true' />
-            <span className='board-lead-glow pointer-events-none absolute -bottom-24 -left-16 size-72 rounded-full' aria-hidden='true' />
+            <div
+              className='pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(85%_95%_at_25%_15%,black_10%,transparent_85%)]'
+              aria-hidden='true'
+            />
+            <span
+              className='pointer-events-none absolute -bottom-24 -left-16 size-72 rounded-full bg-[radial-gradient(closest-side,rgba(212,167,44,0.3),transparent_75%)]'
+              aria-hidden='true'
+            />
             <div className='relative max-w-[640px]'>
               <span className='flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-white/45' dir='ltr'>
                 <span className='text-brand-gold'>01</span> / ARCHIVE
@@ -86,7 +92,7 @@ const Board = () => {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className='board-cell group flex flex-col rounded-[22px] p-5'
+                  className='group flex flex-col rounded-[22px] bg-white p-5 shadow-[0_0_0_1px_rgba(28,42,57,0.06),0_1px_2px_rgba(28,42,57,0.04)] transition-[transform,box-shadow] duration-[350ms] ease-out-quart hover:-translate-y-[3px] hover:shadow-[0_0_0_1px_rgba(14,78,132,0.12),0_22px_40px_-26px_rgba(14,78,132,0.5)]'
                 >
                   <span className='flex items-start justify-between gap-3'>
                     <span className='grid size-10 place-items-center rounded-xl bg-brand-navy text-brand-gold transition-colors duration-300 group-hover:bg-brand-blue'>
@@ -98,22 +104,26 @@ const Board = () => {
                   </span>
                   <span className='mt-4 text-[15.5px] font-semibold text-brand-navy'>{item.title}</span>
                   <span className='mt-1 block text-sm leading-[1.5] text-brand-navy/55'>{item.description}</span>
-                  <span className='board-cell-line mt-4 block h-px w-full' aria-hidden='true' />
+                  <span
+                    className='mt-4 block h-px w-full bg-[linear-gradient(90deg,rgba(28,42,57,0.1),transparent)] transition-[background] duration-[350ms] ease-out-quart group-hover:bg-[linear-gradient(90deg,var(--color-brand-gold),transparent)]'
+                    aria-hidden='true'
+                  />
                 </Link>
               );
             })}
           </div>
         </div>
 
-        <div className='hang' data-enter data-enter-i='2'>
-          <Link href='/report'>
-            كل المحتوى يراجعه فريق الجمعية · <b>أرسل بلاغاً</b>
+        <div className='relative -mt-[31px] flex justify-center' data-enter data-enter-i='2'>
+          <Link
+            href='/report'
+            className='inline-flex min-h-11 items-center gap-1.5 rounded-b-xl bg-white px-5 text-sm text-brand-navy/62 shadow-card transition-colors duration-150 ease-out-quart hover:text-brand-navy'
+          >
+            كل المحتوى يراجعه فريق الجمعية · <b className='font-semibold text-brand-navy'>أرسل بلاغاً</b>
           </Link>
         </div>
 
-        <p className='mt-3.5 text-center text-sm leading-[1.45] text-brand-navy/55'>
-          لقيت خطأ أو ملف ناقص؟ الفريق يتابع البلاغ من لوحة التحكم.
-        </p>
+        <p className='mt-3.5 text-center text-sm leading-[1.45] text-brand-navy/55'>لقيت خطأ أو ملف ناقص؟ الفريق يتابع البلاغ من لوحة التحكم.</p>
       </div>
     </section>
   );

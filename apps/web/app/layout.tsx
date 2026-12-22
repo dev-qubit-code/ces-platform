@@ -134,7 +134,7 @@ export default function RootLayout({children}: LayoutProps<'/'>) {
     <html lang='ar' dir='rtl' className={cn('h-full', 'antialiased', sans.variable, mono.variable, 'font-sans')}>
       <body className='min-h-full flex flex-col bg-brand-paper'>
         <script type='application/ld+json' dangerouslySetInnerHTML={{__html: JSON.stringify(organizationJsonLd)}} />
-        <a href='#main' className='skip-link'>
+        <a href='#main' className='fixed start-2 top-2 z-[100] -translate-y-[200%] rounded-[10px] bg-white px-4 py-2.5 text-sm font-semibold text-brand-navy shadow-lift transition-transform duration-150 ease-out-quart focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-brand-blue'>
           تجاوز إلى المحتوى
         </a>
         <SmoothScroll />

@@ -2,10 +2,10 @@ import {BannerSkeleton, Skeleton} from '@/components/skeleton';
 
 export default function Loading() {
   return (
-    <div className='custom-container' aria-busy='true'>
+    <div className='xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-24' aria-busy='true'>
       <BannerSkeleton />
       <div className='mt-10 flex flex-col items-stretch gap-5 lg:flex-row lg:items-start'>
-        <div className='flex-1 space-y-4 rounded-2xl border border-brand-navy/5 bg-white p-4 shadow-[var(--shadow-card)] sm:p-7'>
+        <div className='flex-1 space-y-4 rounded-2xl border border-brand-navy/5 bg-white p-4 shadow-card sm:p-7'>
           <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5'>
             <Skeleton className='h-13.5 rounded-2xl' />
             <Skeleton className='h-13.5 rounded-2xl' />

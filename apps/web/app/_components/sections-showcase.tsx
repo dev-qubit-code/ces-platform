@@ -36,6 +36,8 @@ const mockProjects = [
   {title: 'لوحة تحكم للمكتبة', tags: ['React', 'API'], initials: 'ط'}
 ];
 
+const scCard = 'sc-card transition-[transform,box-shadow] duration-300 ease-out-quart hover:-translate-y-0.5 hover:shadow-lift';
+
 const typeTone: Record<string, string> = {
   نهائي: 'bg-brand-navy text-white',
   نصفي: 'bg-brand-blue/10 text-brand-blue',
@@ -75,14 +77,14 @@ function WindowNav({active}: {active: TabId}) {
 function SearchRow() {
   return (
     <div className='flex flex-wrap items-center justify-between gap-2.5 px-4 pb-1 sm:px-6'>
-      <span className='inline-flex h-9 min-w-0 flex-1 items-center gap-2 rounded-xl bg-white px-3 text-[12px] text-brand-navy/40 shadow-[var(--shadow-card)] sm:max-w-64'>
+      <span className='inline-flex h-9 min-w-0 flex-1 items-center gap-2 rounded-xl bg-white px-3 text-[12px] text-brand-navy/40 shadow-card sm:max-w-64'>
         <IconSearch size={14} className='shrink-0 text-brand-navy/45' aria-hidden='true' />
         ابحث باسم المادة...
       </span>
       <div className='flex items-center gap-1.5'>
         <span className='rounded-full bg-brand-navy px-3 py-1.5 text-[11px] font-semibold text-white'>كل السنوات</span>
-        <span className='rounded-full bg-white px-3 py-1.5 text-[11px] font-medium text-brand-navy/60 shadow-[var(--shadow-card)]'>نهائي</span>
-        <span className='hidden rounded-full bg-white px-3 py-1.5 text-[11px] font-medium text-brand-navy/60 shadow-[var(--shadow-card)] sm:inline'>نصفي</span>
+        <span className='rounded-full bg-white px-3 py-1.5 text-[11px] font-medium text-brand-navy/60 shadow-card'>نهائي</span>
+        <span className='hidden rounded-full bg-white px-3 py-1.5 text-[11px] font-medium text-brand-navy/60 shadow-card sm:inline'>نصفي</span>
       </div>
     </div>
   );
@@ -98,7 +100,7 @@ function TestsMock() {
           {mockExams.map(exam => (
             <article
               key={exam.title}
-              className='sc-card flex flex-col rounded-2xl bg-white p-3.5 shadow-[var(--shadow-card)]'
+              className={`${scCard} flex flex-col rounded-2xl bg-white p-3.5 shadow-card`}
             >
               <div className='flex items-start justify-between gap-2'>
                 <span className='grid size-8 place-items-center rounded-xl bg-brand-mist text-brand-blue'>
@@ -126,7 +128,7 @@ function MemoirsMock() {
         <SearchRow />
         <div className='grid min-h-0 flex-1 gap-2.5 sm:grid-cols-2 sm:gap-3'>
           {mockNotes.map(note => (
-            <article key={note.title} className='sc-card flex items-center gap-3 rounded-2xl bg-white p-3.5 shadow-[var(--shadow-card)]'>
+            <article key={note.title} className={`${scCard} flex items-center gap-3 rounded-2xl bg-white p-3.5 shadow-card`}>
               <span className='grid size-10 shrink-0 place-items-center rounded-xl bg-brand-gold/16 text-brand-navy'>
                 <IconBook2 size={17} aria-hidden='true' />
               </span>
@@ -153,7 +155,7 @@ function StudentsMock() {
         <SearchRow />
         <div className='grid min-h-0 flex-1 grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3'>
           {mockProjects.map(project => (
-            <article key={project.title} className='sc-card flex flex-col rounded-2xl bg-white p-3.5 shadow-[var(--shadow-card)]'>
+            <article key={project.title} className={`${scCard} flex flex-col rounded-2xl bg-white p-3.5 shadow-card`}>
               <span className='grid size-9 place-items-center rounded-full bg-brand-navy text-[12px] font-bold text-brand-gold'>{project.initials}</span>
               <span className='mt-2.5 text-[12.5px] font-semibold leading-5 text-brand-navy sm:text-[14px]'>{project.title}</span>
               <div className='mt-auto flex flex-wrap gap-1 pt-2'>
@@ -190,14 +192,14 @@ function UploadMock() {
             <span className='text-[11px] text-brand-navy/45'>JPG · PNG · PDF</span>
           </div>
           <div className='flex flex-col gap-2.5'>
-            <div className='rounded-2xl bg-white p-3.5 shadow-[var(--shadow-card)]'>
+            <div className='rounded-2xl bg-white p-3.5 shadow-card'>
               <span className='block text-[11px] text-brand-navy/45'>نوع المحتوى</span>
               <span className='mt-2 flex gap-1.5'>
                 <span className='rounded-full bg-brand-navy px-2.5 py-1 text-[10px] font-semibold text-white'>اختبار</span>
                 <span className='rounded-full bg-brand-mist px-2.5 py-1 text-[10px] font-medium text-brand-navy/60'>ملزمة</span>
               </span>
             </div>
-            <div className='rounded-2xl bg-white p-3.5 shadow-[var(--shadow-card)]'>
+            <div className='rounded-2xl bg-white p-3.5 shadow-card'>
               <span className='block text-[11px] text-brand-navy/45'>اسم المادة</span>
               <span className='mt-2 block rounded-lg bg-brand-paper px-2.5 py-2 text-[11px] text-brand-navy/60'>نظم التشغيل</span>
             </div>
@@ -268,8 +270,17 @@ export default function SectionsShowcase() {
 
   return (
     <div>
-      <div ref={tabsRef} role='tablist' aria-label='أقسام الموقع' className='tabs work-tabs relative mb-5'>
-        <span ref={chipRef} className='tabs-chip' aria-hidden='true' />
+      <div
+        ref={tabsRef}
+        role='tablist'
+        aria-label='أقسام الموقع'
+        className='relative isolate mx-auto mb-5 flex w-fit max-w-full gap-0.5 rounded-[13px] bg-white/50 p-1 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.55)]'
+      >
+        <span
+          ref={chipRef}
+          className='tabs-chip pointer-events-none absolute top-1 bottom-1 left-0 rounded-[9px] bg-white shadow-[0_0_0_1px_rgba(28,42,57,0.05),0_2px_6px_-2px_rgba(14,78,132,0.25)]'
+          aria-hidden='true'
+        />
         {tabItems.map(tab => (
           <button
             key={tab.id}
@@ -279,15 +290,15 @@ export default function SectionsShowcase() {
             aria-selected={active === tab.id}
             aria-controls={`showcase-${tab.id}`}
             onClick={() => select(tab.id)}
-            className='tab cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue'
+            className='relative z-[1] inline-flex h-[34px] cursor-pointer items-center justify-center rounded-[10px] px-3.5 text-sm font-medium whitespace-nowrap text-brand-navy/66 transition-colors duration-150 ease-out-quart hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue'
           >
             {tab.label}
           </button>
         ))}
       </div>
 
-      <div className='work-frame'>
-        <div className='work-stage h-[400px] sm:h-[480px] lg:h-[581px]'>
+      <div className='relative overflow-hidden rounded-[26px] bg-white/68 p-1.5 shadow-[0_0_0_1px_rgba(255,255,255,0.5),0_1px_2px_rgba(28,42,57,0.05),0_40px_90px_-40px_rgba(14,78,132,0.55)] backdrop-blur-[16px]'>
+        <div className='relative h-[400px] overflow-hidden rounded-[20px] bg-white shadow-[0_0_0_1px_rgba(28,42,57,0.06)] sm:h-[480px] lg:h-[581px]'>
           {tabItems.map(tab => (
             <div
               key={tab.id}

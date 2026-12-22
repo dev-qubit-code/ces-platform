@@ -2,11 +2,11 @@ import {Skeleton} from '@/components/skeleton';
 
 export default function Loading() {
   return (
-    <div className='custom-container mx-auto py-6 sm:py-10' aria-busy='true'>
+    <div className='xl:container xl:mx-auto px-3 md:px-5 lg:px-10 xl:px-25 pt-24 mx-auto py-6 sm:py-10' aria-busy='true'>
       <Skeleton className='mb-6 h-10 w-36 rounded-xl' />
       <Skeleton className='mb-6 h-56 w-full rounded-3xl sm:mb-8 sm:h-80 sm:rounded-[48px] lg:h-100' />
       <div className='grid grid-cols-1 gap-8 lg:grid-cols-3'>
-        <div className='space-y-5 rounded-[32px] border border-brand-navy/5 bg-white p-5 shadow-[var(--shadow-card)] sm:p-8 lg:col-span-2'>
+        <div className='space-y-5 rounded-[32px] border border-brand-navy/5 bg-white p-5 shadow-card sm:p-8 lg:col-span-2'>
           <div className='flex flex-wrap gap-3'>
             <Skeleton className='h-8 w-20 rounded-lg' />
             <Skeleton className='h-8 w-28 rounded-lg' />

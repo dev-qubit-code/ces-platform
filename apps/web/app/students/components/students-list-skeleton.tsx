@@ -6,7 +6,7 @@ interface StudentsSkeletonProps {
 
 function StudentItemSkeleton() {
   return (
-    <div className='flex h-full w-full flex-col rounded-3xl border border-brand-navy/5 bg-white p-3 shadow-[var(--shadow-card)]'>
+    <div className='flex h-full w-full flex-col rounded-3xl border border-brand-navy/5 bg-white p-3 shadow-card'>
       <Skeleton className='h-36 w-full rounded-xl' />
       <div className='flex flex-1 flex-col p-3'>
         <div className='flex items-start gap-3'>
