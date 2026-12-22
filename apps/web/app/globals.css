@@ -119,9 +119,10 @@
     color-scheme: light;
   }
 
+  /* No overflow-x on body: it makes body a scroll container and breaks
+     position: sticky (the closing "جرّب البحث الآن" scene). html clips instead. */
   body {
     @apply bg-background text-foreground;
-    overflow-x: hidden;
   }
 }
 

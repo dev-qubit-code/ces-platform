@@ -203,7 +203,8 @@ type TPaginationResponse<T> = {
 - الحركة: GSAP + Lenis فقط. **لا تعدّل `app/_components/home-motion.tsx`** (مسؤول عن حركة الرئيسية المثبتة).
   راعِ `prefers-reduced-motion` (معرفة في `globals.css`).
 - RTL: لا تضع `left/right` ثابتة عند الحاجة للاتجاه؛ استخدم `start/end` أو خصائص منطقية.
-- التمرير الأفقي للجوال: `overflow-x: hidden` على `html` و`body`.
+- التمرير الأفقي للجوال: `overflow-x: hidden` على `html` فقط. لا تضعه على `body` لأنه يحوّل `body` إلى حاوية تمرير
+  ويُعطّل `position: sticky` (مشهد «جرّب البحث الآن»).
 
 ---
 

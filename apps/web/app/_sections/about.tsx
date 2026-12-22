@@ -29,7 +29,7 @@ const AboutSection = () => {
     <section className='relative pt-[104px] sm:pt-[144px]' aria-labelledby='about-title'>
       <div className='mx-auto w-[min(1080px,100%-30px)]'>
         <div
-          className='relative isolate overflow-hidden rounded-[28px] bg-[radial-gradient(70%_60%_at_50%_100%,var(--season-glow,rgba(212,167,44,0.32)),transparent_70%),radial-gradient(40%_40%_at_85%_10%,rgba(76,159,211,0.16),transparent_70%),var(--season-deep,#101d2a)] px-14 pt-14 pb-0 text-white max-[760px]:rounded-[22px] max-[760px]:px-5 max-[760px]:pt-8'
+          className='relative isolate overflow-hidden rounded-[28px] bg-[var(--season-deep,#101d2a)] bg-[radial-gradient(70%_60%_at_50%_100%,var(--season-glow,rgba(212,167,44,0.32)),transparent_70%),radial-gradient(40%_40%_at_85%_10%,rgba(76,159,211,0.16),transparent_70%)] px-14 pt-14 pb-0 text-white max-[760px]:rounded-[22px] max-[760px]:px-5 max-[760px]:pt-8'
           data-enter
         >
           <div className='hero-grain pointer-events-none absolute inset-0 opacity-[0.15]' aria-hidden='true' />
