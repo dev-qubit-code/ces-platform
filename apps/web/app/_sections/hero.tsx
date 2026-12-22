@@ -103,7 +103,9 @@ const HeroSection = () => {
 
         <div className='relative px-4 pb-[210px] pt-[108px] md:pb-[300px] md:pt-[176px]' data-hero>
           <div className='mx-auto flex w-full max-w-[1377px] flex-col items-center text-center'>
-            <SeasonalGreeting />
+            <div data-hero-fade>
+              <SeasonalGreeting />
+            </div>
             <Link
               href='/about'
               data-hero-fade

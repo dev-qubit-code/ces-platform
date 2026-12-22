@@ -14,16 +14,15 @@ export interface ArticleApiResponse {
   description: string;
 }
 
-export interface CreateArticleApiRequest {
-  title: string;
-  date: string;
-  description: string;
+export interface ArticleApiParams {
+  Title: string;
+  Description: string;
+  Date: string;
 }
 
-export interface UpdateArticleApiRequest {
-  title: string;
-  date: string;
-  description: string;
+export interface ArticleApiRequest {
+  params: ArticleApiParams;
+  data: FormData;
 }
 
 export type ArticlesApiPageResponse = TPaginationResponse<ArticleApiResponse>;

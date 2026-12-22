@@ -6,7 +6,7 @@ const BannerSection = () => {
   return (
     <BrandBox variant='dark-blue' className='relative w-full min-h-80 flex flex-col md:flex-row gap-6 justify-between items-start md:items-center p-6 sm:p-8 lg:p-12 overflow-hidden'>
       <div className='brand-grid pointer-events-none absolute inset-0' />
-      <div className='pointer-events-none absolute -top-24 -left-16 size-64 rounded-full bg-[#D4A72C]/25 blur-3xl' />
+      <div className='pointer-events-none absolute -top-24 -left-16 size-64 rounded-full bg-brand-gold/25 blur-3xl' />
       <div className='relative space-y-4 sm:space-y-5 flex-2'>
         <SeasonalGreeting location='banner' />
         <span className='inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs sm:text-sm font-bold text-white/85 backdrop-blur-sm'>الرئيسية / عن الجمعية</span>

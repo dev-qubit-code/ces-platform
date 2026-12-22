@@ -1,193 +1,182 @@
-# Web Agent Guide
+# Web Agent Guide — apps/web
 
-هذه الوثيقة مرجع سريع لوكلاء الذكاء الاصطناعي والمطورين الذين يعملون داخل
-`apps/web`. راجعها قبل أي تعديل، وحدّثها عند إضافة ميزة أو تغيير نمط العمل.
+> مرجع سريع لوكلاء الذكاء الاصطناعي والمطورين داخل `apps/web` (موقع الطلاب).
+> التوثيق الكامل: [`docs/web.md`](../../docs/web.md). اقرأ هذا الملف قبل أي تعديل وحدّثه عند تغيير معماري.
 
-## نطاق التطبيق
+## 1. الهوية والنطاق
 
-`apps/web` هو **موقع الطلاب** في منصة CES (جمعية هندسة الحاسوب بجامعة حضرموت).
-الموقع عام: الطالب يتصفح الاختبارات والملازم والأخبار ودليل الطلاب، ويرسل
-البلاغات، ويرفع محتوى (اختبار / ملزمة / ملف أعمال). لا يوجد تسجيل دخول في
-الموقع؛ الإدارة كلها في `apps/dashboard`.
+- `apps/web` = **الموقع العام** لمنصة CES (جمعية هندسة الحاسوب — جامعة حضرموت). عربي بالكامل وRTL (`dir="rtl"`).
+- لا تسجيل دخول ولا إدارة هنا؛ لوحة التحكم في `apps/dashboard`.
+- الموقع يعرض **المعتمد فقط**: اختبارات وملازم بـ `Status = 3`.
+- صفحات ثابتة (Static Prerender) + جلب بيانات من العميل، مع Server fetching للرئيسية والصفحات التفصيلية.
 
-الواجهة عربية بالكامل وتعمل باتجاه RTL (`dir="rtl"` و`lang="ar"` في
-`app/layout.tsx`).
+## 2. التقنيات والقرارات المثبتة
 
-## التقنيات
+- Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4.
+- TanStack Query + Axios + `sonner` + `zod`/`react-hook-form` + `@tabler/icons-react` + `@repo/ui`.
+- **الحركة: GSAP + Lenis فقط. ممنوع Framer Motion.**
+- **ممنوع تعديل `app/_components/home-motion.tsx`** (يتحكم بحركة الرئيسية المثبتة).
+- `next.config.ts`: `cacheComponents: false`, `partialPrefetching: false`, `poweredByHeader: false`.
+- **`lib/api` وليس `api`**: على Vercel أي مجلد `api` في جذر التطبيق يصبح Serverless، لذا كل طبقة الـ API في `lib/api`.
+- لا مسارات API داخل Next؛ كل الطلبات تذهب مباشرة للباك اند عبر axios.
 
-- Next.js 16 (App Router) + React 19 + TypeScript.
-- TanStack Query لجلب البيانات في مكونات العميل (`'use client'`).
-- Axios للاتصال بالـ API.
-- Tailwind CSS + مكونات مشتركة من `@repo/ui` (shadcn).
-- `sonner` للإشعارات، `zod` للتحقق عند الحاجة.
-- الحزم المشتركة: `@repo/ui`, `@repo/eslint-config`, `@repo/typescript-config`.
-
-## خرائط المجلدات
+## 3. خريطة المجلدات
 
 ```text
-apps/web/
-├── app/                         # مسارات Next.js (App Router)
-│   ├── layout.tsx               # RTL + الخطوط + Header/Footer + ReactQueryProvider
-│   ├── page.tsx                 # الرئيسية (أقسام في _sections)
-│   ├── tests/                   # صفحة الاختبارات (_sections, _components)
-│   ├── memoirs/                 # صفحة الملازم
-│   ├── students/                # دليل الطلاب + [studentId]/ لصفحة الطالب
-│   ├── news/                    # قائمة الأخبار + [newsId]/ لتفاصيل الخبر
-│   ├── upload/                  # صفحة الرفع (اختبار / ملزمة / ملف أعمال)
-│   ├── report/                  # صفحة البلاغ
-│   └── about/                   # عن الجمعية
-├── api/                         # طبقة الاتصال بالباك اند (domain لكل endpoint)
-│   ├── api-endpoint.ts          # أسماء الموارد (مثل tests, notes, reports)
-│   ├── base-instance.ts         # baseApi + VERSION_ONE = 'v1'
-│   ├── client-instance.ts       # clientApi (في المتصفح) + queryClient
-│   ├── server-instance.ts       # serverApi (في السيرفر)
-│   ├── type.ts                  # TPaginationResponse وأنواع مشتركة
-│   └── <domain>/                # api.ts, type.ts, transform.ts, index.ts
-├── components/                  # مكونات مشتركة داخل الموقع (Input, Select, ...)
-├── hooks/                       # hooks مشتركة (use-pagination, ...)
-├── lib/                         # env.ts, constant.ts, utils.ts
-├── providers/                   # ReactQueryProvider
-└── enum/                        # قيم محددة (test-status)
+app/
+  layout.tsx          # RTL + خطوط + SEO + JSON-LD + Header/Footer + SeasonalThemeProvider + SeasonalOverlay
+  globals.css         # Tailwind + متغيرات عامة (بدون كتلة الثيمات الموسمية)
+  seasonal-themes.css # نظام الثيمات الموسمية
+  page.tsx            # الرئيسية (_sections + _components)
+  tests/ memoirs/ students/ students/[studentId]/ news/ news/[newsId]/ upload/ report/ about/
+  _components/        # home-motion (لا تلمسه), banner-search, seasonal-greeting, seasonal-hero-decor, ...
+components/           # Header, Footer, BrandBox, Select, SeasonalOverlay/Provider, seasonal-footer
+lib/
+  api/                # base/client/server instances + domains (api.ts, type.ts, transform.ts, index.ts)
+  seasonal-theme.ts   # كاشف المناسبة (Hijri + نوافذ ميلادية)
+  seasonal-content.ts # الرسائل الرسمية + tagline + word
+  env.ts site.ts file-view.ts utils.ts
+hooks/                # use-page-params, use-pagination, use-catalog-options
+providers/react-query.tsx
+enum/test-status.enum.ts
 ```
 
-كل مجلد مسار (`app/<route>/`) ينقسم عادةً إلى:
+- البادئة `_` لا تُعتبر مسارًا. الصفحات Server Components، والتفاعلي فقط `'use client'`.
+- كل مجلد مسار: `page.tsx` + `loading.tsx` + `_sections/` + `_components/` (+ `_constants`, `_types`, `_lib`).
 
-```text
-app/<route>/
-├── page.tsx           # Server Component: يقرأ searchParams/params ويجمع الأقسام
-├── loading.tsx        # حالة التحميل (Skeleton)
-├── _sections/         # أقسام الصفحة (Banner, Filters, List/Form)
-├── _components/       # مكونات خاصة بالصفحة (Card, Skeleton)
-├── _constants/        # ثوابت وخيارات خاصة بالصفحة
-├── _types/            # أنواع خاصة بالصفحة
-└── _lib/              # دوال مساعدة خاصة بالصفحة
-```
+## 4. طبقة الـ API — قواعد ثابتة
 
-- البادئة `_` تعني مجلد خاص لا يُعتبر مسارًا.
-- الصفحات Server Components افتراضيًا. الجزء التفاعلي فقط يأخذ `'use client'`
-  (الفلاتر، القوائم التي تستخدم hooks، النماذج).
+- `NEXT_PUBLIC_BACKEND_URL` من `lib/env.ts`؛ كل المسارات `${VERSION_ONE}/${RESOURCE}` (`v1`)، والموارد في `lib/api/api-endpoint.ts`.
+- **لا تنشئ axios instance جديد.** استخدم `clientApi` (مكونات العميل + `queryClient`) أو `serverApi` (Server Components).
+- الـ interceptor يعرض `toast.error` لكل خطأ API؛ لا تكرر رسالة الخطأ في النموذج.
+- `queryKey` بالشكل `['DOMAIN', params]`، وبعد أي mutation: `invalidateQueries({queryKey: [KEY()[0]], exact: false})`.
+- `select: data => data.data` لفك `AxiosResponse`، و`placeholderData: prev => prev` في القوائم.
+- استجابة القوائم **PagedResult** رغم أن Swagger يعلنها array:
+  `{items, totalCount, currentPage, pageSize, totalPages, hasPreviousPage, hasNextPage}`.
 
-## كيف يتحدث الموقع مع الباك اند
+### العقود الحية (https://ces-platform.runasp.net)
 
-الـ Backend عنوانه في `NEXT_PUBLIC_BACKEND_URL` (في `.env`)، وكل المسارات تبدأ
-من `/api/v1`.
+| العملية | التفاصيل |
+| --- | --- |
+| `GET /courses`, `/teachers`, `/tests`, `/notes`, `/articles`, `/students-infos` | عامة، PagedResult |
+| `GET /tests` | params: `Search, Page, PageSize, SortColumn, SortDirection, Status, TestKind, Year` — `TestStatus`: 0 الكل، 1 مرفوض، 2 معلق، 3 معتمد — `TestKind`: 0 شهري، 1 نصفي، 2 نهائي |
+| `GET /tests/years` | قائمة السنوات المتاحة |
+| `GET /notes` | params: `Search, Page, PageSize, SortColumn, SortDirection, Status, TeacherName, CourseName, Year` — `NoteStatus`: 0 الكل، 1 مرفوض، 2 معلق، 3 معتمد |
+| `POST /tests` | query: `CourseId, TeacherId, TestDate, kind` + multipart `File` (الإدارة تستخدم `/tests/approved`) |
+| `POST /notes` | query: `Name, CourseId, TeacherId, Date` + multipart `File` (الإدارة تستخدم `/notes/approved`) |
+| `POST /students-infos` | JSON `{name, about, major, skills: string[], sources: {name, url}[]}` |
+| `GET /students-infos` | params: `Search, Page, PageSize, SkillName` + `GET /students-infos/skills` |
+| `POST /reports` | JSON `{title, description, priority}` — priority: 0 منخفض، 1 متوسط، 2 عالي |
+| `GET /articles`, `GET /articles/{id}` | عامة؛ الحقل `thumbnailUrl` (قد يكون فارغًا)؛ الرفع/التعديل من اللوحة فقط |
 
-### مثيلات Axios الثلاثة
+- **الملازم**: `lib/api/notes/api.ts` يرسل الآن `Status=3` + `CourseName/TeacherName/Year/SortColumn/SortDirection` للخادم
+  والباجينيشن من الخادم (لا تجلب كل الصفحات وتفلتر محليًا). القيمة `Status=0` تعني «كل الحالات».
+- **الاختبارات**: filters / sort / Status كلها تُرسل للخادم.
+- **الطلاب**: فلترة التقنية عبر `SkillName` من الخادم.
+- **الأخبار**: صفحة الخبر تعرض `thumbnailUrl` إن وُجدت (fallback: `paper.png`).
 
-| الملف | الاسم | يُستخدم في |
-| --- | --- | --- |
-| `api/base-instance.ts` | `baseApi` | الأساس فقط (baseURL + معالجة الأخطاء) |
-| `api/client-instance.ts` | `clientApi` | المكونات `'use client'`؛ يضيف توكن `token` من الكوكيز إن وجد |
-| `api/server-instance.ts` | `serverApi` | Server Components فقط؛ التوكن يُمرر يدويًا في الهيدر إن احتاج الطلب |
+## 5. العرض والتفاعل
 
-- **لا تنشئ axios instance جديد.** استخدم `clientApi` أو `serverApi` فقط.
-- الـ interceptor يعرض `toast.error` لكل خطأ API. لا تكرر رسالة الخطأ نفسها.
-- كل الطلبات تبدأ بـ `${VERSION_ONE}/${RESOURCE}` حيث `VERSION_ONE = 'v1'`
-  والـ resource من `api/api-endpoint.ts`.
+- **لا تستخدم `useSearchParams` مباشرة** في الصفحات الثابتة (يؤخر العرض)؛ استخدم `hooks/use-page-params.ts`
+  (يقرأ `window.location.search` بعد التركيب) أو client wrapper يقرأ العنوان (مثل `TestsClient`).
+- `TestsClient.updateParams`: تحديث الحالة أولًا ثم `router.replace` عبر `queueMicrotask` خارج الـ updater
+  (لتجنب «Cannot update a component (`Router`) while rendering a different component»).
+- `hooks/use-pagination.tsx` لربط `AppPagination` مع PagedResult.
+- `hooks/use-catalog-options.tsx` لخيارات المواد والدكاترة في الفلاتر وصفحة الرفع.
+- `BannerSearch` (`app/_components/banner-search.tsx`): autocomplete عبر `search` param، والتنقل عبر `window.location.assign`.
+- `components/select.tsx`: القائمة المنسدلة القابلة للبحث (بحث + تصفية + «لا توجد نتائج») — استخدمها بدل `@repo/ui` select.
+- `lib/file-view.ts`: روابط Drive بالصيغة `https://drive.google.com/file/d/{id}/view` + رابط مصغرة.
+- عند خطأ hydration/removeChild في الرئيسية: الأقسام المثبتة بـ GSAP تحتاج أبًا ثابتًا (مثل تغليف FeaturesSection في `<div>`).
 
-### نمط الـ domain
+## 6. التصميم
 
-عند إضافة domain جديد اتبع النمط الموجود `api/course` و`api/tests`:
+- ألوان العلامة (الافتراضية): `#1C2A39` navy، `#0E4E84` blue، `#D4A72C` gold، `#EDF5FB` paper، `#EEF5FA` mist.
+  - معرفة في `globals.css` داخل `@theme` **بدون inline** حتى تستخدمها utilities (`bg-brand-navy`) كـ `var(--color-brand-navy)`
+    وتتبع الثيم الموسمي. لا تُعدها إلى `@theme inline`.
+- الخطوط: Alexandria + IBM Plex Mono عبر `next/font`.
+- `components/brand-box.tsx`: variants (`default, dark-blue, light-blue, ice-cream, vanilla, purple, light-green, black, list-item`)
+  ويحمل `data-brand-box` لاستهدافه في الثيمات.
+- `components/header.tsx`: سطح المكتب أول 6 روابط (`desktopNav = navItems.slice(0, 6)`) والجوال القائمة الكاملة.
+- `components/footer.tsx`: يستخدم `SeasonalFooterHeadline` و`SeasonalFooterWord`.
+- RTL: استخدم خصائص منطقية (`start/end`, `ps/pe`). `overflow-x: hidden` على `html/body` (مشكلة تمرير الجوال محلولة).
+- احترم `prefers-reduced-motion` (معرفة في `globals.css`).
 
-- `api.ts`: دوال الطلبات الصرفة + TanStack Query hooks
-  (`useX`, `useXById`, `useCreateX`, ...).
-- `type.ts`: أنواع الطلب والاستجابة كما يعيدها الباك اند.
-- `transform.ts`: تحويل استجابة الـ API إلى شكل تستخدمه الواجهة.
-- `index.ts`: التصدير العام للـ domain (عند الحاجة).
+## 7. النظام الموسمي (مهم جدًا)
 
-قواعد ثابتة:
+### الكشف والتفعيل
 
-- `queryKey` ثابت لكل domain بالشكل `['DOMAIN', params]`، و`invalidateQueries`
-  بعد نجاح أي create/update/delete بـ `{queryKey: [KEY()[0]], exact: false}`.
-- استخدم `select: data => data.data` داخل المكون لفك `AxiosResponse`.
-- استخدم `placeholderData: prev => prev` في القوائم لتفادي وميض الصفحات.
-- الـ API الباك اند يرجع **PagedResult** لكل القوائم الكبيرة رغم أن الـ Swagger
-  يعلنها array:
+- `lib/seasonal-theme.ts`: `resolveSeasonalTheme(date?)` يحسب الهجري (أم القرى) للعيدين ورمضان، والنوافذ الميلادية
+  للاختبارات (10–31 يناير، مايو، يونيو) ورأس السنة (25 ديسمبر–5 يناير). `themeLabel` أسماء رسمية.
+- `components/seasonal-theme-provider.tsx`: Client يستخدم `useLayoutEffect` لضبط `document.documentElement.dataset.theme`.
+  **لماذا في العميل؟** الصفحات ثابتة البناء؛ قراءة التاريخ في السيرفر تجمّد الثيم على تاريخ البناء.
+- اختبار يدوي: `document.documentElement.setAttribute('data-theme','ramadan')` (أو `eid-fitr`, `eid-adha`, `exams`, `new-year`, `default`).
 
-```ts
-type TPaginationResponse<T> = {
-  items: T[]; totalCount: number; currentPage: number; pageSize: number;
-  totalPages: number; hasPreviousPage: boolean; hasNextPage: boolean;
-};
-```
+### التغيير الجذري في الموقع (كل ما يتغير)
 
-### عقد الباك اند المهم (مؤكد بفحص حي)
+`app/seasonal-themes.css` يحوي tokens لكل ثيم: `--color-brand-*` الخمسة + `--season-deep/bright/glow/border/surface/shadow/body-wash/
+body-wash-2/pattern/pattern-size`. القواعد (غير موزعة في layers فتغلب utilities) تغيّر:
+1. خلفية الصفحة (لون + توهجات + نمط SVG مثبت).
+2. Header (`site-header-shell`) وقائمة الجوال (`site-mobile-menu`).
+3. Footer (`site-footer`) + تدرج `.foot-word` + عنوان/كلمة المناسبة.
+4. `.hero-bg` + زخارفه، `.page-hero`، `.intro-panel`، `.route-veil`.
+5. `.hx-marquee`، `.board-lead`، `.support-panel`، `.upload-cta`، `.tc`، `.dark-cta`.
+6. كل `[data-brand-box]` variants.
+7. `.surface`, `.ex-prompt`, `.faq-card`, `.upload-type`, `.sc-card`, `.feature-card`, `.board-cell`, `.filter-panel`,
+   `.empty-state`, `.item-art`, `.feature-art.*`, `.tabs`, `.tab`, `.chip-gold`, `.meta-tag*`, `.brand-dots`, `.brand-skeleton`.
+8. أزرار `website-primary/purple/vanilla`.
+9. محوّلات الألوان الثابتة: `[class~='text-[#1C2A39]']`, `[class~='bg-[#EDF5FB]']`, ... (لا تحذفها؛ هي ما يجعل الألوان
+   المكتوبة hex تتبع الثيم). إن أضفت hex جديدًا مؤثرًا في الواجهة أضف له محوّلًا.
+10. animate helpers: `.season-twinkle`, `.season-float`, `.season-sway`, `.season-pulse`.
 
-- `GET /courses`, `/teachers`, `/tests`, `/notes`, `/articles`, `/students-infos`
-  كلها عامة (بدون توكن) وترجع PagedResult.
-- `POST /tests` (طلب رفع اختبار): الباراميترات **query**:
-  `CourseId`, `TeacherId`, `TestDate` (yyyy-MM-dd), `kind` (0 شهري، 1 نصفي،
-  2 نهائي)، والجسم **multipart/form-data** فيه حقل `File`.
-- `POST /notes`: JSON `{name, courseId, teacherId, date}`.
-- `POST /students-infos`: JSON `{name, about, major, skills: string[],
-  sources: {name, url}[]}`.
-- `POST /reports`: JSON `{title, description, priority}` و`priority` رقم:
-  0 منخفض، 1 متوسط، 2 عالي.
-- `GET /articles/{id}` لتفاصيل الخبر. الأخبار لا تدعم رفع صورة غلاف حاليًا
-  (`thumbnailUrl` قد يكون فارغًا).
-- الموقع العام يعرض الاختبارات المعتمدة فقط: أرسل `Status=3` (و0 تعني كل الحالات في الباك اند).
-- `GET /tests/years` يعيد السنوات المتاحة. `GET /notes` يدعم
-  `TeacherName, CourseName, Year`. `GET /students-infos` يدعم `SkillName`.
-- `GET /tests` يدعم `SortColumn, SortDirection, TestKind, Year, Status`.
-- معالجة الأخطاء: أي خطأ يظهر toast من الـ interceptor؛ النموذج يكتفي بإعادة
-  تعيين الحقول وإظهار رسالة نجاح عند النجاح.
+مكونات الزخرفة والرسائل:
+- `components/seasonal-overlay.tsx`: طبقة `fixed z-0` خلف المحتوى (`<main>` و`<footer>` بـ `relative z-10`) مع زخارف كل ثيم:
+  رمضان (نمط نجمة/هلال/فوانيس/نجوم)، العيدان (معينات/قصاصات/هلال)، الاختبارات (سطور/كتاب/قلم)، رأس السنة (نجوم/ألعاب نارية).
+- `app/_components/seasonal-hero-decor.tsx`: زخارف hero الرئيسية.
+- `app/_components/seasonal-greeting.tsx`: شارة الرسالة الرسمية في hero (`location='hero'`) وبنرات الصفحات (`location='banner'`).
+- `components/seasonal-footer.tsx`: `SeasonalFooterHeadline` + `SeasonalFooterWord`.
 
-## نمط النماذج (Forms)
+### نظام الرسائل — `lib/seasonal-content.ts`
 
-- النموذج مكوّن `'use client'`.
-- الحالة محلية (useState) أو React Hook Form + Zod حسب حجم النموذج.
-- تحقق قبل الإرسال برسالة عربية واضحة.
-- زر الإرسال يعطّل أثناء `isPending` ويغيّر النص (مثل «جارٍ الإرسال...»).
-- بعد النجاح: `toast.success` + تفريغ النموذج (أو رسالة تأكيد للبلاغ).
-- كل حالة يجب أن تكون مغطاة: تحميل / فراغ / خطأ.
+- النبرة **رسمية بالعربية الفصحى** وبأسلوب جمعية جامعية. **ممنوع** الكلام الفكاهي/الساخر/العاميّ («كلام أهبل»).
+- `SeasonalOccasion`: `ramadan | eid-fitr | eid-adha | exams | new-year`.
+- `MessageContext`: `greeting, hero, banner, late-night, suhoor, pre-iftar, post-iftar, last-ten, progress, empty, welcome, completed, pending`.
+- كل رسالة `{id, occasion, contexts, text}` وتُخزن في مصفوفة `ALL`.
+- `pickMessage({occasion, context, location, date})`: اختيار حتمي حسب التاريخ/الموقع/السياق.
+- `getContextualRamadanContext(date)`: سياق رمضان الزمني + العشر الأواخر (هجري ≥ 21).
+- `themeToOccasion(theme)`, `getSeasonalTagline(theme)`, `getSeasonalWord(theme)`, `getMessagesForOccasion(occasion)`.
+- **قالب الرسائل الرسمية**: «رمضان مبارك — تقبل الله صيامكم وقيامكم.» / «نسأل الله لكم التوفيق والنجاح في اختباراتكم.» /
+  «عيد فطر مبارك — تقبل الله طاعتكم وصيامكم.» — جملة قصيرة، دعاء أو تهنئة رسمية، بلا نكات.
+- إضافة ثيم/مناسبة جديدة: `SeasonalTheme` + `resolveSeasonalTheme` + `themeLabel` → `SeasonalOccasion` والعناصر والدوال →
+  tokens/قواعد في `seasonal-themes.css` → فرع في `SeasonalOverlay` و`SeasonalHeroDecor` و`ICONS` في `SeasonalGreeting`.
+- `docs/seasonal-marketing-copy.md` مكتبة عبارات تسويقية رسمية (غير مربوطة بالكود حاليًا).
 
-## الأنماط والتسميات
-
-- أسماء الملفات kebab-case (`report-form.tsx`)، المكونات PascalCase.
-- استخدم alias `@/` من جذر `apps/web` بدل المسارات النسبية الطويلة.
-- استخدم مكونات `components/` الموجودة (`Input`, `Select`, `Textarea`,
-  `BrandBox`, `AppPagination`) قبل إنشاء مكون مشابه.
-- ألوان التصميم الأساسية: `#1C2A39` للنص، `#EEF5FA` للحقول، `#EDF5FB` للخلفية.
-- لا تضع أسرارًا في الكود؛ استخدم `NEXT_PUBLIC_BACKEND_URL` من `lib/env.ts`.
-- لا تنقل كود خاص بصفحة إلى `components/` إلا إذا استُخدم في أكثر من مكان.
-- الموقع لا يستخدم مسارات API داخل Next (`app/api`)؛ كل الطلبات تذهب مباشرة
-  إلى الباك اند عبر مثيلات axios.
-
-## حالة الميزات
+## 8. حالة الميزات
 
 | الميزة | المسار | الحالة |
 | --- | --- | --- |
-| الرئيسية (اختبارات وملازم حديثة + أخبار) | `/` | مربوط (الاختبارات المعتمدة فقط وفق `Status=3`) |
-| قائمة الاختبارات | `/tests` | مربوط (سنوات من `/tests/years`، عرض الملف عبر `fileUrl`، ترتيب التاريخ) |
-| قائمة الملازم | `/memoirs` | مربوط (بحث + مادة + دكتور + سنة + ترتيب من الـ API) |
-| دليل الطلاب + صفحة الطالب | `/students`, `/students/[id]` | مربوط (فلتر التقنيات من `/students-infos/skills`، زر واتساب يظهر عند توفر الرقم فقط) |
-| الأخبار + تفاصيل الخبر | `/news`, `/news/[id]` | مربوط مع باجينيشن وحالات فراغ/خطأ |
-| رفع المحتوى (اختبار/ملزمة/ملف أعمال) | `/upload` | مربوط |
+| الرئيسية | `/` | مربوط (اختبارات وملازم معتمدة فقط) + ثيم موسمي |
+| الاختبارات | `/tests` | مربوط (نوع/سنة/ترتيب/بحث من الخادم + `tests/years`) |
+| الملازم | `/memoirs` | مربوط (بحث + مادة + دكتور + سنة + ترتيب + Status من الخادم) |
+| دليل الطلاب + الطالب | `/students`, `/students/[studentId]` | مربوط (تقنيات من `/students-infos/skills` و`SkillName`) |
+| الأخبار + التفاصيل | `/news`, `/news/[newsId]` | مربوط (thumbnail عند التوفر) |
+| الرفع | `/upload` | مربوط (اختبار/ملزمة/ملف أعمال) |
 | البلاغ | `/report` | مربوط |
-| عن الجمعية | `/about` | ثابت (لا يحتاج API) |
+| عن الجمعية | `/about` | ثابت |
 
-## أوامر التحقق
-
-نفّذ من جذر المستودع:
+## 9. أوامر التحقق
 
 ```bash
-pnpm --filter web dev
 pnpm --filter web lint
 pnpm --filter web build
-```
-
-ولفحص الأنواع بدون بناء:
-
-```bash
 cd apps/web && npx tsc --noEmit
 ```
 
-## قائمة مراجعة قبل إنهاء المهمة
+## 10. قائمة مراجعة قبل الإنهاء
 
-- هل الطلب يمر عبر `clientApi` أو `serverApi` مع `VERSION_ONE`؟
-- هل الـ types تطابق رد الباك اند الفعلي (خصوصًا PagedResult)؟
-- هل أضفت `queryKey` و`invalidateQueries` عند الـ mutations؟
-- هل حافظت على RTL والنصوص العربية؟
-- هل غطيت حالات التحميل والفراغ والخطأ والنجاح؟
-- هل شغّلت `tsc --noEmit` و`lint`/`build` المناسبين؟
-- هل حدّثت جدول حالة الميزات في هذه الوثيقة عند ربط ميزة جديدة؟
+- [ ] الطلب يمر عبر `clientApi`/`serverApi` مع `VERSION_ONE`، والأنواع تطابق الاستجابة (PagedResult).
+- [ ] `queryKey` و`invalidateQueries` عند الـ mutations.
+- [ ] لا `useSearchParams` مباشرة في مسار ثابت، ولا axios instance جديد.
+- [ ] RTL + نصوص عربية + حالات تحميل/فراغ/خطأ/نجاح.
+- [ ] لم تلمس `home-motion.tsx`، ولا Framer Motion.
+- [ ] أي نص موسمي رسمي، والثيم يغطي العناصر المطلوبة دون كسر `default` أو `prefers-reduced-motion`.
+- [ ] شغّلت lint/build/tsc المناسبين، وحدّثت هذا الملف و`docs/web.md` عند تغيير معماري.

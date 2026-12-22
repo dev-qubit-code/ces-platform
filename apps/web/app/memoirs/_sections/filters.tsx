@@ -76,7 +76,7 @@ const Filters = ({searchParams, update}: FiltersProps) => {
     <BrandBox className='-mx-3 w-[calc(100%+1.5rem)] space-y-4 rounded-none border-x-0 px-4 py-5 md:mx-0 md:w-full md:rounded-2xl md:border-x md:px-5 md:py-4 lg:max-w-80'>
       <div className='flex justify-between items-center mb-4'>
         <h5 className='text-2xl font-bold'>تصفية</h5>
-        <Button variant={'link'} className={'text-[#0E4E84]'} onClick={handleClearFilters}>
+        <Button variant={'link'} className={'text-brand-blue'} onClick={handleClearFilters}>
           مسح الكل
         </Button>
       </div>

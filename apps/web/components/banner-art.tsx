@@ -28,7 +28,7 @@ export function DocumentStack({className}: {className?: string}) {
       <div className='absolute flex h-44 w-36 rotate-3 items-center justify-center overflow-hidden rounded-2xl border border-white/80 bg-white shadow-[0_22px_40px_-16px_rgba(28,42,57,0.4)]'>
         <Image src={PaperImage} alt='' className='h-full w-full object-contain p-3' />
       </div>
-      <div className='absolute -bottom-1 -left-2 flex items-center gap-1.5 rounded-xl bg-[#1C2A39] px-3 py-1.5 text-xs font-bold text-white shadow-lg'>
+      <div className='absolute -bottom-1 -left-2 flex items-center gap-1.5 rounded-xl bg-brand-navy px-3 py-1.5 text-xs font-bold text-white shadow-lg'>
         <span className='size-1.5 rounded-full bg-[#8EDCB5]' />
         مراجَع من الفريق
       </div>

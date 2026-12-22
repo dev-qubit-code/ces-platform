@@ -33,7 +33,7 @@ const FileCard = ({memory, className}: FileCardProps) => {
   return (
     <BrandBox variant='default' className={cn('flex h-full w-full flex-col gap-3 sm:gap-4 rounded-2xl p-3 sm:p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md', className)}>
       {/* preview of the memoir file itself */}
-      <div className='relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-[#EDF5FB] via-[#EEF5FA] to-[#DCEAF5] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'>
+      <div className='relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-brand-paper via-brand-mist to-[#DCEAF5] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'>
         <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />
         {showThumb ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -52,31 +52,31 @@ const FileCard = ({memory, className}: FileCardProps) => {
 
       <div className='flex w-full items-center gap-3 sm:gap-4'>
         {/* PDF icon */}
-        <div className='flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-[#EEF5FA]'>
+        <div className='flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-brand-mist'>
           <Image src={PdfIcon} alt='PDF' width={40} height={40} className='size-9 sm:size-10 object-contain' />
         </div>
 
         {/* File information */}
         <div className='flex min-w-0 flex-1 flex-col items-start gap-2'>
-          <h3 title={name} className='line-clamp-2 w-full text-right text-base sm:text-lg leading-7 font-extrabold text-[#1C2A39]'>
+          <h3 title={name} className='line-clamp-2 w-full text-right text-base sm:text-lg leading-7 font-extrabold text-brand-navy'>
             {name}
           </h3>
 
           <div className='flex max-w-full flex-wrap items-center gap-1.5 sm:gap-2'>
             {lectureName && (
-              <Badge size={'lg'} className='bg-[#EDF5FB] p-2 text-xs sm:text-sm font-bold text-text-primary'>
+              <Badge size={'lg'} className='bg-brand-paper p-2 text-xs sm:text-sm font-bold text-text-primary'>
                 {lectureName}
               </Badge>
             )}
 
             {courseName && (
-              <Badge size={'lg'} variant={'destructive-light'} className='p-2 text-xs sm:text-sm font-bold text-[#1C2A39]'>
+              <Badge size={'lg'} variant={'destructive-light'} className='p-2 text-xs sm:text-sm font-bold text-brand-navy'>
                 {courseName}
               </Badge>
             )}
 
             {date && (
-              <Badge size={'lg'} className='bg-[#EEF5FA] p-2 text-xs sm:text-sm font-bold text-[#1C2A39]/70'>
+              <Badge size={'lg'} className='bg-brand-mist p-2 text-xs sm:text-sm font-bold text-brand-navy/70'>
                 {date.slice(0, 10)}
               </Badge>
             )}
@@ -92,7 +92,7 @@ const FileCard = ({memory, className}: FileCardProps) => {
           </Button>
         </a>
       ) : (
-        <p className='rounded-xl bg-[#EEF5FA] py-2 text-center text-xs font-bold text-[#1C2A39]/50'>الملف غير متاح حاليًا</p>
+        <p className='rounded-xl bg-brand-mist py-2 text-center text-xs font-bold text-brand-navy/50'>الملف غير متاح حاليًا</p>
       )}
     </BrandBox>
   );

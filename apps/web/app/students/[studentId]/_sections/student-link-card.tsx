@@ -35,7 +35,7 @@ export const StudentLinkCard = ({link, index}: StudentLinkCardProps) => {
         </div>
         <div className='z-10 mt-auto'>
           <div className={`${isDark ? 'text-white/40' : 'text-black/30'} mb-6 transform group-hover:-translate-y-3 group-hover:opacity-0 transition-all duration-500 absolute`}>{icon}</div>
-          <h3 className={`text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter break-words ${isDark ? 'text-white' : 'text-[#1C2A39]'} transform group-hover:-translate-y-2 transition-transform duration-500 delay-75`}>{link.key}</h3>
+          <h3 className={`text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter break-words ${isDark ? 'text-white' : 'text-brand-navy'} transform group-hover:-translate-y-2 transition-transform duration-500 delay-75`}>{link.key}</h3>
         </div>
       </BrandBox>
     </Link>

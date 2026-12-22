@@ -143,9 +143,9 @@ const BannerSearch = ({path}: BannerSearchProps) => {
           autoComplete='off'
         />
         {open && (suggestions.length > 0 || isLoading) && (
-          <div className='absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-2xl border border-[#1C2A39]/10 bg-white shadow-[0_18px_40px_-24px_rgba(14,78,132,0.45)]'>
+          <div className='absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-2xl border border-brand-navy/10 bg-white shadow-[0_18px_40px_-24px_rgba(14,78,132,0.45)]'>
             {isLoading && suggestions.length === 0 ? (
-              <div className='px-4 py-3 text-sm text-[#1C2A39]/55'>جارٍ البحث...</div>
+              <div className='px-4 py-3 text-sm text-brand-navy/55'>جارٍ البحث...</div>
             ) : (
               <ul role='listbox' className='max-h-64 overflow-y-auto p-1'>
                 {suggestions.map((suggestion, index) => (
@@ -156,7 +156,7 @@ const BannerSearch = ({path}: BannerSearchProps) => {
                       onClick={() => navigate(suggestion)}
                       className={cn(
                         'flex w-full items-center gap-2 rounded-xl px-3 py-2 text-right text-sm transition-colors',
-                        index === safeHighlighted ? 'bg-[#EDF5FB] font-bold text-[#0E4E84]' : 'text-[#1C2A39] hover:bg-[#EEF5FA]'
+                        index === safeHighlighted ? 'bg-brand-paper font-bold text-brand-blue' : 'text-brand-navy hover:bg-brand-mist'
                       )}
                     >
                       <span className='truncate'>{suggestion}</span>
@@ -164,7 +164,7 @@ const BannerSearch = ({path}: BannerSearchProps) => {
                   </li>
                 ))}
                 {suggestions.length === 0 && !isLoading && (
-                  <li className='px-3 py-4 text-center text-sm text-[#1C2A39]/55'>لا توجد اقتراحات</li>
+                  <li className='px-3 py-4 text-center text-sm text-brand-navy/55'>لا توجد اقتراحات</li>
                 )}
               </ul>
             )}

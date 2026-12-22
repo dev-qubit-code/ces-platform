@@ -89,7 +89,7 @@ export default function PortfolioForm({onPendingChange}: {onPendingChange?: (pen
         <Input label='التخصص' placeholder='مثال: هندسة برمجيات' value={major} onChange={e => setMajor(e.target.value)} disabled={isPending} />
 
         <div className='flex flex-col gap-2 md:col-span-2'>
-          <label htmlFor='portfolio-about' className='text-base font-bold text-[#1C2A39]'>
+          <label htmlFor='portfolio-about' className='text-base font-bold text-brand-navy'>
             نبذة عنك
           </label>
           <textarea
@@ -99,25 +99,25 @@ export default function PortfolioForm({onPendingChange}: {onPendingChange?: (pen
             onChange={e => setAbout(e.target.value)}
             disabled={isPending}
             placeholder='تحدث عن مهاراتك وشغفك...'
-            className='rounded-2xl border-0 bg-[#EEF5FA] p-4 text-[#1C2A39] shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.14)] placeholder:text-[#7F8B96] focus-visible:ring-2 focus-visible:ring-[#D4A72C]/50 focus-visible:ring-offset-0 resize-none outline-none'
+            className='rounded-2xl border-0 bg-brand-mist p-4 text-brand-navy shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.14)] placeholder:text-[#7F8B96] focus-visible:ring-2 focus-visible:ring-brand-gold/50 focus-visible:ring-offset-0 resize-none outline-none'
           />
         </div>
       </div>
 
-      <div className='flex flex-col gap-4 p-4 sm:p-6 bg-[#EDF5FB] rounded-3xl shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.05)] border border-[#1C2A39]/5'>
-        <label className='text-base font-bold text-[#1C2A39]'>التقنيات (Technologies)</label>
+      <div className='flex flex-col gap-4 p-4 sm:p-6 bg-brand-paper rounded-3xl shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.05)] border border-brand-navy/5'>
+        <label className='text-base font-bold text-brand-navy'>التقنيات (Technologies)</label>
         <div className='flex flex-col sm:flex-row sm:items-end gap-3'>
           <div className='flex-1'>
             <Input value={techInput} onChange={e => setTechInput(e.target.value)} placeholder='مثال: React' disabled={isPending} />
           </div>
-          <Button type='button' onClick={handleAddTech} disabled={isPending} className='h-13.5 rounded-2xl bg-[#1C2A39] hover:bg-[#0E4E84] px-6 w-full sm:w-auto justify-center'>
+          <Button type='button' onClick={handleAddTech} disabled={isPending} className='h-13.5 rounded-2xl bg-brand-navy hover:bg-brand-blue px-6 w-full sm:w-auto justify-center'>
             <IconPlus size={20} className='text-white' />
           </Button>
         </div>
         {technologies.length > 0 && (
           <div className='flex flex-wrap gap-2 mt-2'>
             {technologies.map((tech, i) => (
-              <div key={i} className='flex items-center gap-2 bg-[#EEF5FA] px-4 py-2 rounded-xl text-sm font-bold text-[#1C2A39] shadow-sm'>
+              <div key={i} className='flex items-center gap-2 bg-brand-mist px-4 py-2 rounded-xl text-sm font-bold text-brand-navy shadow-sm'>
                 <span>{tech}</span>
                 <button type='button' onClick={() => handleRemoveTech(i)} className='text-red-500 hover:text-red-700'>
                   <IconX size={16} />
@@ -128,8 +128,8 @@ export default function PortfolioForm({onPendingChange}: {onPendingChange?: (pen
         )}
       </div>
 
-      <div className='flex flex-col gap-4 p-4 sm:p-6 bg-[#EDF5FB] rounded-3xl shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.05)] border border-[#1C2A39]/5'>
-        <label className='text-base font-bold text-[#1C2A39]'>الروابط الشخصية</label>
+      <div className='flex flex-col gap-4 p-4 sm:p-6 bg-brand-paper rounded-3xl shadow-[inset_-4px_-4px_10px_rgba(255,255,255,0.75),inset_4px_6px_12px_rgba(28,42,57,0.05)] border border-brand-navy/5'>
+        <label className='text-base font-bold text-brand-navy'>الروابط الشخصية</label>
         <div className='flex flex-col sm:flex-row sm:items-end gap-3'>
           <div className='w-full sm:w-1/3'>
             <Select label='' options={linkTypeOptions} placeholder='نوع الرابط' value={linkType} onValueChange={setLinkType} disabled={isPending} />
@@ -137,17 +137,17 @@ export default function PortfolioForm({onPendingChange}: {onPendingChange?: (pen
           <div className='flex-1'>
             <Input value={linkUrl} onChange={e => setLinkUrl(e.target.value)} placeholder='https://...' disabled={isPending} />
           </div>
-          <Button type='button' onClick={handleAddLink} disabled={isPending} className='h-13.5 rounded-2xl bg-[#1C2A39] hover:bg-[#0E4E84] px-6 w-full sm:w-auto justify-center'>
+          <Button type='button' onClick={handleAddLink} disabled={isPending} className='h-13.5 rounded-2xl bg-brand-navy hover:bg-brand-blue px-6 w-full sm:w-auto justify-center'>
             <IconPlus size={20} className='text-white' />
           </Button>
         </div>
         {links.length > 0 && (
           <div className='flex flex-col gap-2 mt-2'>
             {links.map((link, i) => (
-              <div key={i} className='flex items-center justify-between gap-3 bg-[#EEF5FA] px-4 py-3 rounded-xl text-sm font-bold text-[#1C2A39] shadow-sm'>
+              <div key={i} className='flex items-center justify-between gap-3 bg-brand-mist px-4 py-3 rounded-xl text-sm font-bold text-brand-navy shadow-sm'>
                 <div className='flex flex-wrap items-center gap-2 sm:gap-3 min-w-0'>
-                  <span className='text-[#0E4E84] bg-white px-3 py-1 rounded-lg shadow-sm shrink-0'>{link.typeLabel}</span>
-                  <span className='text-[#1C2A39]/70 font-mono break-all' dir='ltr'>
+                  <span className='text-brand-blue bg-white px-3 py-1 rounded-lg shadow-sm shrink-0'>{link.typeLabel}</span>
+                  <span className='text-brand-navy/70 font-mono break-all' dir='ltr'>
                     {link.url}
                   </span>
                 </div>

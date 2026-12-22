@@ -30,18 +30,18 @@ const NewsList = ({searchParams: sp}: NewsListProps) => {
 
   if (isError) {
     return (
-      <div className='mt-10 flex min-h-50 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-[#1C2A39]/15 bg-[#EDF5FB] p-8 text-center'>
-        <p className='text-xl font-bold text-[#1C2A39]'>تعذّر تحميل الأخبار</p>
-        <p className='text-sm text-[#1C2A39]/60'>حاول تحديث الصفحة بعد قليل.</p>
+      <div className='mt-10 flex min-h-50 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-brand-navy/15 bg-brand-paper p-8 text-center'>
+        <p className='text-xl font-bold text-brand-navy'>تعذّر تحميل الأخبار</p>
+        <p className='text-sm text-brand-navy/60'>حاول تحديث الصفحة بعد قليل.</p>
       </div>
     );
   }
 
   if (listOfNews.length === 0) {
     return (
-      <div className='mt-10 flex min-h-50 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-[#1C2A39]/15 bg-[#EDF5FB] p-8 text-center'>
-        <p className='text-xl font-bold text-[#1C2A39]'>لا توجد أخبار منشورة حاليًا</p>
-        <p className='text-sm text-[#1C2A39]/60'>تابعنا قريبًا لمعرفة آخر فعاليات الجمعية.</p>
+      <div className='mt-10 flex min-h-50 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-brand-navy/15 bg-brand-paper p-8 text-center'>
+        <p className='text-xl font-bold text-brand-navy'>لا توجد أخبار منشورة حاليًا</p>
+        <p className='text-sm text-brand-navy/60'>تابعنا قريبًا لمعرفة آخر فعاليات الجمعية.</p>
       </div>
     );
   }

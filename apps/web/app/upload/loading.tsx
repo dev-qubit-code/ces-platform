@@ -11,7 +11,7 @@ export default function Loading() {
         ))}
       </div>
 
-      <div className='space-y-6 rounded-[40px] border border-[#1C2A39]/5 bg-white p-4 shadow-[var(--shadow-card)] sm:p-8 md:p-10'>
+      <div className='space-y-6 rounded-[40px] border border-brand-navy/5 bg-white p-4 shadow-[var(--shadow-card)] sm:p-8 md:p-10'>
         <Skeleton className='h-9 w-48 rounded-xl' />
         <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
           <Skeleton className='h-13.5 rounded-2xl' />

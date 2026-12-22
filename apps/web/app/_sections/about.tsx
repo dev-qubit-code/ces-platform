@@ -52,7 +52,7 @@ const AboutSection = () => {
             <div className='flex flex-wrap gap-2.5'>
               <Link
                 href='/about'
-                className='inline-flex h-11 items-center gap-1.5 rounded-[11px] bg-white px-[18px] text-[15px] font-semibold text-brand-navy transition-[background-color,transform] duration-150 hover:bg-[#eef5fa] active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+                className='inline-flex h-11 items-center gap-1.5 rounded-[11px] bg-white px-[18px] text-[15px] font-semibold text-brand-navy transition-[background-color,transform] duration-150 hover:bg-brand-mist active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
               >
                 تعرّف على الجمعية
                 <IconArrowLeft size={16} aria-hidden='true' />

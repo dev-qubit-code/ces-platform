@@ -1,5 +1,6 @@
 import {DataTable} from '@/components/app-table';
 import {Input} from '@/components/ui/input';
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
 import {useHeader} from '@/store/header-store';
 
 import {StudentPortfoliosBreadcrumb, StudentPortfoliosColumns} from './helper';
@@ -7,7 +8,7 @@ import ViewStudentPortfolioForm from './components/view-student-portfolio';
 import {useAppSheet} from '@/store/sheet-store';
 import type {TStudentPortfolio} from './type';
 import EditStudentPortfolioForm from './components/edit-student-portfolio';
-import {useDeleteStudentInfo, useStudentInfos} from '@/api/student-infos';
+import {useDeleteStudentInfo, useSkills, useStudentInfos} from '@/api/student-infos';
 import {useEffect, useState} from 'react';
 import {useDebounce} from '@/hooks/use-debounce';
 import {usePagination} from '@/hooks/use-pagination';
@@ -18,11 +19,16 @@ const StudentPortfolios = () => {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState('');
+  const [skill, setSkill] = useState('all');
   const debouncedSearch = useDebounce(search);
   const {setSheet, onClose} = useAppSheet();
   const {dialog, setDialog, onClose: onDialogClose} = useAppDialog();
   const setBreadcrumb = useHeader(state => state.setBreadcrumb);
-  const {data: response, isLoading} = useStudentInfos({page, pageSize, search: debouncedSearch}, {select: res => res.data});
+  const {data: skills = []} = useSkills({select: res => res.data});
+  const {data: response, isLoading} = useStudentInfos(
+    {page, pageSize, search: debouncedSearch, SkillName: skill === 'all' ? undefined : skill},
+    {select: res => res.data, placeholderData: prev => prev}
+  );
   const {mutate: deleteStudentPortfolioMutate, isPending: isDeleteStudentPortfolioPending} = useDeleteStudentInfo();
   const paginationProps = usePagination({
     pagination: response,
@@ -31,6 +37,11 @@ const StudentPortfolios = () => {
   });
   const data = response?.items || [];
   setBreadcrumb(StudentPortfoliosBreadcrumb);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPage(1);
+  }, [debouncedSearch, skill]);
   function onView(student: TStudentPortfolio) {
     setSheet({
       title: 'تفاصيل عمل الطالب',
@@ -103,7 +114,30 @@ const StudentPortfolios = () => {
       </div>
 
       <div className='w-full'>
-        <DataTable columns={columns} data={data} paginationProps={paginationProps} isLoading={isLoading} SearchElement={<Input value={search} onChange={e => setSearch(e.target.value)} placeholder='ابحث عن عمل طالب...' className='w-full max-w-sm' />} />
+        <DataTable
+          columns={columns}
+          data={data}
+          paginationProps={paginationProps}
+          isLoading={isLoading}
+          SearchElement={
+            <div className='flex w-full max-w-xl flex-col gap-2 sm:flex-row sm:items-center'>
+              <Input value={search} onChange={e => setSearch(e.target.value)} placeholder='ابحث عن عمل طالب...' className='w-full sm:max-w-sm' />
+              <Select value={skill} onValueChange={value => setSkill(value ?? 'all')}>
+                <SelectTrigger className='w-full sm:w-48'>
+                  <SelectValue placeholder='كل التقنيات' />
+                </SelectTrigger>
+                <SelectContent dir='rtl'>
+                  <SelectItem value='all'>كل التقنيات</SelectItem>
+                  {skills.map(item => (
+                    <SelectItem key={item.id} value={item.name}>
+                      {item.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          }
+        />
       </div>
     </div>
   );

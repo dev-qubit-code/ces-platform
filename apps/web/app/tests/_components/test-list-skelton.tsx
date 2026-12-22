@@ -6,7 +6,7 @@ interface TestsSkeletonProps {
 
 function TestItemSkeleton() {
   return (
-    <div className='flex h-full w-full flex-col rounded-3xl border border-[#1C2A39]/5 bg-white p-3 shadow-[var(--shadow-card)]'>
+    <div className='flex h-full w-full flex-col rounded-3xl border border-brand-navy/5 bg-white p-3 shadow-[var(--shadow-card)]'>
       <Skeleton className='h-36 w-full rounded-xl' />
       <div className='flex flex-1 flex-col p-3'>
         <Skeleton className='h-6 w-3/4' />

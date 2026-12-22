@@ -44,7 +44,7 @@ const Header = () => {
   return (
     <header data-site-header className='fixed inset-x-0 top-4.5 z-50 px-4'>
       <div className='relative mx-auto w-full max-w-192.5'>
-        <div className='flex h-[50px] items-center justify-between gap-2 rounded-2xl border border-white/10 bg-brand-navy/80 px-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_-24px_rgba(14,78,132,0.65)] backdrop-blur-xl backdrop-saturate-150'>
+        <div className='site-header-shell flex h-[50px] items-center justify-between gap-2 rounded-2xl border border-white/10 bg-brand-navy/80 px-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_-24px_rgba(14,78,132,0.65)] backdrop-blur-xl backdrop-saturate-150'>
           <Link href='/' className='flex shrink-0 items-center gap-2 ps-1' onClick={() => setMenuOpen(false)}>
             <span className='grid size-8 place-items-center overflow-hidden rounded-full bg-white'>
               <Image src={CESLogo} width={28} height={28} alt='شعار جمعية هندسة الحاسوب' className='size-7 object-contain' />
@@ -63,7 +63,7 @@ const Header = () => {
           <div className='flex shrink-0 items-center gap-1'>
             <Link
               href='/upload'
-              className='inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-white px-3 text-[13px] font-semibold text-brand-navy transition-colors hover:bg-[#eef5fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+              className='inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-white px-3 text-[13px] font-semibold text-brand-navy transition-colors hover:bg-brand-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
             >
               <IconUpload size={15} aria-hidden='true' />
               <span className='hidden sm:inline'>ارفع محتوى</span>
@@ -83,7 +83,7 @@ const Header = () => {
         {menuOpen && (
           <nav
             aria-label='قائمة الجوال'
-            className='absolute inset-x-0 top-full mt-2 rounded-2xl border border-brand-navy/10 bg-white p-2 shadow-[var(--shadow-lift)] lg:hidden'
+            className='site-mobile-menu absolute inset-x-0 top-full mt-2 rounded-2xl border border-brand-navy/10 bg-white p-2 shadow-[var(--shadow-lift)] lg:hidden'
           >
             <ul className='flex flex-col'>
               {navItems.map(item => {

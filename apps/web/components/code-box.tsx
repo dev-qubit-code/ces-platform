@@ -15,7 +15,7 @@ const CodeBox = ({fileName, className, children, hasActionWindow}: CodeBoxProps)
         <div className='flex gap-x-3 items-center justify-start'>
           {hasActionWindow && (
             <div className='flex gap-1'>
-              <div className='w-3 h-3 rounded-full bg-[#D4A72C]' />
+              <div className='w-3 h-3 rounded-full bg-brand-gold' />
               <div className='w-3 h-3 rounded-full bg-[#F7D774]' />
               <div className='w-3 h-3 rounded-full bg-[#8EDCB5]' />
             </div>

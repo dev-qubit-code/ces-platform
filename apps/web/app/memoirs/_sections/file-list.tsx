@@ -83,9 +83,9 @@ function FileList({searchParams: sp}: FileListProps) {
           <Select label='الترتيب' options={sortOptions} value={order} onValueChange={value => setOrder(value)} outerClassName='w-40 gap-x-4 flex-row items-center' />
         </div>
         {listOfFiles.length === 0 ? (
-          <div className='flex min-h-50 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-[#1C2A39]/15 bg-[#EDF5FB] p-8 text-center'>
-            <p className='text-xl font-bold text-[#1C2A39]'>لا توجد ملازم أو ملخصات مطابقة</p>
-            <p className='text-sm text-[#1C2A39]/60'>جرّب تغيير المادة أو الدكتور أو السنة.</p>
+          <div className='flex min-h-50 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-brand-navy/15 bg-brand-paper p-8 text-center'>
+            <p className='text-xl font-bold text-brand-navy'>لا توجد ملازم أو ملخصات مطابقة</p>
+            <p className='text-sm text-brand-navy/60'>جرّب تغيير المادة أو الدكتور أو السنة.</p>
           </div>
         ) : (
           <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>

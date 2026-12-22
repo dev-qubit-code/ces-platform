@@ -35,7 +35,7 @@ function TestItem({lecturer, course, type, date, fileUrl}: TTest) {
 
   return (
     <BrandBox className='flex h-full w-full flex-col rounded-3xl p-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md'>
-      <div className='relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-[#EDF5FB] via-[#EEF5FA] to-[#DCEAF5] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'>
+      <div className='relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-brand-paper via-brand-mist to-[#DCEAF5] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'>
         <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />
         {showThumb ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -52,9 +52,9 @@ function TestItem({lecturer, course, type, date, fileUrl}: TTest) {
         )}
       </div>
       <div className='flex flex-1 flex-col p-3'>
-        <h4 className='line-clamp-2 text-lg sm:text-xl font-bold leading-8 text-[#1C2A39]'>{course}</h4>
+        <h4 className='line-clamp-2 text-lg sm:text-xl font-bold leading-8 text-brand-navy'>{course}</h4>
         <div className='mt-2 flex flex-wrap items-center gap-2'>
-          <Badge size={'lg'} className='p-2 bg-[#EDF5FB] text-text-primary text-sm'>
+          <Badge size={'lg'} className='p-2 bg-brand-paper text-text-primary text-sm'>
             {lecturer}
           </Badge>
           <Badge size='lg' variant='success-light' className='p-2 text-sm'>
@@ -73,7 +73,7 @@ function TestItem({lecturer, course, type, date, fileUrl}: TTest) {
               </Button>
             </a>
           ) : (
-            <p className='rounded-xl bg-[#EEF5FA] py-2 text-center text-xs font-bold text-[#1C2A39]/50'>الملف غير متاح حاليًا</p>
+            <p className='rounded-xl bg-brand-mist py-2 text-center text-xs font-bold text-brand-navy/50'>الملف غير متاح حاليًا</p>
           )}
         </div>
       </div>

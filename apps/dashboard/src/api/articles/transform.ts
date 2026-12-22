@@ -1,6 +1,6 @@
 import type {TPaginationResponse} from '../type';
 import type {CreateNewsInput, NewsArticle, UpdateNewsInput} from '@/feature/news/type';
-import type {ArticleApiResponse, ArticlesApiPageResponse, CreateArticleApiRequest, UpdateArticleApiRequest} from './type';
+import type {ArticleApiResponse, ArticleApiRequest, ArticlesApiPageResponse} from './type';
 
 export function articleApiToClient(article: ArticleApiResponse): NewsArticle {
   return {
@@ -19,23 +19,22 @@ export function articlesPageApiToClient(page: ArticlesApiPageResponse): TPaginat
   };
 }
 
-export function createNewsInputToApi(input: CreateNewsInput): CreateArticleApiRequest {
-  return {title: input.title, date: input.date, description: input.description};
+function toIsoDate(date: string): string {
+  const parsed = new Date(date);
+  return Number.isNaN(parsed.getTime()) ? date : parsed.toISOString();
 }
 
-export function updateNewsInputToApi(input: UpdateNewsInput): UpdateArticleApiRequest {
+// The articles endpoint reads Title, Description and Date from the query string
+// and accepts the optional cover image as multipart/form-data field "Thumbnail".
+export function articleRequestToFormData(input: CreateNewsInput | UpdateNewsInput): ArticleApiRequest {
+  const data = new FormData();
+  if (input.thumbnail) data.append('Thumbnail', input.thumbnail);
   return {
-    title: input.title,
-    date: input.date,
-    description: input.description
+    params: {
+      Title: input.title,
+      Description: input.description,
+      Date: toIsoDate(input.date)
+    },
+    data
   };
 }
-
-// export function articleRequestToFormData(request: CreateArticleApiRequest | UpdateArticleApiRequest): FormData {
-//   const formData = new FormData();
-//   formData.append('title', request.title);
-//   formData.append('description', request.description);
-//   formData.append('date', request.date);
-//   if (request.thumbnail) formData.append('thumbnail', request.thumbnail);
-//   return formData;
-// }

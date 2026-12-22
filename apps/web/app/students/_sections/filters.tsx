@@ -67,28 +67,28 @@ const Filters = ({searchParams, update}: FiltersProps) => {
   if (!isMounted) return null;
 
   return (
-    <section aria-label='تصفية حسب التقنية' className='my-6 rounded-2xl border border-[#1C2A39]/10 bg-white/70 p-3 shadow-[var(--shadow-card)] backdrop-blur-sm sm:p-4'>
+    <section aria-label='تصفية حسب التقنية' className='my-6 rounded-2xl border border-brand-navy/10 bg-white/70 p-3 shadow-[var(--shadow-card)] backdrop-blur-sm sm:p-4'>
       <div className='mb-3 flex flex-wrap items-center justify-between gap-2'>
-        <div className='flex items-center gap-2 text-[#1C2A39]'>
-          <span className='grid size-8 place-items-center rounded-lg bg-[#EDF5FB] text-[#0E4E84]'>
+        <div className='flex items-center gap-2 text-brand-navy'>
+          <span className='grid size-8 place-items-center rounded-lg bg-brand-paper text-brand-blue'>
             <IconSparkles size={16} aria-hidden='true' />
           </span>
           <span className='text-base font-bold'>التقنيات</span>
-          {!isLoading && skills.length > 0 && <span className='rounded-full bg-[#EEF5FA] px-2 py-0.5 text-xs font-bold text-[#0E4E84]'>{skills.length}</span>}
+          {!isLoading && skills.length > 0 && <span className='rounded-full bg-brand-mist px-2 py-0.5 text-xs font-bold text-brand-blue'>{skills.length}</span>}
         </div>
 
-        <div className='relative flex h-9 w-full items-center rounded-xl bg-[#EEF5FA] px-3 sm:w-56'>
-          <IconSearch size={15} className='shrink-0 text-[#1C2A39]/45' aria-hidden='true' />
+        <div className='relative flex h-9 w-full items-center rounded-xl bg-brand-mist px-3 sm:w-56'>
+          <IconSearch size={15} className='shrink-0 text-brand-navy/45' aria-hidden='true' />
           <input
             type='search'
             value={skillQuery}
             onChange={event => setSkillQuery(event.target.value)}
             placeholder='ابحث عن تقنية'
             aria-label='ابحث عن تقنية'
-            className='h-full w-full bg-transparent px-2 text-sm text-[#1C2A39] outline-none placeholder:text-[#1C2A39]/40'
+            className='h-full w-full bg-transparent px-2 text-sm text-brand-navy outline-none placeholder:text-brand-navy/40'
           />
           {skillQuery && (
-            <button type='button' onClick={() => setSkillQuery('')} aria-label='مسح البحث' className='shrink-0 cursor-pointer text-[#1C2A39]/45 hover:text-[#1C2A39]'>
+            <button type='button' onClick={() => setSkillQuery('')} aria-label='مسح البحث' className='shrink-0 cursor-pointer text-brand-navy/45 hover:text-brand-navy'>
               <IconX size={14} />
             </button>
           )}
@@ -102,7 +102,7 @@ const Filters = ({searchParams, update}: FiltersProps) => {
           ))}
         </div>
       ) : skills.length === 0 ? (
-        <p className='py-3 text-sm text-[#1C2A39]/55'>لا توجد تقنيات مسجّلة حاليًا.</p>
+        <p className='py-3 text-sm text-brand-navy/55'>لا توجد تقنيات مسجّلة حاليًا.</p>
       ) : (
         <>
           <div className='flex flex-wrap gap-2'>
@@ -114,14 +114,14 @@ const Filters = ({searchParams, update}: FiltersProps) => {
                 {skill.name}
               </SkillChip>
             ))}
-            {visibleSkills.length === 0 && <p className='py-2 text-sm text-[#1C2A39]/55'>لا توجد تقنية بهذا الاسم.</p>}
+            {visibleSkills.length === 0 && <p className='py-2 text-sm text-brand-navy/55'>لا توجد تقنية بهذا الاسم.</p>}
           </div>
 
           {!skillQuery && hiddenCount > 0 && (
             <button
               type='button'
               onClick={() => setIsExpanded(prev => !prev)}
-              className='mt-3 inline-flex cursor-pointer items-center gap-1 rounded-lg px-1 py-1 text-sm font-bold text-[#0E4E84] transition-colors hover:text-[#1C2A39]'
+              className='mt-3 inline-flex cursor-pointer items-center gap-1 rounded-lg px-1 py-1 text-sm font-bold text-brand-blue transition-colors hover:text-brand-navy'
             >
               {isExpanded ? (
                 <>
@@ -147,7 +147,7 @@ function SkillChip({active, onClick, children}: {active: boolean; onClick: () =>
       onClick={onClick}
       aria-pressed={active}
       variant={active ? 'website-purple' : 'website-white'}
-      className={cn('h-8 shrink-0 rounded-full px-3.5 text-sm font-bold transition-colors', !active && 'text-[#1C2A39]')}
+      className={cn('h-8 shrink-0 rounded-full px-3.5 text-sm font-bold transition-colors', !active && 'text-brand-navy')}
     >
       {children}
     </Button>

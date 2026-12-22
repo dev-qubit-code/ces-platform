@@ -7,7 +7,7 @@ import {STUDENT_INFOS} from '../api-endpoint';
 
 import type {TPaginationResponse} from '../type';
 
-import type {TCreateStudentInfoBody, TStudentInfoResponse, TStudentInfosParams, TUpdateStudentInfoParams} from './type';
+import type {TCreateStudentInfoBody, TStudentInfoResponse, TStudentInfoSkillResponse, TStudentInfosParams, TUpdateStudentInfoParams} from './type';
 
 import {CreateStudentInfoDtoTransform, StudentInfoDtoTransform, StudentInfosDtoTransform, UpdateStudentInfoDtoTransform} from './transform';
 
@@ -15,6 +15,19 @@ import {toast} from 'sonner';
 import type {TStudentPortfolio} from '@/feature/student-portfolios/type';
 
 export const STUDENT_INFOS_KEY = (params?: TStudentInfosParams) => ['STUDENT_INFOS', params] as const;
+export const SKILLS_KEY = ['SKILLS'] as const;
+
+async function getAllSkills() {
+  return api.get<TStudentInfoSkillResponse[]>(`${VERSION_ONE}/${STUDENT_INFOS}/skills`);
+}
+
+export function useSkills<TData = AxiosResponse<TStudentInfoSkillResponse[]>>(queryOption?: Omit<UseQueryOptions<AxiosResponse<TStudentInfoSkillResponse[]>, Error, TData>, 'queryKey' | 'queryFn'>) {
+  return useQuery<AxiosResponse<TStudentInfoSkillResponse[]>, Error, TData>({
+    ...queryOption,
+    queryKey: SKILLS_KEY,
+    queryFn: getAllSkills
+  });
+}
 
 async function getAllStudentInfos(params: TStudentInfosParams) {
   const response = await api.get<TPaginationResponse<TStudentInfoResponse>>(`${VERSION_ONE}/${STUDENT_INFOS}`, {params});

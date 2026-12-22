@@ -5,7 +5,7 @@ import {api, queryClient, VERSION_ONE} from '../instance';
 import {ARTICLES} from '../api-endpoint';
 import type {TPaginationResponse} from '../type';
 import type {CreateNewsInput, NewsArticle, UpdateNewsInput} from '@/feature/news/type';
-import {articleApiToClient, articlesPageApiToClient, createNewsInputToApi, updateNewsInputToApi} from './transform';
+import {articleApiToClient, articleRequestToFormData, articlesPageApiToClient} from './transform';
 import type {ArticleApiResponse, ArticlesApiPageResponse, TArticlesParams} from './type';
 
 export const ARTICLES_KEY = (params?: TArticlesParams) => ['ARTICLES', params] as const;
@@ -21,12 +21,14 @@ async function getArticleById(id: string): Promise<AxiosResponse<NewsArticle>> {
 }
 
 async function createArticle(input: CreateNewsInput): Promise<AxiosResponse<NewsArticle>> {
-  const response = await api.post<ArticleApiResponse>(`${VERSION_ONE}/${ARTICLES}`, createNewsInputToApi(input));
+  const {params, data} = articleRequestToFormData(input);
+  const response = await api.post<ArticleApiResponse>(`${VERSION_ONE}/${ARTICLES}`, data, {params});
   return {...response, data: articleApiToClient(response.data)};
 }
 
-async function updateArticle({id, data}: {id: string; data: UpdateNewsInput}): Promise<AxiosResponse<NewsArticle>> {
-  const response = await api.put<ArticleApiResponse>(`${VERSION_ONE}/${ARTICLES}/${id}`, updateNewsInputToApi(data));
+async function updateArticle({id, data: input}: {id: string; data: UpdateNewsInput}): Promise<AxiosResponse<NewsArticle>> {
+  const {params, data} = articleRequestToFormData(input);
+  const response = await api.put<ArticleApiResponse>(`${VERSION_ONE}/${ARTICLES}/${id}`, data, {params});
   return {...response, data: articleApiToClient(response.data)};
 }
 

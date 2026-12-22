@@ -16,9 +16,9 @@ const BannerSection = () => {
       <div className='pointer-events-none absolute -top-24 -left-16 size-64 rounded-full bg-white/35 blur-3xl' />
       <div className='relative space-y-4 sm:space-y-5 flex-2'>
         <SeasonalGreeting location='banner' />
-        <span className='inline-flex w-fit items-center gap-2 rounded-full border border-[#1C2A39]/10 bg-white/40 px-3 py-1 text-xs sm:text-sm font-bold text-[#1C2A39]/80 backdrop-blur-sm'>الرئيسية / دليل الطلاب</span>
+        <span className='inline-flex w-fit items-center gap-2 rounded-full border border-brand-navy/10 bg-white/40 px-3 py-1 text-xs sm:text-sm font-bold text-brand-navy/80 backdrop-blur-sm'>الرئيسية / دليل الطلاب</span>
         <h1 className='text-3xl sm:text-5xl lg:text-7xl font-bold'>دليـــل أعمال الطلاب</h1>
-        <p className='text-base sm:text-lg lg:text-xl max-w-xl text-[#1C2A39]/75'>مصممين، مطورين، ومهتمين بالشبكات والذكاء الاصطناعي من طلاب القسم. شوف أعمالهم وتواصل معهم مباشرة.</p>
+        <p className='text-base sm:text-lg lg:text-xl max-w-xl text-brand-navy/75'>مصممين، مطورين، ومهتمين بالشبكات والذكاء الاصطناعي من طلاب القسم. شوف أعمالهم وتواصل معهم مباشرة.</p>
         <BannerSearch path='students' />
         <Link href={'/upload?filter=portfolio'} className={cn(buttonVariants({variant: 'ghost'}), 'flex w-fit items-center gap-1.5 px-0 font-bold text-base sm:text-lg hover:bg-transparent')}>
           <IconPlus />

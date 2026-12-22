@@ -22,16 +22,16 @@ const BannerSection = () => {
       <div className='pointer-events-none absolute -top-20 -left-16 size-56 rounded-full bg-white/40 blur-3xl' />
       <div className='relative flex-2 space-y-4 sm:space-y-5'>
         <SeasonalGreeting location='banner' />
-        <span className='inline-flex w-fit items-center gap-2 rounded-full border border-[#1C2A39]/10 bg-white/45 px-3 py-1 text-xs sm:text-sm font-bold text-[#1C2A39]/80 backdrop-blur-sm'>الرئيسية / الأخبار</span>
+        <span className='inline-flex w-fit items-center gap-2 rounded-full border border-brand-navy/10 bg-white/45 px-3 py-1 text-xs sm:text-sm font-bold text-brand-navy/80 backdrop-blur-sm'>الرئيسية / الأخبار</span>
         <h1 className='text-3xl sm:text-5xl lg:text-7xl font-bold'>الأخبـــار والفعاليات</h1>
-        <p className='max-w-xl text-base sm:text-lg lg:text-xl text-[#1C2A39]/75'>دورات ومؤتمرات ومعارض الجمعية، أول ما تُعلن تلقاها هنا.</p>
+        <p className='max-w-xl text-base sm:text-lg lg:text-xl text-brand-navy/75'>دورات ومؤتمرات ومعارض الجمعية، أول ما تُعلن تلقاها هنا.</p>
       </div>
 
       <div className='relative hidden sm:block me-4 lg:me-8 shrink-0'>
         <div className='relative size-32 sm:size-40 rotate-5 overflow-hidden rounded-3xl border border-white/70 bg-white/90 shadow-[0_22px_40px_-16px_rgba(28,42,57,0.4)]'>
-          <div className='flex h-8 sm:h-10 w-full items-center justify-center bg-gradient-to-r from-[#0E4E84] to-[#1C2A39] text-base sm:text-xl font-bold text-white'>{currentDate ? monthNames[currentDate.getMonth()] : '...'}</div>
+          <div className='flex h-8 sm:h-10 w-full items-center justify-center bg-gradient-to-r from-brand-blue to-brand-navy text-base sm:text-xl font-bold text-white'>{currentDate ? monthNames[currentDate.getMonth()] : '...'}</div>
 
-          <div className='flex h-full w-full justify-center pt-5 sm:pt-8 text-3xl sm:text-5xl font-bold text-[#1C2A39]'>{currentDate ? dayNames[currentDate.getDay()] : '...'}</div>
+          <div className='flex h-full w-full justify-center pt-5 sm:pt-8 text-3xl sm:text-5xl font-bold text-brand-navy'>{currentDate ? dayNames[currentDate.getDay()] : '...'}</div>
         </div>
 
         <BrandBox variant='vanilla' className='absolute -bottom-6 -left-10 size-16 sm:size-20 shadow-lg' />

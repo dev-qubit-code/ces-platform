@@ -5,7 +5,7 @@ import {api, queryClient, VERSION_ONE} from '../instance';
 import {APPROVED, NOTES, STATUS} from '../api-endpoint';
 import type {TPaginationResponse} from '../type';
 import type {TCreateNoteBody, TCreateNoteResponse, TNoteByIdResponse, TNoteResponse, TNotesParams, TUpdateNoteBody} from './type';
-import {NOTE_STATUS, NOTE_STATUS_MAPPER, type TNoteStatus} from '@/enum/note-status.enum';
+import {NOTE_STATUS, type TNoteStatus} from '@/enum/note-status.enum';
 import {NotesDtoTransform} from './transform';
 import type {TMemoir} from '@/feature/memoirs/type';
 
@@ -22,38 +22,18 @@ async function getAllNotes(params: TNotesParams) {
   };
 }
 
-const PENDING_FETCH_SIZE = 100;
-
 async function getPendingNotes(params: TNotesParams): Promise<AxiosResponse<TPaginationResponse<TMemoir>>> {
-  const all: TNoteResponse[] = [];
-  let page = 1;
-  let totalPages: number;
-  do {
-    const response = await api.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {
-      params: {page, pageSize: PENDING_FETCH_SIZE, search: params.search}
-    });
-    all.push(...response.data.items);
-    totalPages = response.data.totalPages;
-    page += 1;
-  } while (page <= totalPages);
-
-  const pending = NotesDtoTransform(all).filter(item => item.status === NOTE_STATUS_MAPPER[NOTE_STATUS.pending]);
-  const totalCount = pending.length;
-  const totalPagesCount = Math.max(1, Math.ceil(totalCount / params.pageSize));
-  const currentPage = Math.min(params.page, totalPagesCount);
-  const start = (currentPage - 1) * params.pageSize;
-
+  // The notes endpoint supports Status filtering, so pending notes are fetched with server-side pagination.
+  const response = await api.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {
+    params: {page: params.page, pageSize: params.pageSize, search: params.search, Status: NOTE_STATUS.pending}
+  });
   return {
+    ...response,
     data: {
-      items: pending.slice(start, start + params.pageSize),
-      totalCount,
-      currentPage,
-      pageSize: params.pageSize,
-      totalPages: totalPagesCount,
-      hasPreviousPage: currentPage > 1,
-      hasNextPage: currentPage < totalPagesCount
+      ...response.data,
+      items: NotesDtoTransform(response.data.items)
     }
-  } as AxiosResponse<TPaginationResponse<TMemoir>>;
+  };
 }
 
 async function getNoteById(id: string) {

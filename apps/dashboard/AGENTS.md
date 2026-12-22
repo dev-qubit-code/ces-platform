@@ -1,128 +1,114 @@
-# Dashboard Agent Guide
+# Dashboard Agent Guide — apps/dashboard
 
-هذه الوثيقة مخصصة لوكلاء الذكاء الاصطناعي والمطورين الذين يعملون داخل
-`apps/dashboard`. يجب اعتبارها مرجعًا مختصرًا قبل تعديل أي ملف في هذا التطبيق.
+> مرجع سريع لوكلاء الذكاء الاصطناعي والمطورين داخل `apps/dashboard` (لوحة التحكم).
+> التوثيق الكامل: [`docs/dashboard.md`](../../docs/dashboard.md). اقرأ هذا الملف قبل أي تعديل وحدّثه عند تغيير معماري.
 
-## نطاق التطبيق
+## 1. الهوية والنطاق
 
-لوحة التحكم هي تطبيق React يعمل بواسطة Vite، وتستخدم:
+- لوحة تحكم SPA عربية RTL (React + Vite) لإدارة منصة CES: الاختبارات (كل/معلقة)، الملازم (كل/معلقة)، المواد، الدكاترة،
+  الأخبار، ملفات أعمال الطلاب، المستخدمين (admin فقط)، البلاغات، سجلات النظام، نبذة المطورين.
+- تتحدث مع نفس باك اند الموقع: `VITE_BACKEND_URL` + `/api/v1`. لا تسجيل مستخدمين هنا (فقط `/auth/login`).
 
-- React 19 وTypeScript.
-- React Router للمسارات والتحميل الكسول للصفحات.
-- TanStack Query لجلب البيانات وتنفيذ mutations.
-- Axios للاتصال بالـ API.
-- Zustand للحالة العامة.
-- Tailwind CSS ومكونات UI المشتركة.
-- `sonner` لإشعارات النجاح والأخطاء.
+## 2. التقنيات
 
-واجهة التطبيق عربية وتعمل باتجاه RTL. حافظ على النصوص العربية واتجاه
-`dir="rtl"` عند إضافة أو تعديل واجهات المستخدم.
+- React 19 + TypeScript + Vite + React Router 8 (`lazy` صفحات) + TanStack Query + TanStack Table + Axios + Zustand
+  + React Hook Form + Zod + Tailwind v4 + `sonner` + Recharts + `universal-cookie`.
+- الحزم المشتركة: `@repo/ui` (وأيضًا مكونات shadcn محلية في `src/components/ui`).
 
-## خريطة المجلدات
+## 3. خريطة المجلدات
 
 ```text
 src/
-├── feature/       # صفحات ومميزات المنتج
-├── api/           # API hooks والطلبات والأنواع والتحويلات
-├── components/    # مكونات مشتركة داخل dashboard
-├── routes/        # تعريف المسارات والتحميل الكسول
-├── layout/        # التخطيط العام للتطبيق
-├── middlewares/   # المصادقة واستعادة المستخدم
-├── store/         # Zustand stores
-├── hooks/         # React hooks المشتركة
-├── enum/          # القيم المحددة والأنواع المرتبطة بها
-└── lib/            # الأدوات والثوابت والإعدادات
+├── feature/           # الصفحات (Feature-Driven): panel, auth/login, tests/{all,pending}, memoirs/{all,pending},
+│                      # courses, lecturers, news, student-portfolios, users, issus, system-logs, about
+├── api/               # الـ domains (api.ts, type.ts, transform.ts, index.ts) + instance.ts + api-endpoint.ts
+├── components/        # مشتركة: app-table (DataTable), header, sidebar, ui/, form/
+├── routes/index.tsx   # المسارات + lazy + حماية الدور admin
+├── layout/app-layout.tsx
+├── middlewares/       # auth.middleware, persist-user.middleware
+├── store/             # user.store, sheet-store, dialog-store, header-store
+├── hooks/             # use-pagination, use-debounce, use-paginated-select
+├── enum/              # user-role, test-status, note-status, issus-priority
+└── lib/               # env, constant, cookies, utils, file-view, api-error
 ```
 
-## قواعد تنظيم الميزة
+تنظيم الميزة: `index.tsx` (الصفحة/الجدول + فتح Sheet/Dialog) + `helper.tsx` (أعمدة + Breadcrumb) + `type.ts` + `components/` (نماذج).
 
-ضع كل منطق مرتبط بميزة داخل `src/feature/<feature-name>`. استخدم الشكل
-التالي عند الحاجة:
+## 4. قواعد إضافة ميزة
 
-```text
-feature/<feature-name>/
-├── index.tsx       # نقطة دخول الصفحة
-├── components/     # مكونات خاصة بالميزة
-├── helper.tsx      # أعمدة الجداول والدوال المساعدة
-└── type.ts         # أنواع واجهة الميزة
-```
+1. أنشئ `src/feature/<name>/index.tsx` + `components/` + `helper.tsx` + `type.ts`.
+2. أضف طبقة API في `src/api/<domain>` بنفس النمط القائم.
+3. اربط المسار في `src/routes/index.tsx` بـ `lazy` (ومسارات admin داخل شرط `role == 'admin'`).
+4. أضف عنصر القائمة في `src/components/sidebar/sidebar-config.tsx`.
+5. شغّل lint/build/tsc.
+- لا تنقل منطق ميزة إلى `components/` العامة إلا إذا كان قابلًا لإعادة الاستخدام فعلًا.
 
-- أضف طلبات البيانات داخل `src/api/<domain>`.
-- افصل أنواع استجابة الـ API عن أنواع واجهة المستخدم عند الحاجة.
-- استخدم `transform.ts` لتحويل بيانات الـ API إلى الشكل الذي تحتاجه الواجهة.
-- اربط الصفحة في `src/routes/index.tsx` باستخدام `lazy` مثل المسارات الحالية.
-- أضف عنصر القائمة في `src/components/sidebar/sidebar-config.tsx`.
-- لا تنقل منطق ميزة إلى `components/` العامة إلا إذا كان قابلًا لإعادة
-  الاستخدام فعلًا.
+## 5. طبقة الـ API — قواعد وعقود
 
-## نمط API والبيانات
+- استخدم `api` من `src/api/instance.ts` (فيه `queryClient` و`VERSION_ONE='v1'`). **لا تنشئ axios instance جديد.**
+- `api-endpoint.ts` يحوي أسماء الموارد (`users, teachers, courses, students-infos, reports, auth, notes, tests, status, approved, articles, dashboard, logs`).
+- `VITE_BACKEND_URL` من `src/lib/env.ts` (إلزامي).
+- `queryKey` لكل resource، وبعد أي create/update/delete: `invalidateQueries({queryKey: [KEY()[0]], exact: false})` + `toast.success`.
+- الـ interceptor يعرض `toast.error`؛ لا تكرر رسالة الخطأ.
+- استجابة القوائم PagedResult: `{items, totalCount, currentPage, pageSize, totalPages, hasPreviousPage, hasNextPage}`.
+- العقود المهمة (مؤكدة من `https://ces-platform.runasp.net/openapi/v1.json` + فحص حي):
 
-عند إضافة domain جديد، اتبع النمط الموجود في `src/api/course`:
+| المجال | العقود |
+| --- | --- |
+| `auth` | `POST /auth/login` (`{email,password}` → `{token, role}`) — `GET /auth/me` → `{id,name,email,role,isActive}` |
+| `dashboard` | `GET /dashboard` → `{usersCount, teachersCount, approvedTestsCount, pendingTestsCount, notesCount, studentInfoCount, dashboardLogs, dashboardTests}` |
+| `courses` / `teachers` | CRUD كامل، الجسم `{name}` |
+| `tests` | `GET /tests` (Search, Page, PageSize, SortColumn, SortDirection, Status, TestKind, Year) — `POST /tests` (معلّق) و`POST /tests/approved` (query: `CourseId, TeacherId, TestDate, kind` + multipart `File`) — `PUT /tests/{testId}` (`{teacherId,courseId,kind,testDate}`) — `PUT /tests/{testId}/status` (`{status}`) — `GET /tests/years` متاح (غير مستخدم) |
+| `notes` | `GET /notes` (Search, Page, PageSize, SortColumn, SortDirection, Status, TeacherName, CourseName, Year) — `POST /notes` (معلّق) و`POST /notes/approved` (query: `Name, CourseId, TeacherId, Date` + multipart `File`) — `PUT /notes/{Id}` (`{name,date,courseId,teacherId}`) — `PUT /notes/{noteId}/status` (`{status}`) |
+| `articles` | `POST /articles` و`PUT /articles/{articleId}`: **query** `Title, Description, Date` + **multipart** بحقل اختياري `Thumbnail` — `GET /articles`, `GET/DELETE /articles/{id}` |
+| `student-infos` | `GET /students-infos` (`Search, Page, PageSize, SkillName`) — `GET /students-infos/skills` — `POST/PUT/DELETE` (`{name, about, major, skills: string[], sources: {name,url}[]}`) |
+| `users` | CRUD + `PUT /users/{userId}/activation` (`{isActive}`) — صفحة المستخدمين لـ admin فقط |
+| `reports` (issus) | `GET /reports`, `GET /reports/{id}`, `POST /reports` — لا تعديل/حذف في الـ API |
+| `logs` | `GET /logs?Search&Page&PageSize` |
 
-- `api.ts`: دوال الطلب وTanStack Query hooks.
-- `type.ts`: أنواع الطلبات والاستجابات.
-- `transform.ts`: تحويل البيانات عند الحاجة.
-- `index.ts`: التصدير العام عند استخدامه في هذا الـ domain.
+- **Enums**: `TestStatus` و`NoteStatus`: `0` الكل (في GET)، `1` مرفوض، `2` معلق، `3` معتمد.
+  `TestKind`: `0` شهري، `1` نصفي، `2` نهائي. `ReportPriority`: `0` منخفض، `1` متوسط، `2` عالي. `UserRole` في `enum/user-role.enum.ts`.
+- **هلع/قرارات مربوطة**:
+  - صفحة الملازم المعلقة تستخدم `Status: NOTE_STATUS.pending` (2) مع باجينيشن من الخادم (حُذف جلب كل الصفحات والفلترة المحلية).
+  - الأخبار: `articleRequestToFormData` في `api/articles/transform.ts` يبني `FormData` + `params` (Title/Description/Date ISO)،
+    ونماذج الإضافة/التعديل فيها `FileUploadField` باسم `thumbnail` (اختياري).
+  - ملفات الطلاب: `useSkills` + قائمة تقنية تصفّي بـ `SkillName` من الخادم (لا فلترة محلية).
 
-التزم بما يلي:
+## 6. المصادقة والصلاحيات
 
-- استخدم `api` من `src/api/instance.ts` بدل إنشاء Axios instance جديد.
-- عرّف `queryKey` ثابتًا لكل resource.
-- بعد نجاح create/update/delete، قم بإبطال query المرتبطة.
-- استخدم رسائل `toast` واضحة باللغة العربية.
-- أظهر حالة التحميل والخطأ بدل إرجاع واجهة نجاح وهمية.
-- لا تضع عناوين API أو الأسرار داخل الكود؛ استخدم إعدادات البيئة الحالية.
+- توكن الجلسة في كوكي `TOKEN_KEY` (تُقرأ عبر `universal-cookie`)، ويُضاف كـ `Authorization: Bearer` في `instance.ts`.
+- `middlewares/auth.middleware.tsx`: بلا توكن → `/login`؛ مع توكن → `GET /auth/me` (يعبّئ `store/user.store.ts`)؛ خطأ → `/login`.
+- `middlewares/persist-user.middleware.tsx`: لصفحة `/login`؛ توكن صالح → إعادة توجيه للرئيسية.
+- الدور `admin` يتحكم في مسار `/users` وقائمة المستخدمين. لا تغيّر تدفق auth/role بدون مراجعة `middlewares/` و`user.store.ts`.
 
-## أسلوب الكود
+## 7. أنماط الواجهة
 
-- استخدم TypeScript بصرامة وتجنب `any` وعمليات التحويل غير الضرورية.
-- استخدم alias الاستيراد `@/` من `src` بدل المسارات النسبية الطويلة.
-- حافظ على تنسيق الملفات الحالي؛ يستخدم المشروع Prettier وESLint.
-- استخدم أسماء واضحة ومتوافقة مع الملفات الموجودة.
-- اجعل المكونات صغيرة، واستخرج النماذج والمكونات المتخصصة إلى
-  `feature/<name>/components`.
-- استخدم مكونات UI الموجودة قبل إنشاء مكون مشابه جديد.
-- لا تعدل الحزم أو إعدادات monorepo إذا كان التغيير خاصًا بالـ dashboard فقط.
-- لا تغيّر سلوك الصلاحيات أو المصادقة دون مراجعة تدفق
-  `middlewares/` و`store/user.store.ts`.
+- جداول عبر `DataTable` (`components/app-table`) + أعمدة `helper.tsx` + `usePagination` + `useDebounce` + `placeholderData`.
+- Sheet (`store/sheet-store.ts`): `{title, description, content, primaryAction: {text, formId}, secondaryAction}`؛
+  النموذج يحدّث نص/تعطيل `primaryAction` أثناء `isPending`، وزر الإرسال مرتبط بـ `formId`.
+- Dialog (`store/dialog-store.ts`) للتأكيدات (اعتماد/رفض/حذف).
+- النماذج: RHF + Zod + `components/form/*` (`InputField, TextareaField, SelectField, FileUploadField`)؛
+  الخيارات الكبيرة تُحمّل تدريجيًا عبر `usePaginatedSelect` + `SelectField onLoadMore`.
+- Breadcrumb عبر `store/header-store.tsx`.
+- RTL والنصوص العربية دائمًا.
 
-## المسارات والحالة
-
-- المسارات الرئيسية معرفة في `src/routes/index.tsx`.
-- الصفحة الرئيسية هي `feature/panel`.
-- المستخدم الحالي محفوظ عبر Zustand في `src/store/user.store.ts`.
-- صلاحية `admin` تتحكم في بعض المسارات وعناصر القائمة.
-- استخدم `AppSheet` و`AppDialog` من الـ stores الحالية للنماذج والإجراءات
-  التي تتبع نمط التطبيق.
-
-## أوامر التحقق
-
-نفّذ الأوامر من جذر المستودع:
+## 8. أوامر التحقق
 
 ```bash
 pnpm --filter ces-platform-dashboard dev
 pnpm --filter ces-platform-dashboard lint
-pnpm --filter ces-platform-dashboard build
+pnpm --filter ces-platform-dashboard build     # tsc -b && vite build
 ```
 
-وعند تغيير كود مشترك أو إعدادات على مستوى المستودع، شغّل أيضًا:
+- `vercel.json`: rewrites لكل المسارات إلى `/index.html`.
+- TS صارم: `noUnusedLocals` و`noUnusedParameters` مفعّلان؛ أزل الاستيرادات غير المستخدمة.
 
-```bash
-pnpm lint
-pnpm check-types
-pnpm build
-```
+## 9. قائمة مراجعة قبل الإنهاء
 
-لا تعتبر المهمة مكتملة قبل تشغيل أصغر مجموعة أوامر تغطي التغيير. إذا فشل
-أمر بسبب مشكلة موجودة مسبقًا، اذكر الخطأ بوضوح ولا تتجاهله.
-
-## قائمة مراجعة قبل إنهاء المهمة
-
-- هل وضعت الكود في الميزة أو الـ domain الصحيح؟
-- هل حافظت على RTL والنصوص العربية؟
-- هل أضفت حالات loading وerror وempty عند الحاجة؟
-- هل تم تحديث query cache بعد mutation؟
-- هل تم ربط المسار والقائمة الجانبية؟
-- هل أضفت أو حدّثت الأنواع بدل استخدام `any`؟
-- هل شغلت lint وbuild المناسبين؟
-- هل التغيير محدود بالطلب ولا يحتوي على إعادة هيكلة غير مطلوبة؟
+- [ ] الكود في الميزة/الـ domain الصحيح، والأنواع بدل `any`.
+- [ ] `queryKey` ثابت و`invalidateQueries` بعد الـ mutations، والـ toast message واضحة.
+- [ ] حالات loading/error/empty ظاهرة (لا واجهة نجاح وهمية).
+- [ ] المسار والقائمة الجانبية مربوطان، والصلاحية (admin) محفوظة.
+- [ ] RTL ونصوص عربية.
+- [ ] لم تُرجِع الأخبار إلى JSON القديم، ولم تُعِد فلترة الملازم المعلقة محليًا.
+- [ ] شغّلت lint/build/tsc، وحدّثت هذا الملف و`docs/dashboard.md` عند تغيير معماري.

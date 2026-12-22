@@ -5,6 +5,7 @@ export type TStudentInfosParams = {
   search?: string;
   page: number;
   pageSize: number;
+  SkillName?: string;
 };
 
 export type TUpdateStudentInfoParams = {

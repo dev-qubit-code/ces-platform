@@ -80,7 +80,7 @@ export default function ExamForm({onPendingChange}: {onPendingChange?: (pending:
         />
         <Input label='تاريخ الاختبار' type='date' value={testDate} onChange={e => setTestDate(e.target.value)} disabled={isLoading} />
         <div className='flex w-full flex-col gap-2 md:col-span-2'>
-          <label htmlFor='exam-file' className='text-base leading-4.75 font-bold text-[#1C2A39]'>
+          <label htmlFor='exam-file' className='text-base leading-4.75 font-bold text-brand-navy'>
             ملف الاختبار (صورة أو PDF)
           </label>
           <input
@@ -93,11 +93,11 @@ export default function ExamForm({onPendingChange}: {onPendingChange?: (pending:
               setFile(e.target.files?.[0] ?? null);
               setError('');
             }}
-            className={cn('file:me-3 file:cursor-pointer file:rounded-xl file:border-0 file:bg-[#1C2A39] file:px-4 file:py-2 file:text-white', InputClassName)}
+            className={cn('file:me-3 file:cursor-pointer file:rounded-xl file:border-0 file:bg-brand-navy file:px-4 file:py-2 file:text-white', InputClassName)}
           />
           {file && (
-            <p className='text-sm text-[#1C2A39]/60'>
-              الملف المختار: <span className='font-bold text-[#1C2A39]'>{file.name}</span> ({(file.size / 1024 / 1024).toFixed(2)} ميجابايت)
+            <p className='text-sm text-brand-navy/60'>
+              الملف المختار: <span className='font-bold text-brand-navy'>{file.name}</span> ({(file.size / 1024 / 1024).toFixed(2)} ميجابايت)
             </p>
           )}
         </div>

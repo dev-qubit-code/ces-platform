@@ -23,7 +23,7 @@ export interface TStudent {
 function StudentItem({name, id, major, technology, bio, whatsappNumber}: TStudent) {
   return (
     <BrandBox className='flex h-full w-full flex-col rounded-3xl p-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md'>
-      <div className='relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-[#EDF5FB] via-[#EEF5FA] to-[#DCEAF5] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'>
+      <div className='relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-brand-paper via-brand-mist to-[#DCEAF5] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'>
         <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />
         <Image src={PaperBg} alt='Paper bg' className='relative h-full w-full object-contain p-2 drop-shadow-md' />
       </div>
@@ -33,8 +33,8 @@ function StudentItem({name, id, major, technology, bio, whatsappNumber}: TStuden
             {name.charAt(0).toUpperCase()}
           </BrandBox>
           <div className='min-w-0 flex-1'>
-            <h4 className='line-clamp-1 text-xl sm:text-2xl font-bold text-[#1C2A39]'>{name}</h4>
-            <Badge size='lg' className='mt-1 rounded-lg bg-[#EEF5FA] text-[#0E4E84]'>
+            <h4 className='line-clamp-1 text-xl sm:text-2xl font-bold text-brand-navy'>{name}</h4>
+            <Badge size='lg' className='mt-1 rounded-lg bg-brand-mist text-brand-blue'>
               {major}
             </Badge>
           </div>
@@ -45,12 +45,12 @@ function StudentItem({name, id, major, technology, bio, whatsappNumber}: TStuden
         {technology.length > 0 && (
           <div className='mb-3 flex flex-wrap items-center gap-2'>
             {technology.slice(0, 4).map(tech => (
-              <Badge key={tech} size='lg' className='rounded-lg bg-[#EEF5FA] p-2.5 text-sm font-bold text-[#0E4E84]'>
+              <Badge key={tech} size='lg' className='rounded-lg bg-brand-mist p-2.5 text-sm font-bold text-brand-blue'>
                 {tech}
               </Badge>
             ))}
             {technology.length > 4 && (
-              <Badge size='lg' className='rounded-lg bg-[#EEF5FA] p-2.5 text-sm font-bold text-[#1C2A39]/70'>
+              <Badge size='lg' className='rounded-lg bg-brand-mist p-2.5 text-sm font-bold text-brand-navy/70'>
                 +{technology.length - 4}
               </Badge>
             )}

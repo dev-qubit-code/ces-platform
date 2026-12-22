@@ -5,7 +5,7 @@ export default function Loading() {
     <div className='custom-container' aria-busy='true'>
       <BannerSkeleton />
       <div className='mt-10 flex flex-col items-stretch gap-5 lg:flex-row lg:items-start'>
-        <div className='flex-1 space-y-4 rounded-2xl border border-[#1C2A39]/5 bg-white p-4 shadow-[var(--shadow-card)] sm:p-7'>
+        <div className='flex-1 space-y-4 rounded-2xl border border-brand-navy/5 bg-white p-4 shadow-[var(--shadow-card)] sm:p-7'>
           <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5'>
             <Skeleton className='h-13.5 rounded-2xl' />
             <Skeleton className='h-13.5 rounded-2xl' />
@@ -15,7 +15,7 @@ export default function Loading() {
           <Skeleton className='h-13.5 rounded-2xl' />
           <Skeleton className='h-11 w-full rounded-xl sm:w-36' />
         </div>
-        <div className='relative w-full space-y-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#123b61] to-[#1C2A39] p-5 lg:max-w-90'>
+        <div className='relative w-full space-y-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#123b61] to-brand-navy p-5 lg:max-w-90'>
           <div className='brand-grid pointer-events-none absolute inset-0 opacity-50' />
           <div className='relative space-y-4'>
             <Skeleton tone='dark' className='h-7 w-44 rounded-xl' />

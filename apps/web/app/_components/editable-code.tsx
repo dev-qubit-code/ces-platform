@@ -57,7 +57,7 @@ export default function EditableCode({initialCode, path, language = 'typescript'
     <div className='overflow-hidden rounded-xl bg-transparent'>
       {onRun && (
         <div className='flex h-10 items-center justify-end border-b border-[#2E2F34] px-4'>
-          <button type='button' onClick={handleRun} disabled={isRunning} className='rounded-md bg-[#D4A72C] px-3 py-1 text-xs font-medium text-black transition hover:bg-[#B98F20] disabled:cursor-not-allowed disabled:opacity-50'>
+          <button type='button' onClick={handleRun} disabled={isRunning} className='rounded-md bg-brand-gold px-3 py-1 text-xs font-medium text-black transition hover:bg-[#B98F20] disabled:cursor-not-allowed disabled:opacity-50'>
             {isRunning ? 'Running...' : 'Run →'}
           </button>
         </div>

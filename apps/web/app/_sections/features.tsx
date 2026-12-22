@@ -124,7 +124,7 @@ const FeaturesSection = async () => {
                   ) : (
                     listOfMemorize.map((item, index) => (
                       <div key={index} className='frag-row'>
-                        <span className='grid size-7 shrink-0 place-items-center rounded-lg bg-[#EEF5FA] text-[#0E4E84]'>
+                        <span className='grid size-7 shrink-0 place-items-center rounded-lg bg-brand-mist text-brand-blue'>
                           <IconBook2 size={14} aria-hidden='true' />
                         </span>
                         <span className='min-w-0 flex-1'>

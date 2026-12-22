@@ -57,7 +57,7 @@ const Filters = ({params, updateParams}: FiltersProps) => {
     <BrandBox className='-mx-3 w-[calc(100%+1.5rem)] space-y-4 rounded-none border-x-0 px-4 py-5 md:mx-0 md:w-full md:rounded-2xl md:border-x md:px-5 md:py-4 lg:max-w-80'>
       <div className='flex justify-between items-center mb-4'>
         <h5 className='text-2xl font-bold'>تصفية</h5>
-        <Button variant={'link'} className={'text-[#0E4E84]'} onClick={handleClearFilters}>
+        <Button variant={'link'} className={'text-brand-blue'} onClick={handleClearFilters}>
           مسح الكل
         </Button>
       </div>
@@ -80,7 +80,7 @@ const Filters = ({params, updateParams}: FiltersProps) => {
             }}
           />
           {!isKnownCourse && (
-            <div className='flex items-center justify-between gap-2 rounded-xl bg-[#EEF5FA] px-3 py-2 text-sm text-[#1C2A39]'>
+            <div className='flex items-center justify-between gap-2 rounded-xl bg-brand-mist px-3 py-2 text-sm text-brand-navy'>
               <span className='min-w-0 truncate'>
                 بحث: <span className='font-bold'>{courseFilter}</span>
               </span>
@@ -91,7 +91,7 @@ const Filters = ({params, updateParams}: FiltersProps) => {
                   setCourseFilter('all');
                   updateParams({search: undefined, page: 1});
                 }}
-                className='shrink-0 cursor-pointer text-[#1C2A39]/50 hover:text-[#1C2A39]'
+                className='shrink-0 cursor-pointer text-brand-navy/50 hover:text-brand-navy'
               >
                 <IconX size={15} />
               </button>
@@ -101,7 +101,7 @@ const Filters = ({params, updateParams}: FiltersProps) => {
       )}
       {/* Level test type */}
       <div className='flex flex-col gap-2'>
-        <label className='text-base leading-4.75 font-bold text-[#1C2A39]'>نوع الاختبار</label>
+        <label className='text-base leading-4.75 font-bold text-brand-navy'>نوع الاختبار</label>
         <div>
           {testTypes.map(testType => {
             return (

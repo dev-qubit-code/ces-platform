@@ -11,7 +11,7 @@ export function Skeleton({className, tone = 'light', ...props}: SkeletonProps) {
 
 export function BannerSkeleton({className, search = false}: {className?: string; search?: boolean}) {
   return (
-    <div className={cn('relative min-h-72 w-full overflow-hidden rounded-[40px] bg-gradient-to-br from-[#123b61] to-[#1C2A39] p-6 sm:min-h-80 sm:p-8 lg:p-12', className)}>
+    <div className={cn('relative min-h-72 w-full overflow-hidden rounded-[40px] bg-gradient-to-br from-[#123b61] to-brand-navy p-6 sm:min-h-80 sm:p-8 lg:p-12', className)}>
       <div className='brand-grid pointer-events-none absolute inset-0 opacity-60' />
       <div className='relative flex h-full flex-col justify-center gap-4 sm:gap-5'>
         <Skeleton tone='dark' className='h-7 w-36 rounded-full' />
@@ -26,7 +26,7 @@ export function BannerSkeleton({className, search = false}: {className?: string;
 
 export function FilterPanelSkeleton({rows = 3}: {rows?: number}) {
   return (
-    <div className='w-full space-y-4 rounded-2xl border border-[#1C2A39]/5 bg-white p-5 shadow-[var(--shadow-card)] lg:max-w-80'>
+    <div className='w-full space-y-4 rounded-2xl border border-brand-navy/5 bg-white p-5 shadow-[var(--shadow-card)] lg:max-w-80'>
       <div className='mb-4 flex items-center justify-between'>
         <Skeleton className='h-7 w-20' />
         <Skeleton className='h-5 w-14' />

@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Seasonal theme tokens + the few rules Tailwind utilities can't express:
+   per-theme brand tokens, the page pattern/body wash, the big hero/footer/intro
+   gradients, and the closing-scene colors driven by GSAP.
+   Everything else follows the tokens through normal Tailwind classes.
+   ========================================================================== */
+
+html[data-theme='ramadan'] {
+  --color-brand-navy: #1a1f3d;
+  --color-brand-blue: #4a3b86;
+  --color-brand-gold: #e8b93a;
+  --color-brand-paper: #f5f1e7;
+  --color-brand-mist: #ece4d2;
+  --season-deep: #0f1230;
+  --season-bright: #5a4a8a;
+  --season-glow: rgba(232, 185, 58, 0.3);
+  --season-border: rgba(232, 185, 58, 0.32);
+  --season-body-wash: rgba(74, 59, 134, 0.14);
+  --season-body-wash-2: rgba(232, 185, 58, 0.16);
+  --season-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e8b93a' stroke-opacity='0.24' stroke-width='1'%3E%3Cpath d='M36 14l5.5 16.5L58 36l-16.5 5.5L36 58l-5.5-16.5L14 36l16.5-5.5z'/%3E%3Ccircle cx='36' cy='36' r='2.5' fill='%23e8b93a' fill-opacity='0.32' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --season-pattern-size: 72px 72px;
+}
+
+html[data-theme='eid-fitr'] {
+  --color-brand-navy: #0f3d2e;
+  --color-brand-blue: #1f6b4a;
+  --color-brand-gold: #d4a72c;
+  --color-brand-paper: #f0f7f2;
+  --color-brand-mist: #e3f0e8;
+  --season-deep: #0a2e1f;
+  --season-bright: #2d8a60;
+  --season-glow: rgba(212, 167, 44, 0.3);
+  --season-border: rgba(31, 107, 74, 0.24);
+  --season-body-wash: rgba(31, 107, 74, 0.12);
+  --season-body-wash-2: rgba(212, 167, 44, 0.16);
+  --season-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%231f6b4a' stroke-opacity='0.2' stroke-width='1'%3E%3Cpath d='M32 4L60 32 32 60 4 32z'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23d4a72c' fill-opacity='0.34' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --season-pattern-size: 64px 64px;
+}
+
+html[data-theme='eid-adha'] {
+  --color-brand-navy: #1c3a32;
+  --color-brand-blue: #2a6b5a;
+  --color-brand-gold: #c9a227;
+  --color-brand-paper: #f1f6f4;
+  --color-brand-mist: #e5efea;
+  --season-deep: #0e2420;
+  --season-bright: #3d8a74;
+  --season-glow: rgba(201, 162, 39, 0.3);
+  --season-border: rgba(42, 107, 90, 0.24);
+  --season-body-wash: rgba(42, 107, 90, 0.12);
+  --season-body-wash-2: rgba(201, 162, 39, 0.16);
+  --season-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%232a6b5a' stroke-opacity='0.2' stroke-width='1'%3E%3Cpath d='M32 4L60 32 32 60 4 32z'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23c9a227' fill-opacity='0.34' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --season-pattern-size: 64px 64px;
+}
+
+html[data-theme='exams'] {
+  --color-brand-navy: #1c2a39;
+  --color-brand-blue: #b45309;
+  --color-brand-gold: #f59e0b;
+  --color-brand-paper: #fff7ed;
+  --color-brand-mist: #ffedd5;
+  --season-deep: #2a1e10;
+  --season-bright: #d97706;
+  --season-glow: rgba(245, 158, 11, 0.28);
+  --season-border: rgba(180, 83, 9, 0.22);
+  --season-body-wash: rgba(180, 83, 9, 0.1);
+  --season-body-wash-2: rgba(245, 158, 11, 0.16);
+  --season-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M0 47.5h48' stroke='%23b45309' stroke-opacity='0.16'/%3E%3Cpath d='M48 0v48' stroke='%23b45309' stroke-opacity='0.08'/%3E%3C/svg%3E");
+  --season-pattern-size: 48px 48px;
+}
+
+html[data-theme='new-year'] {
+  --color-brand-navy: #1c1c2e;
+  --color-brand-blue: #b91c1c;
+  --color-brand-gold: #facc15;
+  --color-brand-paper: #fef2f2;
+  --color-brand-mist: #fde4e4;
+  --season-deep: #0a0a18;
+  --season-bright: #c94a4a;
+  --season-glow: rgba(250, 204, 21, 0.28);
+  --season-border: rgba(185, 28, 28, 0.22);
+  --season-body-wash: rgba(127, 29, 29, 0.1);
+  --season-body-wash-2: rgba(250, 204, 21, 0.16);
+  --season-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23d4a72c' fill-opacity='0.35'%3E%3Ccircle cx='12' cy='18' r='1.5'/%3E%3Ccircle cx='56' cy='10' r='1'/%3E%3Ccircle cx='40' cy='44' r='1.6'/%3E%3Ccircle cx='70' cy='60' r='1.2'/%3E%3Ccircle cx='20' cy='68' r='1'/%3E%3C/g%3E%3Cpath d='M64 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' fill='%23facc15' fill-opacity='0.3'/%3E%3C/svg%3E");
+  --season-pattern-size: 80px 80px;
+}
+
+/* ---------- page background, header, footer ---------- */
+html[data-theme]:not([data-theme='default']) body {
+  background-color: var(--color-brand-paper);
+  background-image:
+    radial-gradient(920px 440px at 50% 0%, var(--season-body-wash), transparent 70%),
+    radial-gradient(760px 420px at 100% 100%, var(--season-body-wash-2), transparent 72%),
+    var(--season-pattern);
+  background-size: auto, auto, var(--season-pattern-size);
+}
+
+html[data-theme]:not([data-theme='default']) .site-header-shell {
+  background: linear-gradient(105deg, var(--season-deep), var(--color-brand-navy) 46%, var(--color-brand-blue));
+  border-color: var(--season-border);
+}
+
+html[data-theme]:not([data-theme='default']) .site-footer {
+  background:
+    radial-gradient(70% 55% at 50% 0%, var(--season-glow), transparent 70%),
+    linear-gradient(180deg, var(--season-deep) 0%, var(--color-brand-navy) 62%, #070b12 100%);
+}
+
+/* ---------- accent wordmarks ---------- */
+html[data-theme] .foot-word {
+  background-image: linear-gradient(180deg, #ffffff 22%, var(--color-brand-gold) 100%);
+}
+
+html[data-theme]:not([data-theme='default']) .foot-word.seasonal-foot-word {
+  height: 1.2em;
+  padding-bottom: 0.05em;
+  font-size: clamp(64px, 20vw, 300px);
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+html[data-theme] .hero-word-gold {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-brand-gold) 62%, white) 10%, var(--color-brand-gold) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- hero, page hero, intro curtain ---------- */
+html[data-theme]:not([data-theme='default']) .hero-bg {
+  background:
+    radial-gradient(52% 26% at 50% 58%, var(--season-glow), transparent 72%),
+    linear-gradient(
+      180deg,
+      var(--season-deep) 0%,
+      var(--color-brand-navy) 20%,
+      var(--season-bright) 58%,
+      var(--color-brand-blue) 76%,
+      color-mix(in srgb, var(--color-brand-blue) 42%, white) 90%,
+      var(--color-brand-paper) 100%
+    );
+}
+
+html[data-theme]:not([data-theme='default']) .hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--season-pattern);
+  background-size: var(--season-pattern-size);
+  -webkit-mask-image: linear-gradient(180deg, black 0%, black 40%, transparent 72%);
+  mask-image: linear-gradient(180deg, black 0%, black 40%, transparent 72%);
+}
+
+html[data-theme]:not([data-theme='default']) .page-hero {
+  background:
+    var(--season-pattern) 0 0 / var(--season-pattern-size),
+    radial-gradient(60% 80% at 85% 20%, var(--season-glow), transparent 70%),
+    linear-gradient(180deg, var(--season-deep) 0%, var(--color-brand-navy) 48%, var(--color-brand-blue) 128%);
+}
+
+html[data-theme]:not([data-theme='default']) .intro-panel {
+  background:
+    radial-gradient(60% 70% at 70% 30%, var(--season-glow), transparent 70%),
+    linear-gradient(180deg, var(--season-deep) 0%, var(--color-brand-navy) 100%);
+}
+
+/* ---------- closing scene ("جرّب البحث الآن") ----------
+   GSAP floods the dawn ground (brand gold) then the night ground. These colors
+   were hardcoded to the default palette, so they follow the theme tokens here. */
+html[data-theme]:not([data-theme='default']) .lf-ground-night,
+html[data-theme]:not([data-theme='default']) .lf-night-fill {
+  background: var(--season-deep);
+}
+
+html[data-theme]:not([data-theme='default']) .lf-halo {
+  background: color-mix(in srgb, var(--color-brand-gold) 58%, white);
+}
+
+html[data-theme]:not([data-theme='default']) .lf-line .lf-key {
+  color: var(--color-brand-paper) !important;
+}
+
+/* ---------- decoration keyframes (used via animate-twinkle/float/sway/soft-pulse) ---------- */
+@keyframes season-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes season-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(1.5deg);
+  }
+}
+
+@keyframes season-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes season-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}

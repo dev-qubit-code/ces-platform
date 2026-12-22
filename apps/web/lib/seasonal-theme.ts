@@ -44,7 +44,6 @@ function inAnnualWindow(date: Date, w: AnnualWindow): boolean {
   const d = date.getDate();
   // handle wrap-around (Dec -> Jan)
   if (w.startMonth > w.endMonth) {
-    // window crosses year boundary
     if (m > w.startMonth || (m === w.startMonth && d >= w.startDay)) return true;
     if (m < w.endMonth || (m === w.endMonth && d <= w.endDay)) return true;
     return false;
@@ -56,11 +55,12 @@ function inAnnualWindow(date: Date, w: AnnualWindow): boolean {
 }
 
 export function resolveSeasonalTheme(date: Date = new Date()): SeasonalTheme {
+  return "ramadan"
   const hijri = getHijriParts(date);
   // Ramadan: Hijri month 9
   if (hijri.month === 9) return 'ramadan';
 
-  // Eid al-Fitr: 1-3 Shawwal (Hijri month 10)
+  // Eid al-Fitr: 1-5 Shawwal (Hijri month 10)
   if (hijri.month === 10 && hijri.day >= 1 && hijri.day <= 5) return 'eid-fitr';
 
   // Eid al-Adha: 9-13 Dhu al-Hijjah (Hijri month 12) — includes Arafah day
@@ -77,15 +77,15 @@ export function resolveSeasonalTheme(date: Date = new Date()): SeasonalTheme {
 export function themeLabel(theme: SeasonalTheme): string {
   switch (theme) {
     case 'ramadan':
-      return 'رمضان';
+      return 'رمضان المبارك';
     case 'eid-fitr':
-      return 'عيد الفطر';
+      return 'عيد الفطر المبارك';
     case 'eid-adha':
-      return 'عيد الأضحى';
+      return 'عيد الأضحى المبارك';
     case 'exams':
       return 'فترة الاختبارات';
     case 'new-year':
-      return 'رأس السنة';
+      return 'رأس السنة الميلادية';
     default:
       return 'عادي';
   }

@@ -13,82 +13,47 @@ import {TEST_STATUS} from '@/enum/test-status.enum';
 
 export const NOTES_KEY = (params?: TNotesParams) => ['NOTES', params] as const;
 
-// The public notes endpoint has no status filter, so every page is fetched and approved notes are filtered here.
+// The public site shows approved notes only; the API filters by Status, course, teacher, year and sorting.
 const NOTE_STATUS_APPROVED = TEST_STATUS.approved;
-const NOTES_FETCH_SIZE = 100;
 
-type NotesFetcher = (page: number, pageSize: number) => Promise<AxiosResponse<TPaginationResponse<TNoteResponse>>>;
-
-async function fetchApprovedNotes(fetcher: NotesFetcher, search?: string): Promise<TNoteResponse[]> {
-  const approved: TNoteResponse[] = [];
-  let page = 1;
-  let totalPages = 1;
-
-  do {
-    const response = await fetcher(page, NOTES_FETCH_SIZE);
-    approved.push(...response.data.items.filter(item => item.status === NOTE_STATUS_APPROVED));
-    totalPages = response.data.totalPages;
-    page += 1;
-  } while (page <= totalPages);
-
-  return approved;
-}
-
-function toApprovedPage(items: TNoteResponse[], params: TNotesParams): TPaginationResponse<TMemories> {
-  const pageSize = params.pageSize || 10;
-  const totalCount = items.length;
-  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
-  const page = Math.min(Math.max(1, params.page || 1), totalPages);
-  const start = (page - 1) * pageSize;
-
+function buildNotesQuery(params: TNotesParams) {
+  const year = params.Year !== undefined && params.Year !== null && !Number.isNaN(params.Year) ? params.Year : undefined;
   return {
-    items: NotesDtoTransform(items.slice(start, start + pageSize)),
-    totalCount,
-    currentPage: page,
-    pageSize,
-    totalPages,
-    hasPreviousPage: page > 1,
-    hasNextPage: page < totalPages
+    page: params.page || 1,
+    pageSize: params.pageSize || 10,
+    search: params.search?.trim() || undefined,
+    Status: NOTE_STATUS_APPROVED,
+    CourseName: params.CourseName && params.CourseName !== 'all' ? params.CourseName : undefined,
+    TeacherName: params.TeacherName && params.TeacherName !== 'all' ? params.TeacherName : undefined,
+    Year: year,
+    SortColumn: params.SortColumn,
+    SortDirection: params.SortDirection
   };
 }
 
-async function getAllNotes(params: TNotesParams) {
-  const items = await fetchApprovedNotes((page, pageSize) => clientApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {params: {page, pageSize, search: params.search}}), params.search);
-  const filtered = items.filter(item => {
-    if (params.CourseName && params.CourseName !== 'all' && item.courseName !== params.CourseName) return false;
-    if (params.TeacherName && params.TeacherName !== 'all' && item.teacherName !== params.TeacherName) return false;
-    if (params.Year !== undefined && params.Year !== null && !Number.isNaN(params.Year)) {
-      const itemYear = new Date(item.date).getFullYear();
-      if (Number.isNaN(itemYear) || itemYear !== params.Year) return false;
-    }
-    return true;
-  });
+async function getAllNotes(params: TNotesParams): Promise<AxiosResponse<TPaginationResponse<TMemories>>> {
+  const response = await clientApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {params: buildNotesQuery(params)});
   return {
-    data: toApprovedPage(filtered, params)
-  } as AxiosResponse<TPaginationResponse<TMemories>>;
+    ...response,
+    data: {
+      ...response.data,
+      items: NotesDtoTransform(response.data.items)
+    }
+  };
 }
 
-export async function getAllNotesByServer(params: TNotesParams, token?: string) {
-  const items = await fetchApprovedNotes(
-    (page, pageSize) =>
-      serverApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {
-        params: {page, pageSize, search: params.search},
-        headers: {Authorization: token ? `Bearer ${token}` : undefined}
-      }),
-    params.search
-  );
-  const filtered = items.filter(item => {
-    if (params.CourseName && params.CourseName !== 'all' && item.courseName !== params.CourseName) return false;
-    if (params.TeacherName && params.TeacherName !== 'all' && item.teacherName !== params.TeacherName) return false;
-    if (params.Year !== undefined && params.Year !== null && !Number.isNaN(params.Year)) {
-      const itemYear = new Date(item.date).getFullYear();
-      if (Number.isNaN(itemYear) || itemYear !== params.Year) return false;
-    }
-    return true;
+export async function getAllNotesByServer(params: TNotesParams, token?: string): Promise<AxiosResponse<TPaginationResponse<TMemories>>> {
+  const response = await serverApi.get<TPaginationResponse<TNoteResponse>>(`${VERSION_ONE}/${NOTES}`, {
+    params: buildNotesQuery(params),
+    headers: token ? {Authorization: `Bearer ${token}`} : {}
   });
   return {
-    data: toApprovedPage(filtered, params)
-  } as AxiosResponse<TPaginationResponse<TMemories>>;
+    ...response,
+    data: {
+      ...response.data,
+      items: NotesDtoTransform(response.data.items)
+    }
+  };
 }
 
 async function getNoteById(id: string) {

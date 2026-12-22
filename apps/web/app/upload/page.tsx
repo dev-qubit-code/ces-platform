@@ -70,7 +70,7 @@ function UploadContent() {
         <div className='brand-dots pointer-events-none absolute inset-0 opacity-40' />
         <div className='pointer-events-none absolute -top-20 -left-16 size-56 rounded-full bg-white/40 blur-3xl' />
         <div className='relative flex-2 space-y-4 sm:space-y-5'>
-          <span className='inline-flex w-fit items-center gap-2 rounded-full border border-[#1C2A39]/10 bg-white/45 px-3 py-1 text-xs sm:text-sm font-bold text-[#1C2A39]/80 backdrop-blur-sm'>الرئيسية / الرفع والمشاركة</span>
+          <span className='inline-flex w-fit items-center gap-2 rounded-full border border-brand-navy/10 bg-white/45 px-3 py-1 text-xs sm:text-sm font-bold text-brand-navy/80 backdrop-blur-sm'>الرئيسية / الرفع والمشاركة</span>
           <h1 className='mb-4 text-4xl font-bold sm:text-5xl md:text-7xl'>شـــارك زملاءك</h1>
           <p className='max-w-2xl text-base leading-relaxed sm:text-lg md:text-xl'>بدون تسجيل دخول. كل ما ترفعه يراجعه فريق الجمعية قبل ما يظهر للطلاب لضمان الجودة والفائدة.</p>
         </div>
@@ -88,8 +88,8 @@ function UploadContent() {
         <UploadTypeCard title='ملف أعمال' subtitle='أضف بياناتك لدليل الطلاب' icon={<IconBriefcase size={28} stroke={2} />} isActive={activeType === 'portfolio'} onClick={() => handleTypeChange('portfolio')} />
       </div>
       <BrandBox variant='default' className='p-4 sm:p-8 md:p-10'>
-        <div className='mb-6 sm:mb-8 border-b border-[#1C2A39]/10 pb-4 sm:pb-6'>
-          <h2 className='text-2xl sm:text-3xl font-bold text-[#1C2A39]'>
+        <div className='mb-6 sm:mb-8 border-b border-brand-navy/10 pb-4 sm:pb-6'>
+          <h2 className='text-2xl sm:text-3xl font-bold text-brand-navy'>
             {activeType === 'exam' && 'تفاصيل الاختبار'}
             {activeType === 'memoir' && 'تفاصيل الملزمة'}
             {activeType === 'portfolio' && 'ملف الأعمال (Portfolio)'}

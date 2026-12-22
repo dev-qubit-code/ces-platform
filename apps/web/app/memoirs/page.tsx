@@ -33,7 +33,7 @@ const page = () => {
       <BannerSection />
       <MemoirsClient />
       <BrandBox variant='black' className='relative overflow-hidden p-6 sm:p-8 flex flex-col md:flex-row gap-5 items-start md:items-center justify-between rounded-3xl'>
-        <div className='pointer-events-none absolute -top-16 -left-10 size-48 rounded-full bg-[#D4A72C]/20 blur-3xl' />
+        <div className='pointer-events-none absolute -top-16 -left-10 size-48 rounded-full bg-brand-gold/20 blur-3xl' />
         <div className='relative space-y-3'>
           <h3 className='text-2xl sm:text-4xl font-bold'>عندك ملخص أو أي شي يهم الطالب؟</h3>
           <p className='text-sm sm:text-base text-white/75'>ملزمة، ملخص، شرائح، أو أسئلة مراجعة — شاركها مع زملائك. يراجعها فريق الجمعية وينشرها.</p>

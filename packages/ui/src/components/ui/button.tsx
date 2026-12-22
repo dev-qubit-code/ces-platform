@@ -12,13 +12,13 @@ const buttonVariants = cva("group/button inline-flex shrink-0 items-center justi
       ghost: 'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
       destructive: 'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40',
       link: 'text-primary underline-offset-4 hover:underline',
-      'website-primary': 'px-4! py-5 bg-[#1670B8] shadow-[0_6px_0_#0E4E84,inset_10px_10px_20px_rgba(255,255,255,0.258824),inset_-10px_-12px_22px_rgba(6,58,104,0.4)] rounded-[22px] text-white',
-      'website-white': 'px-4! py-5 bg-[#EEF5FA] shadow-[0_5px_0_#C7DAEA,inset_4px_4px_8px_rgba(255,255,255,0.8)] rounded-[15px] text-[#1C2A39]',
+      'website-primary': 'px-4! py-5 bg-brand-blue shadow-[0_6px_0_var(--color-brand-navy),inset_10px_10px_20px_rgba(255,255,255,0.22),inset_-10px_-12px_22px_rgba(0,0,0,0.28)] rounded-[22px] text-white',
+      'website-white': 'px-4! py-5 bg-brand-mist shadow-[0_5px_0_color-mix(in_srgb,var(--color-brand-blue)_25%,white),inset_4px_4px_8px_rgba(255,255,255,0.8)] rounded-[15px] text-brand-navy',
       'website-secondary': 'bg-website-secondary text-website-secondary-foreground hover:bg-website-secondary/80',
       'website-destructive': 'bg-website-destructive text-website-destructive-foreground hover:bg-website-destructive/80',
-      'website-ice-cream': 'px-4! py-5 bg-[#F7D774] drop-shadow-[0_5px_1px_#CFA52A] shadow-md shadow-[#BE8C0A47] rounded-2xl text-black',
-      'website-vanilla': 'px-4! py-5 bg-[#FFB79C] drop-shadow-[0_5px_1px_#DB7653] shadow-md shadow-[#D7644147] rounded-2xl text-black',
-      'website-purple': 'px-4! py-5 bg-[#5B3FC4] drop-shadow-[0_5px_1px_#3E2896] shadow-md shadow-[#FFFFFF33] rounded-2xl text-white'
+      'website-ice-cream': 'px-4! py-5 bg-brand-gold drop-shadow-[0_5px_1px_var(--color-brand-navy)] shadow-md shadow-brand-gold/25 rounded-2xl text-brand-navy',
+      'website-vanilla': 'px-4! py-5 bg-brand-gold drop-shadow-[0_5px_1px_var(--color-brand-navy)] shadow-md shadow-brand-gold/25 rounded-2xl text-brand-navy',
+      'website-purple': 'px-4! py-5 bg-brand-blue drop-shadow-[0_5px_1px_var(--color-brand-navy)] shadow-md shadow-white/20 rounded-2xl text-white'
     },
     size: {
       default: 'h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2',

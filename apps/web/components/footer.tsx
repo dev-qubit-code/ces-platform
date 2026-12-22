@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import CESLogo from '@/public/ces-logo.png';
 import FooterYear from './footer-year';
+import {SeasonalFooterHeadline, SeasonalFooterWord} from './seasonal-footer';
 
 const siteLinks = [
   {title: 'الرئيسية', href: '/'},
@@ -20,14 +21,14 @@ const societyLinks = [
 
 const Footer = () => {
   return (
-    <footer className='relative flex min-h-[100svh] flex-col overflow-hidden bg-brand-navy text-white/70'>
+    <footer className='site-footer relative z-10 flex min-h-[100svh] flex-col overflow-hidden bg-brand-navy text-white/70'>
       <div className='hero-grain pointer-events-none absolute inset-0 opacity-10' aria-hidden='true' />
       <div className='wrap-wide relative flex flex-1 flex-col pt-[clamp(64px,7vw,112px)]'>
         <div className='grid gap-x-[clamp(48px,7.5vw,112px)] gap-y-10 md:grid-cols-[minmax(0,1fr)_max-content_max-content]'>
           <div>
             <Image src={CESLogo} alt='شعار جمعية هندسة الحاسوب' width={40} height={40} className='size-10 rounded-xl bg-white object-contain p-1' />
             <h2 className='mt-5 max-w-[623px] text-[clamp(34px,3.8vw,56px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white'>
-              ابدأ بمراجعة مادتك.
+              <SeasonalFooterHeadline />
             </h2>
             <p className='mb-[22px] mt-3 max-w-md text-base leading-[1.5] text-white/55'>
               اختبارات وملازم يرفعها طلاب قسم هندسة الحاسوب في جامعة حضرموت، ويراجعها فريق الجمعية قبل النشر.
@@ -80,9 +81,7 @@ const Footer = () => {
         </div>
 
         <div className='mt-6 flex justify-center overflow-hidden' aria-hidden='true'>
-          <span dir='ltr' className='foot-word' style={{backgroundImage: 'linear-gradient(#ffffff 34%, #9dc6e6 100%)'}}>
-            CES
-          </span>
+          <SeasonalFooterWord />
         </div>
       </div>
     </footer>
