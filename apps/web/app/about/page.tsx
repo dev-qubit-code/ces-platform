@@ -77,7 +77,7 @@ const listOfDevelopers: IDeveloper[] = [
   {
     name: 'عبدالله منير الجعيدي',
     role: 'مطور باك اند (.NET)',
-    bio: 'مبرمج باك اند (خبرة أقل من سنة) يعمل على تطوير APIs والخوادم باستخدام .NET والمكتبات المرتبطة.',
+    bio: 'مبرمج باك اند متخصص في .NET والمكتبات الأساسية (ASP.NET Core, Entity Framework, SQL Server) لبناء حلول قوية وموثوقة.',
     githubLink: 'https://github.com/abdullah-m-aljaedi',
     linkedInLink: 'https://www.linkedin.com/in/abdullah-m-aljaedi',
     portfolioLink: 'https://abdullah-m-aljaedi.dev'

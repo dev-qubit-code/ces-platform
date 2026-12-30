@@ -104,11 +104,11 @@ export const developers: TDevelopers[] = [
     name: 'عبدالله منير الجعيدي',
     role: 'مطور باك اند (.NET)',
     status: 'يشارك في تطوير الأنظمة ✨',
-    bio: 'مبرمج باك اند (خبرة أقل من سنة) يعمل على تطوير APIs والخوادم باستخدام .NET والمكتبات المرتبطة.',
-    stats: {experience: formatExperience(2026), projects: '+3 مشروع'},
+    bio: 'مبرمج باك اند متخصص في .NET والمكتبات الأساسية (ASP.NET Core, Entity Framework, SQL Server) لبناء حلول قوية وموثوقة.',
+    stats: {experience: formatExperience(2026), projects: '+5 مشروع'},
     stack: {
-      frontend: ['HTML/CSS', 'JavaScript'],
-      backend: ['.NET', 'C#', 'SQL Server', 'Entity Framework'],
+      frontend: ['HTML/CSS', 'JavaScript', 'TypeScript'],
+      backend: ['.NET', 'C#', 'ASP.NET Core', 'SQL Server', 'Entity Framework'],
       tools: ['Git', 'Visual Studio', 'Postman']
     },
     initials: 'عج',
