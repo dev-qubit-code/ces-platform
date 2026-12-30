@@ -34,7 +34,8 @@ function deleteUser(id: string) {
 }
 
 function updateUser({id, data}: {id: string; data: UpdateUserFormValues}) {
-  return api.put(`${VERSION_ONE}/${USERS}/${id}`, UpdateUserDtoTransform(data));
+  // The update endpoint returns 204 No Content.
+  return api.put<void>(`${VERSION_ONE}/${USERS}/${id}`, UpdateUserDtoTransform(data));
 }
 
 function updateUserStatus({id, data}: {id: string; data: TUpdateUserStatusBody}) {
@@ -95,8 +96,8 @@ export function useUserById<TData = AxiosResponse<TUser>>(id: string, queryOptio
   });
 }
 
-export function useUpdateUser(option?: Omit<UseMutationOptions<AxiosResponse<TCreateUserResponse>, Error, {id: string; data: UpdateUserFormValues}>, 'mutationFn' | 'mutationKey'>) {
-  return useMutation<AxiosResponse<TCreateUserResponse>, Error, {id: string; data: UpdateUserFormValues}>({
+export function useUpdateUser(option?: Omit<UseMutationOptions<AxiosResponse<void>, Error, {id: string; data: UpdateUserFormValues}>, 'mutationFn' | 'mutationKey'>) {
+  return useMutation<AxiosResponse<void>, Error, {id: string; data: UpdateUserFormValues}>({
     ...option,
     mutationKey: [...USERS_KEY(), 'update'],
     mutationFn: ({id, data}) => updateUser({id, data}),

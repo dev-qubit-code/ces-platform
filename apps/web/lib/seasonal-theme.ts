@@ -55,7 +55,6 @@ function inAnnualWindow(date: Date, w: AnnualWindow): boolean {
 }
 
 export function resolveSeasonalTheme(date: Date = new Date()): SeasonalTheme {
-  return "ramadan"
   const hijri = getHijriParts(date);
   // Ramadan: Hijri month 9
   if (hijri.month === 9) return 'ramadan';

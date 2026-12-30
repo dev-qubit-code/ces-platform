@@ -54,7 +54,8 @@ function createNote({name, courseId, teacherId, date, file}: TCreateNoteBody) {
 }
 
 function updateNote({id, data}: {id: string; data: TUpdateNoteBody}) {
-  return api.put<TNoteResponse>(`${VERSION_ONE}/${NOTES}/${id}`, data);
+  // The update endpoint returns 201 with no content.
+  return api.put<void>(`${VERSION_ONE}/${NOTES}/${id}`, data);
 }
 
 function deleteNote(id: string) {
@@ -115,7 +116,7 @@ export function useCreateNote(option?: Omit<UseMutationOptions<AxiosResponse<TCr
 export function useUpdateNote(
   option?: Omit<
     UseMutationOptions<
-      AxiosResponse<TNoteResponse>,
+      AxiosResponse<void>,
       Error,
       {
         id: string;
@@ -125,7 +126,7 @@ export function useUpdateNote(
     'mutationFn' | 'mutationKey'
   >
 ) {
-  return useMutation<AxiosResponse<TNoteResponse>, Error, {id: string; data: TUpdateNoteBody}>({
+  return useMutation<AxiosResponse<void>, Error, {id: string; data: TUpdateNoteBody}>({
     ...option,
     mutationKey: [...NOTES_KEY(), 'update'],
     mutationFn: ({id, data}) => updateNote({id, data}),

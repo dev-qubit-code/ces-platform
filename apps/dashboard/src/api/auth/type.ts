@@ -19,4 +19,5 @@ export type TMeResponse = {
   name: string;
   email: string;
   role: TUserRole;
+  isActive?: boolean;
 };

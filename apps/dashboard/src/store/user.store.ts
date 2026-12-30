@@ -6,6 +6,7 @@ export type TUser = {
   name: string;
   email: string;
   role: UserRole;
+  isActive?: boolean;
 };
 
 type TUserStore = {

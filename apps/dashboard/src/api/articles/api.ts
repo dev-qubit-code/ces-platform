@@ -26,10 +26,10 @@ async function createArticle(input: CreateNewsInput): Promise<AxiosResponse<News
   return {...response, data: articleApiToClient(response.data)};
 }
 
-async function updateArticle({id, data: input}: {id: string; data: UpdateNewsInput}): Promise<AxiosResponse<NewsArticle>> {
+async function updateArticle({id, data: input}: {id: string; data: UpdateNewsInput}): Promise<AxiosResponse<void>> {
   const {params, data} = articleRequestToFormData(input);
-  const response = await api.put<ArticleApiResponse>(`${VERSION_ONE}/${ARTICLES}/${id}`, data, {params});
-  return {...response, data: articleApiToClient(response.data)};
+  // The update endpoint returns 204 No Content, so do not try to parse a body.
+  return api.put<void>(`${VERSION_ONE}/${ARTICLES}/${id}`, data, {params});
 }
 
 function deleteArticle(id: string) {
@@ -65,8 +65,8 @@ export function useCreateArticle(options?: Omit<UseMutationOptions<AxiosResponse
   });
 }
 
-export function useUpdateArticle(options?: Omit<UseMutationOptions<AxiosResponse<NewsArticle>, Error, {id: string; data: UpdateNewsInput}>, 'mutationFn' | 'mutationKey'>) {
-  return useMutation<AxiosResponse<NewsArticle>, Error, {id: string; data: UpdateNewsInput}>({
+export function useUpdateArticle(options?: Omit<UseMutationOptions<AxiosResponse<void>, Error, {id: string; data: UpdateNewsInput}>, 'mutationFn' | 'mutationKey'>) {
+  return useMutation<AxiosResponse<void>, Error, {id: string; data: UpdateNewsInput}>({
     ...options,
     mutationKey: [...ARTICLES_KEY(), 'update'],
     mutationFn: updateArticle,

@@ -49,7 +49,8 @@ function createApprovedTest(body: TCreateTestBody) {
 }
 
 function updateTest({id, data}: {id: string; data: TUpdateTestBody}) {
-  return api.put<TTestResponse>(`${VERSION_ONE}/${TESTS}/${id}`, data);
+  // The update endpoint returns 204 No Content.
+  return api.put<void>(`${VERSION_ONE}/${TESTS}/${id}`, data);
 }
 
 function deleteTest(id: string) {
@@ -118,7 +119,7 @@ export function useCreateApprovedTest(option?: Omit<UseMutationOptions<AxiosResp
 export function useUpdateTest(
   option?: Omit<
     UseMutationOptions<
-      AxiosResponse<TTestResponse>,
+      AxiosResponse<void>,
       Error,
       {
         id: string;
@@ -128,7 +129,7 @@ export function useUpdateTest(
     'mutationFn' | 'mutationKey'
   >
 ) {
-  return useMutation<AxiosResponse<TTestResponse>, Error, {id: string; data: TUpdateTestBody}>({
+  return useMutation<AxiosResponse<void>, Error, {id: string; data: TUpdateTestBody}>({
     ...option,
     mutationKey: [...TESTS_KEY(), 'update'],
     mutationFn: ({id, data}) => updateTest({id, data}),

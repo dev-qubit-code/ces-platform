@@ -1,4 +1,5 @@
 import {LayoutDashboard, Bug, ListTodo, Package, Users, MessagesSquare, ShieldCheck, Command, InfoIcon, Users2, Logs} from 'lucide-react';
+import pkg from '../../../package.json';
 import type {SidebarData} from './type';
 import type {UserRole} from '@/enum/user-role.enum';
 
@@ -95,7 +96,7 @@ export function getSidebarData(role: UserRole): SidebarData {
           },
           {
             title: 'نبذة المطورين',
-            badge: 'v1.0.0',
+            badge: `v${pkg.version}`,
             url: '/about',
             icon: InfoIcon
           }

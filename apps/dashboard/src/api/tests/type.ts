@@ -26,10 +26,7 @@ export type TCreateTestBody = {
   file: File;
 };
 
-export type TCreateTestResponse = {
-  id: string;
-  name?: string;
-};
+export type TCreateTestResponse = TTestByIdResponse;
 
 export type TUpdateTestBody = {
   courseId: string;

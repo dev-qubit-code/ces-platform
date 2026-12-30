@@ -20,6 +20,10 @@ const PersistUserMiddleware = () => {
     return <Outlet />;
   }
   if (data) {
+    if (data.isActive === false) {
+      cookie.remove(TOKEN_KEY);
+      return <Outlet />;
+    }
     return <Navigate to={'/'} />;
   }
   return null;

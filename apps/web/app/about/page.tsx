@@ -51,52 +51,36 @@ interface IDeveloper {
 }
 const listOfDevelopers: IDeveloper[] = [
   {
-    name: 'محمد العتيبي',
-    role: 'مطور واجهة المستخدم',
-    bio: 'محمد هو مطور واجهة المستخدم الذي يركز على إنشاء تجارب مستخدم سلسة وجذابة. لديه خبرة واسعة في React وNext.js.',
-    linkedInLink: 'https://www.linkedin.com/in/mohammed-alotaibi',
-    githubLink: 'https://www.github.com/mohammed-alotaibi',
-    portfolioLink: 'https://www.mohammed-alotaibi.com'
+    name: 'عبدالرحمن منير الجعيدي',
+    role: 'مطور فول ستاك (MERN / Next.js / NestJS)',
+    bio: 'مبرمج فول ستاك متخصص في MERN Stack وإطارات Next.js و NestJS، يبني تطبيقات ويب حديثة وعالية الأداء.',
+    githubLink: 'https://github.com/abdulrahman-aljaedi',
+    linkedInLink: 'https://www.linkedin.com/in/abdulrahman-aljaedi',
+    portfolioLink: 'https://abdulrahman-aljaedi.dev'
   },
   {
-    name: 'أحمد محمد',
-    role: 'مطور واجهة المستخدم',
-    bio: 'أحمد هو مطور واجهة المستخدم الذي يركز على إنشاء تجارب مستخدم سلسة وجذابة. لديه خبرة واسعة في React وNext.js.',
-    linkedInLink: 'https://www.linkedin.com/in/ahmed-mohammed',
-    githubLink: 'https://www.github.com/ahmed-mohammed',
-    portfolioLink: 'https://www.ahmed-mohammed.com'
+    name: 'عبدالله محمد النهدي',
+    role: 'مطور باك اند (.NET)',
+    bio: 'مبرمج باك اند متخصص في .NET والمكتبات الأساسية (ASP.NET Core, Entity Framework, SQL Server) لبناء حلول قوية وموثوقة.',
+    githubLink: 'https://github.com/abdullah-alnahdi',
+    linkedInLink: 'https://www.linkedin.com/in/abdullah-alnahdi',
+    portfolioLink: 'https://abdullah-alnahdi.dev'
   },
   {
-    name: 'سارة علي',
-    role: 'مصممة واجهة المستخدم',
-    bio: 'سارة هي مصممة واجهة المستخدم التي تركز على إنشاء تصاميم جذابة وسهلة الاستخدام. لديها خبرة واسعة في تصميم واجهات المستخدم وتجربة المستخدم.',
-    linkedInLink: 'https://www.linkedin.com/in/sara-ali',
-    githubLink: 'https://www.github.com/sara-ali',
-    portfolioLink: 'https://www.sara-ali.com'
+    name: 'احمد مزاحم باجابر',
+    role: 'مصمم UI/UX',
+    bio: 'مصمم واجهات وتجربة مستخدم، يركّز على إنشاء تصاميم جذابة وسهلة الاستخدام.',
+    githubLink: 'https://github.com/ahmed-bajaber',
+    linkedInLink: 'https://www.linkedin.com/in/ahmed-bajaber',
+    portfolioLink: 'https://ahmed-bajaber.design'
   },
   {
-    name: 'سالم الحربي',
-    role: 'مهندس برمجيات',
-    bio: 'سالم هو مهندس برمجيات متخصص في تطوير الأنظمة الخلفية والبنية التحتية. لديه خبرة واسعة في Node.js وExpress وMongoDB.',
-    linkedInLink: 'https://www.linkedin.com/in/salem-alharbi',
-    githubLink: 'https://www.github.com/salem-alharbi',
-    portfolioLink: 'https://www.salem-alharbi.com'
-  },
-  {
-    name: 'ليلى الزهراني',
-    role: 'مهندسة برمجيات',
-    bio: 'ليلى هي مهندسة برمجيات متخصصة في تطوير الأنظمة الخلفية والبنية التحتية. لديها خبرة واسعة في Node.js وExpress وMongoDB.',
-    linkedInLink: 'https://www.linkedin.com/in/layla-alzahrani',
-    githubLink: 'https://www.github.com/layla-alzahrani',
-    portfolioLink: 'https://www.layla-alzahrani.com'
-  },
-  {
-    name: 'خالد الشمري',
-    role: 'مهندس برمجيات',
-    bio: 'خالد هو مهندس برمجيات متخصص في تطوير الأنظمة الخلفية والبنية التحتية. لديه خبرة واسعة في Node.js وExpress وMongoDB.',
-    linkedInLink: 'https://www.linkedin.com/in/khalid-alshammari',
-    githubLink: 'https://www.github.com/khalid-alshammari',
-    portfolioLink: 'https://www.khalid-alshammari.com'
+    name: 'عبدالله منير الجعيدي',
+    role: 'مطور باك اند (.NET)',
+    bio: 'مبرمج باك اند (خبرة أقل من سنة) يعمل على تطوير APIs والخوادم باستخدام .NET والمكتبات المرتبطة.',
+    githubLink: 'https://github.com/abdullah-m-aljaedi',
+    linkedInLink: 'https://www.linkedin.com/in/abdullah-m-aljaedi',
+    portfolioLink: 'https://abdullah-m-aljaedi.dev'
   }
 ];
 const page = () => {

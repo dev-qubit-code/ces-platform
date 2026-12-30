@@ -24,7 +24,7 @@ export type TCreateNoteBody = {
   file: File;
 };
 
-export type TCreateNoteResponse = TNoteResponse;
+export type TCreateNoteResponse = TNoteByIdResponse;
 
 export type TUpdateNoteBody = {
   name: string;

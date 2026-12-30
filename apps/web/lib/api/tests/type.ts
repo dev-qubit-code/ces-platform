@@ -29,10 +29,7 @@ export type TCreateTestBody = {
   kind: number;
 };
 
-export type TCreateTestResponse = {
-  id: string;
-  name?: string;
-};
+export type TCreateTestResponse = TTestResponse;
 
 export type TUpdateTestBody = TCreateTestBody;
 
